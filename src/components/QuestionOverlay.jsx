@@ -173,41 +173,59 @@ export default function QuestionOverlay({
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-4">
-                {res.ranking.map((entry, idx) => {
+              <div className="grid grid-cols-3 gap-4 items-end pt-2">
+                {[1, 0, 2].map((rankIdx) => {
+                  const entry = res.ranking[rankIdx];
+                  if (!entry) return null;
                   const t = teamMap[entry.teamId];
                   const pickEntry = res.pickQueue.find((p) => p.teamId === entry.teamId);
+                  const isFirst = rankIdx === 0;
+                  const isSecond = rankIdx === 1;
+
                   return (
-                    <div
-                      key={entry.teamId}
-                      className={`rounded-2xl border-2 p-4 flex flex-col items-center gap-2 text-center ${
-                        idx === 0
-                          ? 'bg-amber-500/15 border-amber-400'
-                          : idx === 1 && pickEntry
-                          ? 'bg-slate-800/80 border-slate-500'
-                          : 'bg-slate-950/70 border-slate-800 opacity-80'
-                      }`}
-                    >
-                      <div className="text-2xl font-black">
-                        {idx === 0 ? '🥇' : idx === 1 ? '🥈' : '🥉'}
+                    <div key={entry.teamId} className="flex flex-col">
+                      <div
+                        className={`border-2 p-4 flex flex-col items-center gap-1.5 text-center transition ${
+                          isFirst
+                            ? 'rounded-t-2xl border-b-0 bg-amber-500/15 border-amber-400 shadow-[0_0_28px_rgba(251,191,36,0.18)]'
+                            : isSecond
+                            ? 'rounded-t-2xl border-b-0 bg-slate-800/85 border-slate-400/70'
+                            : 'rounded-2xl bg-slate-950/75 border-slate-800 opacity-85'
+                        }`}
+                      >
+                        <div className="text-2xl font-black">
+                          {isFirst ? '🥇' : isSecond ? '🥈' : '🥉'}
+                        </div>
+                        <div className="font-extrabold text-xl" style={{ color: t?.fill }}>
+                          {t?.name}
+                        </div>
+                        <div className={`font-black text-white ${isFirst ? 'text-4xl' : 'text-3xl'}`}>
+                          {entry.answered ? `${entry.value} ${res.unit}` : 'Nem tippelt'}
+                        </div>
+                        {entry.answered && (
+                          <div className="text-xs text-slate-300 font-mono">
+                            Eltérés: <strong>{entry.diff}</strong> • Idő: <strong>{fmtSec(entry.timeMs)}</strong>
+                          </div>
+                        )}
+                        {pickEntry ? (
+                          <div className="mt-1 bg-amber-400 text-slate-950 font-black px-3 py-1 rounded-full text-sm">
+                            +{pickEntry.remaining} terület választható!
+                          </div>
+                        ) : (
+                          <div className="mt-1 text-xs text-slate-500 font-semibold">Most nem választ</div>
+                        )}
                       </div>
-                      <div className="font-extrabold text-xl" style={{ color: t?.fill }}>
-                        {t?.name}
-                      </div>
-                      <div className="text-3xl font-black text-white">
-                        {entry.answered ? `${entry.value} ${res.unit}` : 'Nem tippelt'}
-                      </div>
-                      {entry.answered && (
-                        <div className="text-xs text-slate-300 font-mono">
-                          Eltérés: <strong>{entry.diff}</strong> • Idő: <strong>{fmtSec(entry.timeMs)}</strong>
+
+                      {/* Dobogó emelvény: 1. hely = 2 egység (h-16), 2. hely = 1 egység (h-8), 3. hely = 0 (legalul) */}
+                      {isFirst && (
+                        <div className="h-16 rounded-b-2xl border-2 border-t border-amber-400 bg-gradient-to-b from-amber-400/35 to-amber-600/20 flex items-center justify-center">
+                          <span className="text-2xl font-black tracking-widest text-amber-300">1. HELY</span>
                         </div>
                       )}
-                      {pickEntry ? (
-                        <div className="mt-1 bg-amber-400 text-slate-950 font-black px-3 py-1 rounded-full text-sm">
-                          +{pickEntry.remaining} terület választható!
+                      {isSecond && (
+                        <div className="h-8 rounded-b-2xl border-2 border-t border-slate-400/70 bg-gradient-to-b from-slate-500/30 to-slate-800/40 flex items-center justify-center">
+                          <span className="text-xs font-black tracking-widest text-slate-300">2. HELY</span>
                         </div>
-                      ) : (
-                        <div className="mt-1 text-xs text-slate-500 font-semibold">Most nem választ</div>
                       )}
                     </div>
                   );
