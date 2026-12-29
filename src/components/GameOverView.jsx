@@ -43,8 +43,9 @@ export default function GameOverView({ rankings = [], onNewGame }) {
           const isFirst = rankIdx === 0;
           const isSecond = rankIdx === 1;
 
+          const riseDelay = isFirst ? '320ms' : isSecond ? '160ms' : '0ms';
           return (
-            <div key={team.id} className="flex flex-col animate-pop-in">
+            <div key={team.id} style={{ animationDelay: riseDelay }} className="flex flex-col animate-podium-rise">
               <div
                 className={`border p-5 flex flex-col items-center gap-2.5 text-center ${
                   isFirst
@@ -71,9 +72,16 @@ export default function GameOverView({ rankings = [], onNewGame }) {
                 </div>
                 {team.members?.length > 0 && (
                   <div className="flex flex-wrap justify-center gap-2 pt-2">
-                    {team.members.map((m) => (
+                    {team.members.map((m, mIdx) => (
                       <div key={m.id} className="flex flex-col items-center">
-                        <img src={m.avatar} alt={m.name} className="w-11 h-11 object-contain" />
+                        <img
+                          src={m.avatar}
+                          alt={m.name}
+                          style={{ animationDelay: `${mIdx * 110}ms` }}
+                          className={`w-12 h-12 object-contain ${
+                            isFirst ? 'animate-sticker-celebrate' : isSecond ? 'animate-sticker-bob' : ''
+                          }`}
+                        />
                         <span className="text-[11px] font-semibold text-[#f3efe6]/85">{m.name}</span>
                       </div>
                     ))}

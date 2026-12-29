@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import {
   CheckCircle2,
   XCircle,
@@ -27,6 +28,31 @@ function fmtSec(ms) {
   return `${(ms / 1000).toFixed(2).replace('.', ',')} mp`;
 }
 
+function StickerSquad({ members = [], mode = 'bob', size = 'w-12 h-12', flip = false }) {
+  if (!members || members.length === 0) return null;
+  return (
+    <div className={`flex items-center ${flip ? 'flex-row-reverse' : ''} -space-x-2`}>
+      {members.map((m, idx) => {
+        let animCls = 'animate-sticker-bob';
+        if (mode === 'celebrate') animCls = 'animate-sticker-celebrate';
+        else if (mode === 'slump') animCls = 'animate-sticker-slump';
+        else if (mode === 'charge-left') animCls = 'animate-charge-left';
+        else if (mode === 'charge-right') animCls = 'animate-charge-right';
+        return (
+          <img
+            key={m.id}
+            src={m.avatar}
+            alt={m.name}
+            title={m.name}
+            style={{ animationDelay: `${idx * 90}ms` }}
+            className={`${size} object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.65)] ${animCls}`}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
 export default function QuestionOverlay({
   state,
   remainingMs,
@@ -34,6 +60,22 @@ export default function QuestionOverlay({
 }) {
   const { phase, currentQuestion: q, lastResult: res, teams, timer, battleState } = state;
   const teamMap = Object.fromEntries(teams.map((t) => [t.id, t]));
+
+  const [showClash, setShowClash] = useState(false);
+  const lastClashQIdRef = useRef(null);
+
+  // Támadás indításakor 1.4 mp-es látványos VS sticker összecsapás animáció!
+  useEffect(() => {
+    if (phase === 'BATTLE_MC_QUESTION' && q?.id && q.id !== lastClashQIdRef.current) {
+      lastClashQIdRef.current = q.id;
+      setShowClash(true);
+      const t = setTimeout(() => setShowClash(false), 1400);
+      return () => clearTimeout(t);
+    }
+    if (phase !== 'BATTLE_MC_QUESTION') {
+      setShowClash(false);
+    }
+  }, [phase, q?.id]);
 
   const isQuestionPhase = ['EXPANSION_QUESTION', 'BATTLE_MC_QUESTION', 'BATTLE_TIEBREAKER'].includes(phase);
   const isResultPhase = ['EXPANSION_RESULT', 'BATTLE_MC_RESULT', 'BATTLE_RESULT'].includes(phase);
@@ -52,8 +94,80 @@ export default function QuestionOverlay({
     ? state.regions.find((r) => r.id === battleState.targetRegionId)
     : null;
 
+  // ---------- 1.4 mp-es TÁMADÁS VS ÖSSZECSAPÁS SPLASH ----------
+  if (showClash && attacker && defender) {
+    return (
+      <div
+        onClick={() => setShowClash(false)}
+        className="absolute inset-0 z-40 flex items-center justify-center p-6 bg-[#0a0c10]/88 backdrop-blur-md cursor-pointer animate-stage-shake"
+      >
+        <div className="w-full max-w-5xl flex flex-col items-center gap-6">
+          <div className="text-xs font-bold uppercase tracking-[0.25em] text-[#c9a259] animate-pop-in">
+            {targetRegion?.isBase ? 'Bázis ostrom' : 'Területi csata'}
+          </div>
+
+          <div className="w-full grid grid-cols-11 items-center gap-3">
+            {/* Támadó csapat rohamoz balról */}
+            <div className="col-span-4 flex flex-col items-center gap-3">
+              <div className="grid grid-cols-2 gap-2">
+                {(attacker.members || []).map((m, i) => (
+                  <img
+                    key={m.id}
+                    src={m.avatar}
+                    alt={m.name}
+                    style={{ animationDelay: `${i * 75}ms` }}
+                    className="w-24 h-24 object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.75)] animate-charge-left"
+                  />
+                ))}
+              </div>
+              <div
+                className="font-display text-2xl font-extrabold px-4 py-1 rounded-lg border bg-[#15181f]"
+                style={{ color: attacker.fill, borderColor: attacker.fill }}
+              >
+                {attacker.name}
+              </div>
+            </div>
+
+            {/* Középső VS csattanás */}
+            <div className="col-span-3 flex flex-col items-center justify-center gap-2 text-center animate-clash-burst">
+              <div className="w-20 h-20 rounded-2xl bg-[#c9a259] text-[#0e1014] flex items-center justify-center shadow-[0_0_45px_rgba(201,162,89,0.5)]">
+                <Swords className="w-10 h-10 stroke-[2.5]" />
+              </div>
+              {targetRegion && (
+                <div className="font-display text-xl font-extrabold text-[#f3efe6] mt-1 leading-tight">
+                  {targetRegion.number}. {targetRegion.name}
+                </div>
+              )}
+            </div>
+
+            {/* Védő csapat feláll jobbról */}
+            <div className="col-span-4 flex flex-col items-center gap-3">
+              <div className="grid grid-cols-2 gap-2">
+                {(defender.members || []).map((m, i) => (
+                  <img
+                    key={m.id}
+                    src={m.avatar}
+                    alt={m.name}
+                    style={{ animationDelay: `${i * 75}ms` }}
+                    className="w-24 h-24 object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.75)] animate-charge-right"
+                  />
+                ))}
+              </div>
+              <div
+                className="font-display text-2xl font-extrabold px-4 py-1 rounded-lg border bg-[#15181f]"
+                style={{ color: defender.fill, borderColor: defender.fill }}
+              >
+                {defender.name}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="absolute inset-0 z-30 flex items-center justify-center p-6 bg-[#0a0c10]/82 backdrop-blur-md animate-pop-in">
+    <div className="absolute inset-0 z-30 flex items-center justify-center p-5 bg-[#0a0c10]/82 backdrop-blur-md animate-pop-in">
       <div
         className={`w-full max-w-5xl bg-[#15181f] border rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-full ${
           isUrgent ? 'border-red-500/80' : 'border-white/15'
@@ -71,7 +185,7 @@ export default function QuestionOverlay({
           </div>
         )}
 
-        <div className="p-7 flex flex-col gap-5">
+        <div className="p-6 flex flex-col gap-4">
           {/* Felső fejléc */}
           <div className="flex items-center justify-between gap-4 pb-3 border-b border-white/10">
             <div className="flex items-center gap-3 flex-wrap">
@@ -133,7 +247,7 @@ export default function QuestionOverlay({
           {/* KÉRDÉS NÉZET */}
           {isQuestionPhase && q && (
             <>
-              <h2 className="font-display text-3xl lg:text-4xl font-extrabold text-[#f3efe6] leading-tight text-center py-2">
+              <h2 className="font-display text-3xl lg:text-4xl font-extrabold text-[#f3efe6] leading-tight text-center py-1">
                 {q.question}
               </h2>
 
@@ -144,7 +258,8 @@ export default function QuestionOverlay({
                     return (
                       <div
                         key={idx}
-                        className={`${st.bg} border ${st.border} rounded-xl p-5 flex items-center gap-4`}
+                        style={{ animationDelay: `${idx * 55}ms` }}
+                        className={`${st.bg} border ${st.border} rounded-xl p-5 flex items-center gap-4 animate-pop-in`}
                       >
                         <div className="w-11 h-11 rounded-lg bg-black/25 flex items-center justify-center font-display font-black text-2xl shrink-0">
                           {st.label}
@@ -155,7 +270,7 @@ export default function QuestionOverlay({
                   })}
                 </div>
               ) : (
-                <div className="text-center py-4">
+                <div className="text-center py-3">
                   <div className="inline-flex items-center gap-3 bg-[#0e1014] border border-white/10 rounded-xl px-7 py-3.5 text-lg text-[#f3efe6]/90 font-semibold">
                     <span>Írjátok be a tippet a telefonon</span>
                     {q.unit && (
@@ -167,23 +282,31 @@ export default function QuestionOverlay({
                 </div>
               )}
 
-              {/* Beküldött státuszok */}
-              <div className="flex items-center justify-center gap-3 pt-1">
+              {/* Mozgó csapat-stickerek + beküldött státuszok */}
+              <div className="flex items-center justify-center gap-5 pt-1 flex-wrap">
                 {q.eligibleTeams.map((tid) => {
                   const t = teamMap[tid];
                   const answered = q.answeredTeams.includes(tid);
                   return (
                     <div
                       key={tid}
-                      className={`flex items-center gap-2.5 px-4 py-2 rounded-lg border font-bold text-sm transition ${
+                      className={`flex items-center gap-3 px-4 py-2 rounded-xl border transition ${
                         answered
-                          ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-200'
+                          ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-200 scale-[1.03]'
                           : 'bg-[#0e1014] border-white/10 text-[#98938a]'
                       }`}
                     >
-                      <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: t?.fill }} />
-                      <span>{t?.name}</span>
-                      <span className="text-xs font-mono">{answered ? '✓ Kész' : '…'}</span>
+                      <StickerSquad
+                        members={t?.members}
+                        mode={answered ? 'celebrate' : 'bob'}
+                        size="w-10 h-10"
+                      />
+                      <div className="flex flex-col">
+                        <span className="font-bold text-sm text-[#f3efe6] leading-tight">{t?.name}</span>
+                        <span className="text-[11px] font-mono">
+                          {answered ? '✓ Válasz beküldve' : 'Gondolkodnak…'}
+                        </span>
+                      </div>
                     </div>
                   );
                 })}
@@ -191,7 +314,7 @@ export default function QuestionOverlay({
             </>
           )}
 
-          {/* EREDMÉNY NÉZET — Terjeszkedés (Lépcsős dobogó: 2. balra +1, 1. középen +2, 3. jobbra 0) */}
+          {/* EREDMÉNY NÉZET — Terjeszkedés (Lépcsős felemelkedő dobogó + ünneplő stickerek) */}
           {phase === 'EXPANSION_RESULT' && res && (
             <>
               <div className="text-center">
@@ -203,7 +326,7 @@ export default function QuestionOverlay({
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-4 items-end pt-2">
+              <div className="grid grid-cols-3 gap-4 items-end pt-1">
                 {[1, 0, 2].map((rankIdx) => {
                   const entry = res.ranking[rankIdx];
                   if (!entry) return null;
@@ -211,11 +334,16 @@ export default function QuestionOverlay({
                   const pickEntry = res.pickQueue.find((p) => p.teamId === entry.teamId);
                   const isFirst = rankIdx === 0;
                   const isSecond = rankIdx === 1;
+                  const riseDelay = isFirst ? '280ms' : isSecond ? '140ms' : '0ms';
 
                   return (
-                    <div key={entry.teamId} className="flex flex-col">
+                    <div
+                      key={entry.teamId}
+                      style={{ animationDelay: riseDelay }}
+                      className="flex flex-col animate-podium-rise"
+                    >
                       <div
-                        className={`border p-4 flex flex-col items-center gap-1.5 text-center transition ${
+                        className={`border p-3.5 flex flex-col items-center gap-1.5 text-center transition ${
                           isFirst
                             ? 'rounded-t-xl border-b-0 bg-[#1c202a] border-[#c9a259]'
                             : isSecond
@@ -223,6 +351,15 @@ export default function QuestionOverlay({
                             : 'rounded-xl bg-[#0e1014]/80 border-white/10 opacity-85'
                         }`}
                       >
+                        {t?.members?.length > 0 && (
+                          <div className="mb-0.5">
+                            <StickerSquad
+                              members={t.members}
+                              mode={isFirst ? 'celebrate' : isSecond ? 'bob' : 'slump'}
+                              size={isFirst ? 'w-11 h-11' : 'w-9 h-9'}
+                            />
+                          </div>
+                        )}
                         <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#98938a]">
                           {isFirst ? (
                             <Trophy className="w-4 h-4 text-[#c9a259]" />
@@ -254,12 +391,12 @@ export default function QuestionOverlay({
                       </div>
 
                       {isFirst && (
-                        <div className="h-16 rounded-b-xl border border-t border-[#c9a259] bg-[#c9a259]/18 flex items-center justify-center">
+                        <div className="h-14 rounded-b-xl border border-t border-[#c9a259] bg-[#c9a259]/18 flex items-center justify-center">
                           <span className="font-display text-2xl font-black tracking-widest text-[#e2be76]">1.</span>
                         </div>
                       )}
                       {isSecond && (
-                        <div className="h-8 rounded-b-xl border border-t border-white/25 bg-white/[0.06] flex items-center justify-center">
+                        <div className="h-7 rounded-b-xl border border-t border-white/25 bg-white/[0.06] flex items-center justify-center">
                           <span className="font-display text-sm font-extrabold tracking-widest text-slate-300">2.</span>
                         </div>
                       )}
@@ -376,10 +513,15 @@ export default function QuestionOverlay({
                   return (
                     <div
                       key={tid}
-                      className={`rounded-xl border p-5 flex flex-col items-center gap-2 text-center ${
-                        won ? 'bg-[#1c202a] border-[#c9a259]' : 'bg-[#0e1014]/75 border-white/10 opacity-75'
+                      className={`rounded-xl border p-4 flex flex-col items-center gap-2 text-center ${
+                        won ? 'bg-[#1c202a] border-[#c9a259]' : 'bg-[#0e1014]/75 border-white/10 opacity-80'
                       }`}
                     >
+                      <StickerSquad
+                        members={t?.members}
+                        mode={won ? 'celebrate' : 'slump'}
+                        size="w-12 h-12"
+                      />
                       <div className="text-[11px] font-bold uppercase tracking-widest text-[#98938a]">
                         {tid === res.attackerId ? 'Támadó' : 'Védő'}
                       </div>
@@ -429,47 +571,53 @@ export default function QuestionOverlay({
 }
 
 function OutcomeBanner({ res, teamMap }) {
-  if (res.needsTiebreaker) {
-    return (
-      <div className="bg-[#c9a259]/15 border border-[#c9a259]/50 text-[#e2be76] rounded-xl p-3.5 text-center font-display font-extrabold text-xl flex items-center justify-center gap-2.5">
-        <Zap className="w-5 h-5" />
-        <span>Mindketten jól válaszoltak — döntő tippelős kérdés következik!</span>
-      </div>
-    );
-  }
-  const winner = teamMap[res.winnerId];
   const attacker = teamMap[res.attackerId];
   const defender = teamMap[res.defenderId];
 
-  if (res.winnerId === res.attackerId) {
-    if (res.impact?.baseDestroyed) {
-      return (
-        <div className="bg-red-500/20 border border-red-400/60 rounded-xl p-3.5 text-center font-display font-extrabold text-xl text-[#f3efe6] flex items-center justify-center gap-2.5">
-          <Flame className="w-5 h-5 text-red-400" />
-          <span>{defender?.name} bázisa elesett — {attacker?.name} {res.impact.flippedCount} területet szerzett!</span>
-        </div>
-      );
-    }
-    if (res.impact?.baseDamaged) {
-      return (
-        <div className="bg-[#c9a259]/15 border border-[#c9a259]/50 rounded-xl p-3.5 text-center font-display font-extrabold text-xl text-[#f3efe6] flex items-center justify-center gap-2.5">
-          <Flame className="w-5 h-5 text-[#c9a259]" />
-          <span>Találat a bázisra! {defender?.name} bázisának élete: {res.impact.baseHpAfter} / 3</span>
-        </div>
-      );
-    }
+  if (res.needsTiebreaker) {
     return (
-      <div className="bg-emerald-500/15 border border-emerald-500/45 rounded-xl p-3.5 text-center font-display font-extrabold text-xl text-[#f3efe6] flex items-center justify-center gap-2.5">
-        <Trophy className="w-5 h-5 text-emerald-400" />
-        <span>{winner?.name} elfoglalta a(z) {res.targetRegionName} területet!</span>
+      <div className="bg-[#c9a259]/15 border border-[#c9a259]/50 text-[#e2be76] rounded-xl p-3.5 flex items-center justify-between gap-4">
+        <StickerSquad members={attacker?.members} mode="bob" size="w-10 h-10" />
+        <div className="font-display font-extrabold text-xl flex items-center gap-2 text-center">
+          <Zap className="w-5 h-5 shrink-0" />
+          <span>Mindketten jól válaszoltak — döntő tippelés!</span>
+        </div>
+        <StickerSquad members={defender?.members} mode="bob" size="w-10 h-10" flip />
       </div>
     );
   }
 
+  const winner = teamMap[res.winnerId];
+  const attWon = res.winnerId === res.attackerId;
+
+  let text = `${defender?.name} megvédte a(z) ${res.targetRegionName} területet!`;
+  let boxCls = 'bg-white/[0.04] border-white/15';
+  let IconEl = <Shield className="w-5 h-5 text-blue-400 shrink-0" />;
+
+  if (attWon) {
+    if (res.impact?.baseDestroyed) {
+      text = `${defender?.name} bázisa elesett — ${attacker?.name} ${res.impact.flippedCount} területet szerzett!`;
+      boxCls = 'bg-red-500/20 border-red-400/60';
+      IconEl = <Flame className="w-5 h-5 text-red-400 shrink-0" />;
+    } else if (res.impact?.baseDamaged) {
+      text = `Találat a bázisra! ${defender?.name} bázisának élete: ${res.impact.baseHpAfter} / 3`;
+      boxCls = 'bg-[#c9a259]/15 border-[#c9a259]/50';
+      IconEl = <Flame className="w-5 h-5 text-[#c9a259] shrink-0" />;
+    } else {
+      text = `${winner?.name} elfoglalta a(z) ${res.targetRegionName} területet!`;
+      boxCls = 'bg-emerald-500/15 border-emerald-500/45';
+      IconEl = <Trophy className="w-5 h-5 text-emerald-400 shrink-0" />;
+    }
+  }
+
   return (
-    <div className="bg-white/[0.04] border border-white/15 rounded-xl p-3.5 text-center font-display font-extrabold text-xl text-[#f3efe6] flex items-center justify-center gap-2.5">
-      <Shield className="w-5 h-5 text-blue-400" />
-      <span>{defender?.name} megvédte a(z) {res.targetRegionName} területet!</span>
+    <div className={`border rounded-xl px-4 py-3 flex items-center justify-between gap-3 ${boxCls}`}>
+      <StickerSquad members={attacker?.members} mode={attWon ? 'celebrate' : 'slump'} size="w-10 h-10" />
+      <div className="font-display font-extrabold text-lg lg:text-xl text-[#f3efe6] flex items-center gap-2 text-center">
+        {IconEl}
+        <span>{text}</span>
+      </div>
+      <StickerSquad members={defender?.members} mode={attWon ? 'slump' : 'celebrate'} size="w-10 h-10" flip />
     </div>
   );
 }

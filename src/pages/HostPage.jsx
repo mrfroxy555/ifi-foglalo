@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { io } from 'socket.io-client';
+import confetti from 'canvas-confetti';
 import { Castle, Crown, Dice5, Shield, Swords, MapPin, Wifi, WifiOff } from 'lucide-react';
 import InteractiveMap from '../components/InteractiveMap.jsx';
 import LobbyPanel from '../components/LobbyPanel.jsx';
@@ -101,8 +102,17 @@ export default function HostPage() {
         lastEventSeqRef.current = ev.seq;
         if (ev.type === 'shuffle') playShuffle();
         else if (ev.type === 'attack') playAttack();
-        else if (ev.type === 'capture') playCapture();
-        else if (ev.type === 'result_correct') playCorrect();
+        else if (ev.type === 'capture') {
+          playCapture();
+          if (newState?.lastResult?.impact?.baseDestroyed) {
+            confetti({
+              particleCount: 55,
+              spread: 70,
+              origin: { x: 0.45, y: 0.5 },
+              colors: ['#c9a259', '#d14343', '#3474d4', '#2b945d', '#f3efe6'],
+            });
+          }
+        } else if (ev.type === 'result_correct') playCorrect();
         else if (ev.type === 'result_wrong') playWrong();
       }
     });
@@ -309,6 +319,7 @@ export default function HostPage() {
                 validTargets={state.validTargets}
                 targetRegionId={state.battleState?.targetRegionId}
                 attackerId={state.battleState?.attackerId}
+                lastEvent={state.lastEvent}
                 onRegionClick={(regionId) => emitHost('host:click_region', { regionId })}
                 interactive
               />
