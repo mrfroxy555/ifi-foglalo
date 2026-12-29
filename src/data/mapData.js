@@ -140,8 +140,8 @@ export const MAP_REGIONS = [
     number: 5,
     name: 'Bocskor Fennhatóság',
     svgPath: buildPoly(rev(E.e7_5), OUT.r5, E.e5_3, rev(E.e6_5)),
-    labelX: 682,
-    labelY: 256,
+    labelX: 704,
+    labelY: 274,
     neighbors: ['3', '6', '7'],
   },
   {
@@ -149,8 +149,8 @@ export const MAP_REGIONS = [
     number: 6,
     name: 'Óvoda Bástya',
     svgPath: buildPoly(rev(E.e7_6), E.e6_5, E.e6_3, E.e6_4, rev(E.e8_6)),
-    labelX: 538,
-    labelY: 258,
+    labelX: 526,
+    labelY: 244,
     neighbors: ['3', '4', '5', '7', '8'],
   },
   {

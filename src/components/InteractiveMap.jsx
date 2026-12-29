@@ -548,6 +548,48 @@ export default function InteractiveMap({
               className="pointer-events-none"
             />
 
+            {/* Fő település-feliratok: Papos (észak) és Jármi (dél) */}
+            <g className="pointer-events-none">
+              <text
+                x="468"
+                y="62"
+                textAnchor="middle"
+                fill="#f3efe6"
+                fontSize="42"
+                fontWeight="800"
+                letterSpacing="2"
+                style={{
+                  fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif",
+                  paintOrder: 'stroke',
+                  stroke: 'rgba(10, 12, 16, 0.88)',
+                  strokeWidth: '8px',
+                  strokeLinejoin: 'round',
+                  filter: 'drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75))',
+                }}
+              >
+                Papos
+              </text>
+              <text
+                x="568"
+                y="766"
+                textAnchor="middle"
+                fill="#f3efe6"
+                fontSize="42"
+                fontWeight="800"
+                letterSpacing="2"
+                style={{
+                  fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif",
+                  paintOrder: 'stroke',
+                  stroke: 'rgba(10, 12, 16, 0.88)',
+                  strokeWidth: '8px',
+                  strokeLinejoin: 'round',
+                  filter: 'drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75))',
+                }}
+              >
+                Jármi
+              </text>
+            </g>
+
             {/* Diszkrét térképészeti iránytű a bal felső sarokban */}
             <g transform="translate(64, 68)" className="pointer-events-none" opacity="0.82">
               <circle cx="0" cy="0" r="28" fill="rgba(6, 11, 23, 0.72)" stroke="rgba(212, 162, 76, 0.55)" strokeWidth="1.4" />
