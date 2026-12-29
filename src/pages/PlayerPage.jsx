@@ -503,6 +503,15 @@ export default function PlayerPage() {
           </div>
         )}
 
+        {phase === 'ROUND_PAUSE' && (
+          <StatusCard
+            icon={<Clock className="w-8 h-8 text-[#c9a259]" />}
+            title={playerState.pauseState?.label || 'Készüljetek!'}
+            desc={playerState.pauseState?.sublabel || 'Pillanatokon belül indul a következő kör…'}
+            accent={team.fill}
+          />
+        )}
+
         {phase === 'BASE_SELECT' && (
           <StatusCard
             icon={<Castle className="w-8 h-8 text-[#c9a259]" />}

@@ -273,8 +273,10 @@ async function run() {
     assert.ok(undoRes.ok);
     assert.strictEqual(lastHostState.regions.find((r) => r.id === '1').owner, null, 'Undo should revert base click');
     await emitAck(host, 'host:random_bases', { roomCode: code });
-    assert.strictEqual(lastHostState.phase, 'EXPANSION_QUESTION', 'Random bases should enter expansion');
-    console.log('✅ Base select, Undo, and Random bases verified');
+    assert.strictEqual(lastHostState.phase, 'ROUND_PAUSE', 'Random bases should enter brief ROUND_PAUSE before expansion');
+    await emitAck(host, 'host:next', { roomCode: code });
+    assert.strictEqual(lastHostState.phase, 'EXPANSION_QUESTION', 'After pause should enter expansion');
+    console.log('✅ Base select, Undo, Random bases, and ROUND_PAUSE verified');
 
     // Track used question IDs (zero repeats!)
     const seenEstIds = new Set();
@@ -282,7 +284,9 @@ async function run() {
 
     // Play full expansion phase until BATTLE_SELECT
     while (lastHostState.phase !== 'BATTLE_SELECT') {
-      if (lastHostState.phase === 'EXPANSION_QUESTION') {
+      if (lastHostState.phase === 'ROUND_PAUSE') {
+        await emitAck(host, 'host:next', { roomCode: code });
+      } else if (lastHostState.phase === 'EXPANSION_QUESTION') {
         const q = lastHostState.currentQuestion;
         assert.ok(!seenEstIds.has(q.id), `Repeated estimation question: ${q.id}`);
         seenEstIds.add(q.id);

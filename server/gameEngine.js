@@ -143,6 +143,7 @@ export class GameManager {
         running: false,
         endAt: null,
       },
+      pauseState: null,
       undoStack: [],
       notice: null,
       lastEventSeq: 0,
@@ -211,6 +212,7 @@ export class GameManager {
       lastResult: clone(room.lastResult),
       usedMcIds: clone(room.usedMcIds),
       usedEstIds: clone(room.usedEstIds),
+      pauseState: clone(room.pauseState),
       notice: clone(room.notice),
     };
     room.undoStack.push(snapshot);
@@ -235,6 +237,7 @@ export class GameManager {
     room.lastResult = snap.lastResult;
     room.usedMcIds = snap.usedMcIds;
     room.usedEstIds = snap.usedEstIds;
+    room.pauseState = snap.pauseState || null;
     room.notice = snap.notice;
 
     // Preserve live socket/connection/session fields on teams!
@@ -312,6 +315,11 @@ export class GameManager {
   tick() {
     const now = Date.now();
     for (const room of this.rooms.values()) {
+      if (room.phase === 'ROUND_PAUSE' && room.pauseState && now >= room.pauseState.until) {
+        this.finishPause(room);
+        if (this.onRoomUpdated) this.onRoomUpdated(room);
+        continue;
+      }
       if (!room.timer.running || !room.timer.endAt) continue;
       if (now >= room.timer.endAt) {
         room.timer.remainingMs = 0;
@@ -320,6 +328,31 @@ export class GameManager {
         this.forceReveal(room, true);
         if (this.onRoomUpdated) this.onRoomUpdated(room);
       }
+    }
+  }
+
+  enterPause(room, label, sublabel, nextAction, durationMs = 2200) {
+    this.stopTimer(room);
+    room.currentQuestion = null;
+    room.phase = 'ROUND_PAUSE';
+    room.pauseState = {
+      label,
+      sublabel,
+      nextAction,
+      durationMs,
+      startedAt: Date.now(),
+      until: Date.now() + durationMs,
+    };
+  }
+
+  finishPause(room) {
+    const ps = room.pauseState;
+    room.pauseState = null;
+    if (!ps) return;
+    if (ps.nextAction === 'start_expansion_question') {
+      this.startExpansionQuestion(room);
+    } else if (ps.nextAction === 'start_battle_phase') {
+      this.startBattlePhase(room);
     }
   }
 
@@ -429,6 +462,7 @@ export class GameManager {
     room.basePickOrder = TEAM_DEFS.map((d) => d.id);
     room.currentQuestion = null;
     room.lastResult = null;
+    room.pauseState = null;
     room.phase = 'BASE_SELECT';
     this.stopTimer(room);
     this.emitEvent(room, 'game_start');
@@ -462,6 +496,7 @@ export class GameManager {
     room.lastResult = null;
     room.usedMcIds = [];
     room.usedEstIds = [];
+    room.pauseState = null;
     room.undoStack = [];
     room.notice = null;
     this.emitEvent(room, 'new_game');
@@ -491,8 +526,8 @@ export class GameManager {
     });
     room.basePickOrder = [];
     this.recalcScores(room);
-    this.emitEvent(room, 'capture', { regionId: shuffledTriple[2] });
-    this.startExpansionQuestion(room);
+    this.emitEvent(room, 'capture', { regionId: shuffledTriple[2], teamId: TEAM_DEFS[2].id });
+    this.enterPause(room, 'Bázisok felállítva!', 'Indul a terjeszkedés…', 'start_expansion_question', 2200);
     return { ok: true };
   }
 
@@ -613,7 +648,7 @@ export class GameManager {
       this.emitEvent(room, 'capture', { regionId: region.id, teamId });
 
       if (room.basePickOrder.length === 0) {
-        this.startExpansionQuestion(room);
+        this.enterPause(room, 'Bázisok felállítva!', 'Indul a terjeszkedés…', 'start_expansion_question', 2200);
       }
       return { ok: true };
     }
@@ -636,9 +671,9 @@ export class GameManager {
 
       const freeLeft = this.getFreeRegions(room).length;
       if (freeLeft === 0) {
-        this.startBattlePhase(room);
+        this.enterPause(room, 'Minden terület elkelt!', 'Kezdődik a harc fázis…', 'start_battle_phase', 2200);
       } else if (room.expansionState.pickQueue.length === 0) {
-        this.startExpansionQuestion(room);
+        this.enterPause(room, 'Terület elfoglalva!', 'Következő tippelős kérdés indul…', 'start_expansion_question', 2000);
       }
       return { ok: true };
     }
@@ -949,6 +984,11 @@ export class GameManager {
   }
 
   hostNext(room) {
+    if (room.phase === 'ROUND_PAUSE') {
+      this.finishPause(room);
+      return { ok: true };
+    }
+
     if (room.phase === 'EXPANSION_RESULT') {
       if (this.getFreeRegions(room).length === 0) {
         this.startBattlePhase(room);
@@ -1014,6 +1054,7 @@ export class GameManager {
 
   endGameNow(room) {
     this.stopTimer(room);
+    room.pauseState = null;
     this.recalcScores(room);
     room.phase = 'GAME_OVER';
     room.currentQuestion = null;
@@ -1200,6 +1241,14 @@ export class GameManager {
         remainingMs: this.getRemainingMs(room),
         running: room.timer.running,
       },
+      pauseState: room.pauseState
+        ? {
+            label: room.pauseState.label,
+            sublabel: room.pauseState.sublabel,
+            durationMs: room.pauseState.durationMs,
+            remainingMs: Math.max(0, room.pauseState.until - Date.now()),
+          }
+        : null,
       undoCount: room.undoStack.length,
       freeRegionCount: this.getFreeRegions(room).length,
       usedCounts: {
@@ -1278,6 +1327,12 @@ export class GameManager {
         remainingMs: this.getRemainingMs(room),
         running: room.timer.running,
       },
+      pauseState: room.pauseState
+        ? {
+            label: room.pauseState.label,
+            sublabel: room.pauseState.sublabel,
+          }
+        : null,
       rankings: room.phase === 'GAME_OVER' ? this.getRankings(room) : null,
     };
   }

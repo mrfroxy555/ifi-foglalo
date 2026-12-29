@@ -395,6 +395,27 @@ export default function HostPage() {
                   </>
                 )}
 
+                {state.phase === 'ROUND_PAUSE' && state.pauseState && (
+                  <div className="flex flex-col gap-2 py-1 animate-pop-in">
+                    <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#c9a259]">
+                      Következő lépés
+                    </div>
+                    <div className="font-display text-2xl font-extrabold text-[#f3efe6] leading-tight">
+                      {state.pauseState.label}
+                    </div>
+                    <p className="text-xs text-[#98938a]">{state.pauseState.sublabel}</p>
+                    <div className="h-1.5 w-full bg-white/10 rounded-full overflow-hidden mt-1">
+                      <div
+                        className="h-full bg-[#c9a259] rounded-full"
+                        style={{
+                          width: '100%',
+                          animation: `pause-drain ${state.pauseState.durationMs || 2000}ms linear forwards`,
+                        }}
+                      />
+                    </div>
+                  </div>
+                )}
+
                 {['EXPANSION_QUESTION', 'EXPANSION_RESULT', 'BATTLE_MC_QUESTION', 'BATTLE_MC_RESULT', 'BATTLE_TIEBREAKER', 'BATTLE_RESULT'].includes(state.phase) && (
                   <div className="text-xs font-bold uppercase tracking-wider text-[#98938a] text-center py-1">
                     {defender ? `${attacker?.name} vs ${defender?.name}` : 'Tippelős kör folyamatban'}

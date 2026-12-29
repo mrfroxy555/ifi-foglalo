@@ -67,6 +67,11 @@
   animation: dash-flow 0.75s linear infinite;
 }
 
+@keyframes pause-drain {
+  from { transform: scaleX(1); transform-origin: left center; }
+  to { transform: scaleX(0); transform-origin: left center; }
+}
+
 @keyframes capture-ripple {
   0% {
     r: 12;

@@ -131,8 +131,11 @@ async function runSimulation() {
     await emitAck(host, 'host:click_region', { roomCode: code, regionId: '5' });
     await emitAck(host, 'host:click_region', { roomCode: code, regionId: '10' });
     await sleep(40);
+    assert.strictEqual(hostState.phase, 'ROUND_PAUSE', 'Should hold brief dramatic pause after 3rd base');
+    await emitAck(host, 'host:next', { roomCode: code });
+    await sleep(40);
     assert.strictEqual(hostState.phase, 'EXPANSION_QUESTION');
-    console.log('2. Bázisválasztás + Undo teszt OK (Bázisok: Piros=#1, Kék=#5, Zöld=#10).');
+    console.log('2. Bázisválasztás + Undo + hatásszünet teszt OK (Bázisok: Piros=#1, Kék=#5, Zöld=#10).');
 
     // 3. FULL EXPANSION PHASE (with tie-break, timeout, undo, reconnect & takeover!)
     const usedEst = new Set();
@@ -143,7 +146,9 @@ async function runSimulation() {
     let testedTakeover = false;
 
     while (hostState.phase !== 'BATTLE_SELECT') {
-      if (hostState.phase === 'EXPANSION_QUESTION') {
+      if (hostState.phase === 'ROUND_PAUSE') {
+        await emitAck(host, 'host:next', { roomCode: code });
+      } else if (hostState.phase === 'EXPANSION_QUESTION') {
         expRound++;
         const q = hostState.currentQuestion;
         assert.ok(!usedEst.has(q.id), `Duplicate estimation Q: ${q.id}`);

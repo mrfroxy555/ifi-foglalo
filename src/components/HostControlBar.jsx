@@ -30,7 +30,7 @@ export default function HostControlBar({
   const [endConfirm, setEndConfirm] = useState(false);
 
   const isQuestion = ['EXPANSION_QUESTION', 'BATTLE_MC_QUESTION', 'BATTLE_TIEBREAKER'].includes(state.phase);
-  const canNext = ['EXPANSION_RESULT', 'BATTLE_MC_RESULT', 'BATTLE_RESULT'].includes(state.phase);
+  const canNext = ['ROUND_PAUSE', 'EXPANSION_RESULT', 'BATTLE_MC_RESULT', 'BATTLE_RESULT'].includes(state.phase);
   const isBaseSelect = state.phase === 'BASE_SELECT';
   const isLobby = state.phase === 'LOBBY';
   const isGameOver = state.phase === 'GAME_OVER';
