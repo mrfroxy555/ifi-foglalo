@@ -96,7 +96,7 @@ export const MAP_REGIONS = [
   {
     id: '1',
     number: 1,
-    name: 'Hevesi Fejedelemség',
+    name: 'Gerics Báróság',
     svgPath: buildPoly(rev(E.e9_1), rev(E.e4_1), rev(E.e2_1), OUT.r1),
     labelX: 602,
     labelY: 660,
@@ -105,7 +105,7 @@ export const MAP_REGIONS = [
   {
     id: '2',
     number: 2,
-    name: 'Iskola Erőd',
+    name: 'Hevesi Fejedelemség',
     svgPath: buildPoly(rev(E.e3_2), OUT.r2, E.e2_1, rev(E.e4_2)),
     labelX: 646,
     labelY: 516,
@@ -114,7 +114,7 @@ export const MAP_REGIONS = [
   {
     id: '3',
     number: 3,
-    name: 'Kovács Erdészet',
+    name: 'Bocskor Fönnhatóság',
     svgPath: buildPoly(rev(E.e6_3), rev(E.e5_3), OUT.r3, E.e3_2, rev(E.e4_3)),
     labelX: 644,
     labelY: 382,
@@ -123,7 +123,7 @@ export const MAP_REGIONS = [
   {
     id: '4',
     number: 4,
-    name: 'Petőfi Kereszteződés',
+    name: 'Brazil Követség',
     svgPath: buildPoly(rev(E.e8_4), rev(E.e6_4), E.e4_3, E.e4_2, E.e4_1, rev(E.e9_4)),
     labelX: 492,
     labelY: 426,
@@ -132,7 +132,7 @@ export const MAP_REGIONS = [
   {
     id: '5',
     number: 5,
-    name: 'Bocskor Fennhatóság',
+    name: 'Károlyi Császárság',
     svgPath: buildPoly(rev(E.e7_5), OUT.r5, E.e5_3, rev(E.e6_5)),
     labelX: 702,
     labelY: 266,
@@ -141,7 +141,7 @@ export const MAP_REGIONS = [
   {
     id: '6',
     number: 6,
-    name: 'Óvoda Bástya',
+    name: 'Bagu I. Uradalom',
     svgPath: buildPoly(rev(E.e7_6), E.e6_5, E.e6_3, E.e6_4, rev(E.e8_6)),
     labelX: 536,
     labelY: 226,
@@ -150,7 +150,7 @@ export const MAP_REGIONS = [
   {
     id: '7',
     number: 7,
-    name: 'Sportpálya Aréna',
+    name: 'Bagu II. Várnagyság',
     svgPath: buildPoly(OUT.r7, E.e7_5, E.e7_6, rev(E.e10_7)),
     labelX: 564,
     labelY: 122,
@@ -159,7 +159,7 @@ export const MAP_REGIONS = [
   {
     id: '8',
     number: 8,
-    name: 'Paposi Nyugatvár',
+    name: 'Egyházközség',
     svgPath: buildPoly(OUT.r8, rev(E.e10_8), E.e8_6, E.e8_4, E.e8_9),
     labelX: 356,
     labelY: 238,
@@ -168,7 +168,7 @@ export const MAP_REGIONS = [
   {
     id: '9',
     number: 9,
-    name: 'Csatorna-vidék',
+    name: 'Kovács Erdészet',
     svgPath: buildPoly(OUT.r9, rev(E.e8_9), E.e9_4, E.e9_1),
     labelX: 320,
     labelY: 444,
@@ -177,7 +177,7 @@ export const MAP_REGIONS = [
   {
     id: '10',
     number: 10,
-    name: 'Esze Tamás Magaslat',
+    name: 'Kucser Grófság',
     svgPath: buildPoly(OUT.r10, E.e10_7, E.e10_8),
     labelX: 364,
     labelY: 112,
