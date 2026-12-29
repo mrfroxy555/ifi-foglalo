@@ -1,0 +1,186 @@
+{
+  "_leiras": "Ifi Foglaló kérdésbank. Egy meccsen belül a szerver soha nem ismétli ugyanazt a kérdést.",
+  "multipleChoice": [
+    {
+      "id": "mc_01",
+      "question": "Melyik fa fajtából építette Noé a bárkát?",
+      "options": ["Cédrusfából", "Góferfából", "Olajfából", "Akácfából"],
+      "correctIndex": 1,
+      "reference": "1Mózes 6,14"
+    },
+    {
+      "id": "mc_02",
+      "question": "Hány sima követ választott ki Dávid a patakból Góliát ellen?",
+      "options": ["Három", "Öt", "Hét", "Tíz"],
+      "correctIndex": 1,
+      "reference": "1Sámuel 17,40"
+    },
+    {
+      "id": "mc_03",
+      "question": "Melyik volt a legelső csapás Egyiptomban Mózes idején?",
+      "options": ["Békák", "Sáskajárás", "A Nílus vérré válása", "Sötétség"],
+      "correctIndex": 2,
+      "reference": "2Mózes 7,20"
+    },
+    {
+      "id": "mc_04",
+      "question": "Melyik városba küldte Isten Jónás prófétát prédikálni?",
+      "options": ["Babilonba", "Ninivébe", "Tarsísba", "Jerikóba"],
+      "correctIndex": 1,
+      "reference": "Jónás 1,2"
+    },
+    {
+      "id": "mc_05",
+      "question": "Hová dobták Dánielt, mert nem hagyta abba az imádkozást?",
+      "options": ["Tüzes kemencébe", "Börtönverembe", "Oroszlánok vermébe", "Tengerbe"],
+      "correctIndex": 2,
+      "reference": "Dániel 6,17"
+    },
+    {
+      "id": "mc_06",
+      "question": "Melyik városba tartott Saul (Pál apostol), amikor megjelent neki Jézus?",
+      "options": ["Antiókhiába", "Damaszkuszba", "Rómába", "Korinthusba"],
+      "correctIndex": 1,
+      "reference": "Apostolok cselekedetei 9,3"
+    },
+    {
+      "id": "mc_07",
+      "question": "Mit mondott Jézus Péternek, hányszor fogja megtagadni Őt kakasszó előtt?",
+      "options": ["Kétszer", "Háromszor", "Négyszer", "Ötször"],
+      "correctIndex": 1,
+      "reference": "Máté 26,34"
+    },
+    {
+      "id": "mc_08",
+      "question": "Hol tette Jézus az első csodáját (a víz borrá változtatását)?",
+      "options": ["Názáretben", "Kapernaumban", "Kánában", "Betániában"],
+      "correctIndex": 2,
+      "reference": "János 2,1-11"
+    },
+    {
+      "id": "mc_09",
+      "question": "Melyik városban született Jézus?",
+      "options": ["Jeruzsálemben", "Betlehemben", "Názáretben", "Hebronban"],
+      "correctIndex": 1,
+      "reference": "Lukács 2,4-7"
+    },
+    {
+      "id": "mc_10",
+      "question": "Hány napja volt Lázár a sírban, mielőtt Jézus feltámasztotta?",
+      "options": ["Két napja", "Három napja", "Négy napja", "Hét napja"],
+      "correctIndex": 2,
+      "reference": "János 11,39"
+    },
+    {
+      "id": "mc_11",
+      "question": "Melyik evangéliumban olvasható a leghosszabban a Hegyi beszéd?",
+      "options": ["Máté", "Márk", "Lukács", "János"],
+      "correctIndex": 0,
+      "reference": "Máté 5–7"
+    },
+    {
+      "id": "mc_12",
+      "question": "Milyen jelenségek kísérték a Szentlélek kiáradását pünkösdkor?",
+      "options": ["Földrengés és hóesés", "Erős szélzúgás és lángnyelvek", "Villámlás és trombitaszó", "Napsötétedés és eső"],
+      "correctIndex": 1,
+      "reference": "Apostolok cselekedetei 2,2-3"
+    },
+    {
+      "id": "mc_13",
+      "question": "Mit adott Jákob Józsefnek ajándékba, amiért testvérei irigykedtek rá?",
+      "options": ["Aranygyűrűt", "Tarka ruhát", "Ezüst kelyhet", "Új sarut"],
+      "correctIndex": 1,
+      "reference": "1Mózes 37,3"
+    },
+    {
+      "id": "mc_14",
+      "question": "Milyen állat vitte Illés prófétának a kenyeret és húst a Kérit pataknál?",
+      "options": ["Galambok", "Hollók", "Sasok", "Fecskék"],
+      "correctIndex": 1,
+      "reference": "1Királyok 17,6"
+    },
+    {
+      "id": "mc_15",
+      "question": "Milyen fára mászott fel Zakeus Jerikóban, hogy lássa Jézust?",
+      "options": ["Fügefa", "Olajfa", "Eperfügefa", "Pálmafa"],
+      "correctIndex": 2,
+      "reference": "Lukács 19,4"
+    }
+  ],
+  "estimation": [
+    {
+      "id": "est_01",
+      "question": "Hány szék van az ifiteremben?",
+      "answer": 11,
+      "unit": "db"
+    },
+    {
+      "id": "est_02",
+      "question": "Mennyi ideig tartott a leghosszabb istentisztelet (percben)?",
+      "answer": 74,
+      "unit": "perc"
+    },
+    {
+      "id": "est_03",
+      "question": "Hány helyszínen volt eddig istentisztelet?",
+      "answer": 5,
+      "unit": "helyszín"
+    },
+    {
+      "id": "est_04",
+      "question": "Mennyi Papos lakossága?",
+      "answer": 800,
+      "unit": "fő",
+      "_megjegyzes": "PONTOSÍTANDÓ ADAT – kérlek, ellenőrizd és írd át a pontos számra!"
+    },
+    {
+      "id": "est_05",
+      "question": "Hány kilométer a Papos–Terény távolság?",
+      "answer": 250,
+      "unit": "km",
+      "_megjegyzes": "PONTOSÍTANDÓ ADAT – kérlek, ellenőrizd és írd át a pontos számra!"
+    },
+    {
+      "id": "est_06",
+      "question": "Hány könyvből áll a Biblia (Ó- és Újszövetség összesen)?",
+      "answer": 66,
+      "unit": "könyv"
+    },
+    {
+      "id": "est_07",
+      "question": "Hány zsoltár található a Zsoltárok könyvében?",
+      "answer": 150,
+      "unit": "db"
+    },
+    {
+      "id": "est_08",
+      "question": "Hány évig vándorolt Izrael népe a pusztában?",
+      "answer": 40,
+      "unit": "év"
+    },
+    {
+      "id": "est_09",
+      "question": "Hány éves volt Ábrahám, amikor Izsák megszületett?",
+      "answer": 100,
+      "unit": "év"
+    },
+    {
+      "id": "est_10",
+      "question": "Hány éves volt Jézus, amikor a szülei a jeruzsálemi templomban találták meg?",
+      "answer": 12,
+      "unit": "év"
+    },
+    {
+      "id": "est_11",
+      "question": "Hány évig épült Salamon temploma Jeruzsálemben?",
+      "answer": 7,
+      "unit": "év"
+    },
+    {
+      "id": "est_12",
+      "question": "Hány napig volt Jézus a feltámadás után a földön a mennybemenetelig?",
+      "answer": 40,
+      "unit": "nap"
+    }
+  ]
+}

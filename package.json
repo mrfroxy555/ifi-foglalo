@@ -1,0 +1,33 @@
+{
+  "name": "ifi-foglalo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ifi Foglaló — valós idejű, Honfoglaló-ihlette stratégiai bibliai kvízjáték",
+  "scripts": {
+    "dev:server": "node server/index.js --port=3001",
+    "dev:client": "vite --host",
+    "dev": "concurrently \"node server/index.js --port=3001\" \"vite --host\"",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "test:e2e": "node test/e2e-verify.mjs"
+  },
+  "dependencies": {
+    "canvas-confetti": "^1.9.3",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "lucide-react": "^0.475.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "tailwindcss": "^4.0.9",
+    "vite": "^6.2.0"
+  }
+}
