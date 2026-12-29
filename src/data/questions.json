@@ -1,110 +1,2215 @@
 {
-  "_leiras": "Ifi Foglaló kérdésbank. Egy meccsen belül a szerver soha nem ismétli ugyanazt a kérdést.",
+  "_leiras": "Ifi Foglaló kérdésbank (170 bibliai feleletválasztós + 12 tippelős kérdés). Egy meccsen belül a szerver soha nem ismétli ugyanazt a kérdést.",
   "multipleChoice": [
     {
-      "id": "mc_01",
+      "id": "mc_001",
+      "difficulty": "easy",
+      "question": "Melyik napon teremtette Isten a világosságot?",
+      "options": [
+        "Az első napon",
+        "A második napon",
+        "A harmadik napon",
+        "A negyedik napon"
+      ],
+      "correctIndex": 0,
+      "reference": "1Mózes 1,3-5"
+    },
+    {
+      "id": "mc_002",
+      "difficulty": "easy",
+      "question": "Melyik napon pihent meg Isten a teremtés munkájától?",
+      "options": [
+        "Az ötödik napon",
+        "A hatodik napon",
+        "A hetedik napon",
+        "A nyolcadik napon"
+      ],
+      "correctIndex": 2,
+      "reference": "1Mózes 2,2"
+    },
+    {
+      "id": "mc_003",
+      "difficulty": "easy",
+      "question": "Melyik kertbe helyezte Isten Ádámot és Évát?",
+      "options": [
+        "Gecsemáné kertjébe",
+        "Kármel kertjébe",
+        "Sáron kertjébe",
+        "Éden kertjébe"
+      ],
+      "correctIndex": 3,
+      "reference": "1Mózes 2,8"
+    },
+    {
+      "id": "mc_004",
+      "difficulty": "easy",
+      "question": "Melyik állat kísértette meg Évát az Éden kertjében?",
+      "options": [
+        "A kígyó",
+        "Az oroszlán",
+        "A holló",
+        "A róka"
+      ],
+      "correctIndex": 0,
+      "reference": "1Mózes 3,1"
+    },
+    {
+      "id": "mc_005",
+      "difficulty": "easy",
+      "question": "Mi volt Ádám és Éva első két fiának a neve?",
+      "options": [
+        "Jákob és Ézsau",
+        "Sém és Hám",
+        "Izsák és Izmael",
+        "Káin és Ábel"
+      ],
+      "correctIndex": 3,
+      "reference": "1Mózes 4,1-2"
+    },
+    {
+      "id": "mc_006",
+      "difficulty": "easy",
+      "question": "Mivel foglalkozott Ábel?",
+      "options": [
+        "Juhpásztor volt",
+        "Földműves volt",
+        "Ács volt",
+        "Halász volt"
+      ],
+      "correctIndex": 0,
+      "reference": "1Mózes 4,2"
+    },
+    {
+      "id": "mc_007",
+      "difficulty": "medium",
+      "question": "Hogyan hívták Ádám és Éva harmadik megnevezett fiát, aki Ábel helyett született?",
+      "options": [
+        "Énók",
+        "Metúselah",
+        "Lámek",
+        "Sét"
+      ],
+      "correctIndex": 3,
+      "reference": "1Mózes 4,25"
+    },
+    {
+      "id": "mc_008",
+      "difficulty": "medium",
+      "question": "Ki élt a leghosszabb ideig a Biblia szerint (969 évet)?",
+      "options": [
+        "Metúselah",
+        "Noé",
+        "Ádám",
+        "Ábrahám"
+      ],
+      "correctIndex": 0,
+      "reference": "1Mózes 5,27"
+    },
+    {
+      "id": "mc_009",
+      "difficulty": "easy",
       "question": "Melyik fa fajtából építette Noé a bárkát?",
-      "options": ["Cédrusfából", "Góferfából", "Olajfából", "Akácfából"],
-      "correctIndex": 1,
+      "options": [
+        "Cédrusfából",
+        "Akácfából",
+        "Olajfából",
+        "Góferfából"
+      ],
+      "correctIndex": 3,
       "reference": "1Mózes 6,14"
     },
     {
-      "id": "mc_02",
+      "id": "mc_010",
+      "difficulty": "easy",
+      "question": "Melyik madár tért vissza olajfalevéllel a csőrében Noé bárkájához?",
+      "options": [
+        "Galamb",
+        "Holló",
+        "Fecske",
+        "Veréb"
+      ],
+      "correctIndex": 0,
+      "reference": "1Mózes 8,11"
+    },
+    {
+      "id": "mc_011",
+      "difficulty": "easy",
+      "question": "Melyik hegyen feneklett meg Noé bárkája az özönvíz után?",
+      "options": [
+        "A Sínai-hegyen",
+        "A Kármel-hegyen",
+        "Az Olajfák hegyén",
+        "Az Ararát hegyén"
+      ],
+      "correctIndex": 3,
+      "reference": "1Mózes 8,4"
+    },
+    {
+      "id": "mc_012",
+      "difficulty": "easy",
+      "question": "Mi lett Isten és Noé szövetségének jele az égen az özönvíz után?",
+      "options": [
+        "A szivárvány",
+        "Egy csillag",
+        "A napfogyatkozás",
+        "Egy tűzoszlop"
+      ],
+      "correctIndex": 0,
+      "reference": "1Mózes 9,13"
+    },
+    {
+      "id": "mc_013",
+      "difficulty": "easy",
+      "question": "Hol zavarta össze Isten az emberek nyelvét, amikor égig érő tornyot akartak építeni?",
+      "options": [
+        "Ninivében",
+        "Jerikóban",
+        "Szodomában",
+        "Bábelben"
+      ],
+      "correctIndex": 3,
+      "reference": "1Mózes 11,9"
+    },
+    {
+      "id": "mc_014",
+      "difficulty": "easy",
+      "question": "Hogyan hívták Ábrahám feleségét?",
+      "options": [
+        "Sára",
+        "Ráhel",
+        "Rebeka",
+        "Lea"
+      ],
+      "correctIndex": 0,
+      "reference": "1Mózes 17,15"
+    },
+    {
+      "id": "mc_015",
+      "difficulty": "easy",
+      "question": "Mi volt Ábrahám unokaöccsének a neve, aki Szodomában lakott?",
+      "options": [
+        "Lábán",
+        "Áron",
+        "Izmael",
+        "Lót"
+      ],
+      "correctIndex": 3,
+      "reference": "1Mózes 13,12"
+    },
+    {
+      "id": "mc_016",
+      "difficulty": "easy",
+      "question": "Mivé vált Lót felesége, amikor Szodomából menekülve hátranézett?",
+      "options": [
+        "Sóbálvánnyá",
+        "Kősziklává",
+        "Hamukupaccá",
+        "Fává"
+      ],
+      "correctIndex": 0,
+      "reference": "1Mózes 19,26"
+    },
+    {
+      "id": "mc_017",
+      "difficulty": "easy",
+      "question": "Melyik állatot találta Ábrahám a bokorban fennakadva Izsák helyett áldozatul?",
+      "options": [
+        "Egy kiskecskét",
+        "Egy kost",
+        "Egy galambot",
+        "Egy borjút"
+      ],
+      "correctIndex": 1,
+      "reference": "1Mózes 22,13"
+    },
+    {
+      "id": "mc_018",
+      "difficulty": "easy",
+      "question": "Miért adta el Ézsau az elsőszülöttségi jogát Jákobnak?",
+      "options": [
+        "Egy zacskó ezüstért",
+        "Egy tál lencsefőzelékért",
+        "Egy nyáj juhért",
+        "Egy sátorért"
+      ],
+      "correctIndex": 1,
+      "reference": "1Mózes 25,33-34"
+    },
+    {
+      "id": "mc_019",
+      "difficulty": "easy",
+      "question": "Mit látott Jákob álmában Bételben, amelyen angyalok jártak fel és le?",
+      "options": [
+        "Egy aranyhidat",
+        "Egy égig érő létrát",
+        "Egy fénylő folyót",
+        "Egy hegycsúcsot"
+      ],
+      "correctIndex": 1,
+      "reference": "1Mózes 28,12"
+    },
+    {
+      "id": "mc_020",
+      "difficulty": "easy",
+      "question": "Hány fia volt Jákobnak (Izrael törzseinek ősatyái)?",
+      "options": [
+        "Hét",
+        "Tíz",
+        "Tizenkettő",
+        "Tizennégy"
+      ],
+      "correctIndex": 2,
+      "reference": "1Mózes 35,22"
+    },
+    {
+      "id": "mc_021",
+      "difficulty": "easy",
+      "question": "Mit adott Jákob Józsefnek ajándékba, amiért testvérei irigykedtek rá?",
+      "options": [
+        "Aranygyűrűt",
+        "Új sarut",
+        "Ezüst kelyhet",
+        "Tarka ruhát"
+      ],
+      "correctIndex": 3,
+      "reference": "1Mózes 37,3"
+    },
+    {
+      "id": "mc_022",
+      "difficulty": "easy",
+      "question": "Melyik országban lett József a fáraó után a második leghatalmasabb ember?",
+      "options": [
+        "Egyiptomban",
+        "Asszíriában",
+        "Babilonban",
+        "Perzsiában"
+      ],
+      "correctIndex": 0,
+      "reference": "1Mózes 41,40-41"
+    },
+    {
+      "id": "mc_023",
+      "difficulty": "easy",
+      "question": "Mibe rejtette az édesanyja a kis Mózest, amikor a Nílus vizére tette?",
+      "options": [
+        "Faládába",
+        "Gyékénykosárba",
+        "Bőrzsákba",
+        "Cserépedénybe"
+      ],
+      "correctIndex": 1,
+      "reference": "2Mózes 2,3"
+    },
+    {
+      "id": "mc_024",
+      "difficulty": "easy",
+      "question": "Ki találta meg a kis Mózest a Nílus nádasában?",
+      "options": [
+        "Egy egyiptomi pásztor",
+        "Mózes bátyja, Áron",
+        "A fáraó lánya",
+        "Egy kereskedő"
+      ],
+      "correctIndex": 2,
+      "reference": "2Mózes 2,5"
+    },
+    {
+      "id": "mc_025",
+      "difficulty": "easy",
+      "question": "Milyen jelenségből szólt Isten Mózeshez a Hóreb hegyénél?",
+      "options": [
+        "Villámló felhőből",
+        "Földrengésből",
+        "Tűzoszlopból",
+        "Égő csipkebokorból"
+      ],
+      "correctIndex": 3,
+      "reference": "2Mózes 3,2-4"
+    },
+    {
+      "id": "mc_026",
+      "difficulty": "easy",
+      "question": "Ki volt Mózes bátyja, aki a szószólója lett a fáraó előtt?",
+      "options": [
+        "Áron",
+        "Káleb",
+        "Józsué",
+        "Húr"
+      ],
+      "correctIndex": 0,
+      "reference": "2Mózes 4,14-16"
+    },
+    {
+      "id": "mc_027",
+      "difficulty": "easy",
+      "question": "Melyik volt a legelső csapás Egyiptomban Mózes idején?",
+      "options": [
+        "Békák",
+        "A Nílus vérré válása",
+        "Sáskajárás",
+        "Sötétség"
+      ],
+      "correctIndex": 1,
+      "reference": "2Mózes 7,20"
+    },
+    {
+      "id": "mc_028",
+      "difficulty": "easy",
+      "question": "Hány csapást bocsátott Isten Egyiptomra a kivonulás előtt?",
+      "options": [
+        "Hét",
+        "Nyolc",
+        "Tíz",
+        "Tizenkettő"
+      ],
+      "correctIndex": 2,
+      "reference": "2Mózes 7–12"
+    },
+    {
+      "id": "mc_029",
+      "difficulty": "easy",
+      "question": "Mivel kellett az izraelitáknak megkenni az ajtófélfát az utolsó csapás éjszakáján?",
+      "options": [
+        "Olívaolajjal",
+        "Mézzel",
+        "A bárány vérével",
+        "Hamuval"
+      ],
+      "correctIndex": 2,
+      "reference": "2Mózes 12,7"
+    },
+    {
+      "id": "mc_030",
+      "difficulty": "easy",
+      "question": "Melyik tenger vált ketté Izrael népe előtt az egyiptomi kivonuláskor?",
+      "options": [
+        "A Földközi-tenger",
+        "A Galileai-tenger",
+        "A Holt-tenger",
+        "A Vörös-tenger (Sás-tenger)"
+      ],
+      "correctIndex": 3,
+      "reference": "2Mózes 14,21"
+    },
+    {
+      "id": "mc_031",
+      "difficulty": "easy",
+      "question": "Hogyan hívták a mennyei eledelt, amelyet Isten adott Izraelnek a pusztában?",
+      "options": [
+        "Manna",
+        "Kovásztalan kenyér",
+        "Mézeskalács",
+        "Fügekalács"
+      ],
+      "correctIndex": 0,
+      "reference": "2Mózes 16,15"
+    },
+    {
+      "id": "mc_032",
+      "difficulty": "easy",
+      "question": "Melyik hegyen kapta meg Mózes a Tízparancsolatot?",
+      "options": [
+        "A Nébó-hegyen",
+        "A Sínai-hegyen",
+        "A Tábor-hegyen",
+        "A Sion-hegyen"
+      ],
+      "correctIndex": 1,
+      "reference": "2Mózes 19,20"
+    },
+    {
+      "id": "mc_033",
+      "difficulty": "easy",
+      "question": "Milyen bálványt készített a nép, amíg Mózes a Sínai-hegyen volt?",
+      "options": [
+        "Rézkígyót",
+        "Ezüst oroszlánt",
+        "Aranyborjút",
+        "Kőszobrot"
+      ],
+      "correctIndex": 2,
+      "reference": "2Mózes 32,4"
+    },
+    {
+      "id": "mc_034",
+      "difficulty": "easy",
+      "question": "Mi volt elhelyezve a szövetség ládájában?",
+      "options": [
+        "Salamon koronája",
+        "Mózes saruja",
+        "Dávid parittyája",
+        "A Tízparancsolat két kőtáblája"
+      ],
+      "correctIndex": 3,
+      "reference": "2Mózes 25,16"
+    },
+    {
+      "id": "mc_035",
+      "difficulty": "easy",
+      "question": "Melyik parancsolat szól így: „Tiszteld apádat és anyádat”?",
+      "options": [
+        "A harmadik",
+        "A negyedik",
+        "Az ötödik",
+        "A hatodik"
+      ],
+      "correctIndex": 2,
+      "reference": "2Mózes 20,12"
+    },
+    {
+      "id": "mc_036",
+      "difficulty": "easy",
+      "question": "Ki volt Mózes nővére, aki tamburinnal dicsérte Istent a Vörös-tengernél?",
+      "options": [
+        "Mirjám",
+        "Debóra",
+        "Rúth",
+        "Eszter"
+      ],
+      "correctIndex": 0,
+      "reference": "2Mózes 15,20"
+    },
+    {
+      "id": "mc_037",
+      "difficulty": "medium",
+      "question": "Hány kémet küldött Mózes Kánaán földjének kikémlelésére?",
+      "options": [
+        "Hármat",
+        "Tizenkettőt",
+        "Hetet",
+        "Huszonnégyet"
+      ],
+      "correctIndex": 1,
+      "reference": "4Mózes 13,2-16"
+    },
+    {
+      "id": "mc_038",
+      "difficulty": "medium",
+      "question": "Melyik két kém bízott Istenben és bátorította a népet Kánaán elfoglalására?",
+      "options": [
+        "Áron és Húr",
+        "Dávid és Jonatán",
+        "Józsué és Káleb",
+        "Gedeon és Sámson"
+      ],
+      "correctIndex": 2,
+      "reference": "4Mózes 14,6-9"
+    },
+    {
+      "id": "mc_039",
+      "difficulty": "medium",
+      "question": "Milyen állat szólalt meg emberi hangon Bálám prófétához?",
+      "options": [
+        "A tevéje",
+        "A kutyája",
+        "A lova",
+        "A szamara"
+      ],
+      "correctIndex": 3,
+      "reference": "4Mózes 22,28"
+    },
+    {
+      "id": "mc_040",
+      "difficulty": "medium",
+      "question": "Mit kellett Mózesnek póznára emelnie a pusztában, hogy a megmart emberek meggyógyuljanak?",
+      "options": [
+        "Egy aranypajzsot",
+        "Egy rézkígyót",
+        "Egy olajágat",
+        "Egy fehér zászlót"
+      ],
+      "correctIndex": 1,
+      "reference": "4Mózes 21,8-9"
+    },
+    {
+      "id": "mc_041",
+      "difficulty": "hard",
+      "question": "Mi volt Mózes feleségének a neve, Jetró midjáni pap lányáé?",
+      "options": [
+        "Cippóra",
+        "Keturá",
+        "Zilpa",
+        "Bilha"
+      ],
+      "correctIndex": 0,
+      "reference": "2Mózes 2,21"
+    },
+    {
+      "id": "mc_042",
+      "difficulty": "hard",
+      "question": "Melyik hegyről láthatta meg Mózes az Ígéret Földjét a halála előtt?",
+      "options": [
+        "A Gilbóa-hegyről",
+        "A Nébó-hegyről",
+        "A Hermón-hegyről",
+        "A Gerizim-hegyről"
+      ],
+      "correctIndex": 1,
+      "reference": "5Mózes 34,1"
+    },
+    {
+      "id": "mc_043",
+      "difficulty": "easy",
+      "question": "Ki vezette be Izrael népét az Ígéret Földjére Mózes halála után?",
+      "options": [
+        "Áron",
+        "Sámuel",
+        "Józsué",
+        "Gedeon"
+      ],
+      "correctIndex": 2,
+      "reference": "Józsué 1,1-2"
+    },
+    {
+      "id": "mc_044",
+      "difficulty": "easy",
+      "question": "Melyik folyón keltek át száraz lábbal az izraeliták Kánaánba érkezve?",
+      "options": [
+        "Az Eufráteszen",
+        "A Níluson",
+        "A Tigrisen",
+        "A Jordánon"
+      ],
+      "correctIndex": 3,
+      "reference": "Józsué 3,17"
+    },
+    {
+      "id": "mc_045",
+      "difficulty": "easy",
+      "question": "Melyik város falai omlottak le, miután Izrael hét napon át körüljárta és megfújta a kürtöket?",
+      "options": [
+        "Jerikó",
+        "Jeruzsálem",
+        "Betlehem",
+        "Hebron"
+      ],
+      "correctIndex": 0,
+      "reference": "Józsué 6,20"
+    },
+    {
+      "id": "mc_046",
+      "difficulty": "easy",
+      "question": "Ki rejtette el Jerikóban a két izraeli kémet a háza tetején?",
+      "options": [
+        "Rúth",
+        "Ráháb",
+        "Naómi",
+        "Eszter"
+      ],
+      "correctIndex": 1,
+      "reference": "Józsué 2,1-6"
+    },
+    {
+      "id": "mc_047",
+      "difficulty": "medium",
+      "question": "Milyen színű zsinórt kellett Ráhábnak kikötnie az ablakába megkülönböztető jelként?",
+      "options": [
+        "Kék",
+        "Fehér",
+        "Karmazsinpiros",
+        "Arany"
+      ],
+      "correctIndex": 2,
+      "reference": "Józsué 2,18"
+    },
+    {
+      "id": "mc_048",
+      "difficulty": "easy",
+      "question": "Melyik bírát támogatta Isten, hogy mindössze 300 emberrel legyőzze a midjánitákat?",
+      "options": [
+        "Sámsont",
+        "Jeftét",
+        "Bárákot",
+        "Gedeont"
+      ],
+      "correctIndex": 3,
+      "reference": "Bírák 7,7"
+    },
+    {
+      "id": "mc_049",
+      "difficulty": "medium",
+      "question": "Mivel kért jelet Gedeon Istentől a csatába indulás előtt?",
+      "options": [
+        "Egy kősziklával",
+        "Egy gyapjúfürttel és harmattal",
+        "Egy pálmaággal",
+        "Egy mécsessel"
+      ],
+      "correctIndex": 1,
+      "reference": "Bírák 6,36-40"
+    },
+    {
+      "id": "mc_050",
+      "difficulty": "easy",
+      "question": "Ki volt az egyetlen női bíró és prófétanő a Bírák könyvében?",
+      "options": [
+        "Debóra",
+        "Mirjám",
+        "Anna",
+        "Hulda"
+      ],
+      "correctIndex": 0,
+      "reference": "Bírák 4,4"
+    },
+    {
+      "id": "mc_051",
+      "difficulty": "easy",
+      "question": "Miben rejlett Sámson különleges erejének titka?",
+      "options": [
+        "A gyűrűjében",
+        "A levágatlan hajában",
+        "A kardjában",
+        "A köpenyében"
+      ],
+      "correctIndex": 1,
+      "reference": "Bírák 16,17"
+    },
+    {
+      "id": "mc_052",
+      "difficulty": "easy",
+      "question": "Ki csapta be Sámsont, és árulta el erejének titkát a filiszteusoknak?",
+      "options": [
+        "Jézabel",
+        "Betsabé",
+        "Delila",
+        "Ráháb"
+      ],
+      "correctIndex": 2,
+      "reference": "Bírák 16,18-19"
+    },
+    {
+      "id": "mc_053",
+      "difficulty": "easy",
+      "question": "Milyen ragadozó állatot győzött le Sámson puszta kézzel?",
+      "options": [
+        "Medvét",
+        "Leopárdot",
+        "Farkast",
+        "Oroszlánt"
+      ],
+      "correctIndex": 3,
+      "reference": "Bírák 14,5-6"
+    },
+    {
+      "id": "mc_054",
+      "difficulty": "easy",
+      "question": "Kinek mondta Rúth a híres mondatot: „Ahová te mégy, oda megyek, néped az én népem, és Istened az én Istenem”?",
+      "options": [
+        "Anyósának, Naóminak",
+        "Boáznak",
+        "Sárának",
+        "Ráhelnek"
+      ],
+      "correctIndex": 0,
+      "reference": "Rúth 1,16"
+    },
+    {
+      "id": "mc_055",
+      "difficulty": "easy",
+      "question": "Ki vette feleségül Rúthot Betlehemben?",
+      "options": [
+        "Isai",
+        "Boáz",
+        "Dávid",
+        "Éli"
+      ],
+      "correctIndex": 1,
+      "reference": "Rúth 4,13"
+    },
+    {
+      "id": "mc_056",
+      "difficulty": "hard",
+      "question": "Melyik balkezes bíró ölte meg Eglón moábi királyt?",
+      "options": [
+        "Otniél",
+        "Samgar",
+        "Éhúd",
+        "Abimelek"
+      ],
+      "correctIndex": 2,
+      "reference": "Bírák 3,15-21"
+    },
+    {
+      "id": "mc_057",
+      "difficulty": "hard",
+      "question": "Melyik városnál parancsolta Józsué a napnak és a holdnak, hogy álljanak meg?",
+      "options": [
+        "Megiddónál",
+        "Bételnél",
+        "Lákisnál",
+        "Gibeónnál"
+      ],
+      "correctIndex": 3,
+      "reference": "Józsué 10,12"
+    },
+    {
+      "id": "mc_058",
+      "difficulty": "easy",
+      "question": "Hogyan hívták Sámuel édesanyját, aki buzgón imádkozott gyermekért?",
+      "options": [
+        "Anna",
+        "Erzsébet",
+        "Mária",
+        "Rebeka"
+      ],
+      "correctIndex": 0,
+      "reference": "1Sámuel 1,20"
+    },
+    {
+      "id": "mc_059",
+      "difficulty": "easy",
+      "question": "Kihez szaladt a kis Sámuel háromszor éjszaka, mert azt hitte, ő szólította?",
+      "options": [
+        "Apjához, Elkánához",
+        "Éli paphoz",
+        "Saul királyhoz",
+        "Dávidhoz"
+      ],
+      "correctIndex": 1,
+      "reference": "1Sámuel 3,4-8"
+    },
+    {
+      "id": "mc_060",
+      "difficulty": "easy",
+      "question": "Ki volt Izrael legelső királya?",
+      "options": [
+        "Dávid",
+        "Salamon",
+        "Saul",
+        "Sámuel"
+      ],
+      "correctIndex": 2,
+      "reference": "1Sámuel 10,1"
+    },
+    {
+      "id": "mc_061",
+      "difficulty": "easy",
+      "question": "Mi volt Dávid foglalkozása, mielőtt király lett?",
+      "options": [
+        "Kovács",
+        "Halász",
+        "Katona",
+        "Pásztor"
+      ],
+      "correctIndex": 3,
+      "reference": "1Sámuel 16,11"
+    },
+    {
+      "id": "mc_062",
+      "difficulty": "easy",
+      "question": "Melyik hangszeren játszott Dávid Saul királynak, hogy megnyugtassa őt?",
+      "options": [
+        "Hárfán (lanton)",
+        "Furulyán",
+        "Dobon",
+        "Trombitán"
+      ],
+      "correctIndex": 0,
+      "reference": "1Sámuel 16,23"
+    },
+    {
+      "id": "mc_063",
+      "difficulty": "easy",
       "question": "Hány sima követ választott ki Dávid a patakból Góliát ellen?",
-      "options": ["Három", "Öt", "Hét", "Tíz"],
+      "options": [
+        "Három",
+        "Öt",
+        "Hét",
+        "Tíz"
+      ],
       "correctIndex": 1,
       "reference": "1Sámuel 17,40"
     },
     {
-      "id": "mc_03",
-      "question": "Melyik volt a legelső csapás Egyiptomban Mózes idején?",
-      "options": ["Békák", "Sáskajárás", "A Nílus vérré válása", "Sötétség"],
-      "correctIndex": 2,
-      "reference": "2Mózes 7,20"
-    },
-    {
-      "id": "mc_04",
-      "question": "Melyik városba küldte Isten Jónás prófétát prédikálni?",
-      "options": ["Babilonba", "Ninivébe", "Tarsísba", "Jerikóba"],
+      "id": "mc_064",
+      "difficulty": "easy",
+      "question": "Milyen fegyverrel győzte le Dávid Góliátot?",
+      "options": [
+        "Karddal",
+        "Parittyával és kővel",
+        "Íjjal",
+        "Lándzsával"
+      ],
       "correctIndex": 1,
-      "reference": "Jónás 1,2"
+      "reference": "1Sámuel 17,49"
     },
     {
-      "id": "mc_05",
-      "question": "Hová dobták Dánielt, mert nem hagyta abba az imádkozást?",
-      "options": ["Tüzes kemencébe", "Börtönverembe", "Oroszlánok vermébe", "Tengerbe"],
+      "id": "mc_065",
+      "difficulty": "easy",
+      "question": "Ki volt Dávid legjobb barátja, Saul király fia?",
+      "options": [
+        "Absolon",
+        "Abner",
+        "Jonatán",
+        "Joáb"
+      ],
       "correctIndex": 2,
-      "reference": "Dániel 6,17"
+      "reference": "1Sámuel 18,1-3"
     },
     {
-      "id": "mc_06",
-      "question": "Melyik városba tartott Saul (Pál apostol), amikor megjelent neki Jézus?",
-      "options": ["Antiókhiába", "Damaszkuszba", "Rómába", "Korinthusba"],
-      "correctIndex": 1,
-      "reference": "Apostolok cselekedetei 9,3"
+      "id": "mc_066",
+      "difficulty": "easy",
+      "question": "Melyik város lett Dávid király fővárosa?",
+      "options": [
+        "Samária",
+        "Názáret",
+        "Jerikó",
+        "Jeruzsálem"
+      ],
+      "correctIndex": 3,
+      "reference": "2Sámuel 5,6-9"
     },
     {
-      "id": "mc_07",
-      "question": "Mit mondott Jézus Péternek, hányszor fogja megtagadni Őt kakasszó előtt?",
-      "options": ["Kétszer", "Háromszor", "Négyszer", "Ötször"],
-      "correctIndex": 1,
-      "reference": "Máté 26,34"
-    },
-    {
-      "id": "mc_08",
-      "question": "Hol tette Jézus az első csodáját (a víz borrá változtatását)?",
-      "options": ["Názáretben", "Kapernaumban", "Kánában", "Betániában"],
-      "correctIndex": 2,
-      "reference": "János 2,1-11"
-    },
-    {
-      "id": "mc_09",
-      "question": "Melyik városban született Jézus?",
-      "options": ["Jeruzsálemben", "Betlehemben", "Názáretben", "Hebronban"],
-      "correctIndex": 1,
-      "reference": "Lukács 2,4-7"
-    },
-    {
-      "id": "mc_10",
-      "question": "Hány napja volt Lázár a sírban, mielőtt Jézus feltámasztotta?",
-      "options": ["Két napja", "Három napja", "Négy napja", "Hét napja"],
-      "correctIndex": 2,
-      "reference": "János 11,39"
-    },
-    {
-      "id": "mc_11",
-      "question": "Melyik evangéliumban olvasható a leghosszabban a Hegyi beszéd?",
-      "options": ["Máté", "Márk", "Lukács", "János"],
+      "id": "mc_067",
+      "difficulty": "easy",
+      "question": "Mit kért Salamon király Istentől álmában, amikor bármit kérhetett volna?",
+      "options": [
+        "Bölcsességet",
+        "Gazdagságot",
+        "Hosszú életet",
+        "Győzelmet az ellenségei felett"
+      ],
       "correctIndex": 0,
-      "reference": "Máté 5–7"
+      "reference": "1Királyok 3,9"
     },
     {
-      "id": "mc_12",
-      "question": "Milyen jelenségek kísérték a Szentlélek kiáradását pünkösdkor?",
-      "options": ["Földrengés és hóesés", "Erős szélzúgás és lángnyelvek", "Villámlás és trombitaszó", "Napsötétedés és eső"],
+      "id": "mc_068",
+      "difficulty": "easy",
+      "question": "Ki építette fel az első jeruzsálemi templomot?",
+      "options": [
+        "Dávid",
+        "Salamon",
+        "Saul",
+        "Mózes"
+      ],
       "correctIndex": 1,
-      "reference": "Apostolok cselekedetei 2,2-3"
+      "reference": "1Királyok 6,1"
     },
     {
-      "id": "mc_13",
-      "question": "Mit adott Jákob Józsefnek ajándékba, amiért testvérei irigykedtek rá?",
-      "options": ["Aranygyűrűt", "Tarka ruhát", "Ezüst kelyhet", "Új sarut"],
-      "correctIndex": 1,
-      "reference": "1Mózes 37,3"
+      "id": "mc_069",
+      "difficulty": "easy",
+      "question": "Melyik királynő utazott messziről Salamonhoz, hogy próbára tegye a bölcsességét?",
+      "options": [
+        "Eszter királyné",
+        "Kleopátra",
+        "Sába királynője",
+        "Vasti királyné"
+      ],
+      "correctIndex": 2,
+      "reference": "1Királyok 10,1"
     },
     {
-      "id": "mc_14",
+      "id": "mc_070",
+      "difficulty": "medium",
+      "question": "Melyik próféta feddte meg Dávid királyt egy szegény ember bárányáról szóló példázattal?",
+      "options": [
+        "Sámuel",
+        "Ézsaiás",
+        "Illés",
+        "Nátán"
+      ],
+      "correctIndex": 3,
+      "reference": "2Sámuel 12,1-7"
+    },
+    {
+      "id": "mc_071",
+      "difficulty": "medium",
+      "question": "Hogyan hívták Dávid lázadó fiát, akinek a hosszú haja fennakadt egy tölgyfa ágain?",
+      "options": [
+        "Absolon",
+        "Salamon",
+        "Adónija",
+        "Amnón"
+      ],
+      "correctIndex": 0,
+      "reference": "2Sámuel 18,9"
+    },
+    {
+      "id": "mc_072",
+      "difficulty": "easy",
       "question": "Milyen állat vitte Illés prófétának a kenyeret és húst a Kérit pataknál?",
-      "options": ["Galambok", "Hollók", "Sasok", "Fecskék"],
+      "options": [
+        "Galambok",
+        "Hollók",
+        "Sasok",
+        "Fecskék"
+      ],
       "correctIndex": 1,
       "reference": "1Királyok 17,6"
     },
     {
-      "id": "mc_15",
-      "question": "Milyen fára mászott fel Zakeus Jerikóban, hogy lássa Jézust?",
-      "options": ["Fügefa", "Olajfa", "Eperfügefa", "Pálmafa"],
+      "id": "mc_073",
+      "difficulty": "easy",
+      "question": "Melyik hegyen győzte le Illés próféta Baál 450 prófétáját az égből lehulló tűzzel?",
+      "options": [
+        "A Sínai-hegyen",
+        "A Tábor-hegyen",
+        "A Kármel-hegyen",
+        "A Sion-hegyen"
+      ],
       "correctIndex": 2,
+      "reference": "1Királyok 18,19-38"
+    },
+    {
+      "id": "mc_074",
+      "difficulty": "easy",
+      "question": "Hogyan ragadta el Isten Illés prófétát a földről?",
+      "options": [
+        "Angyalok szárnyán",
+        "Fényoszlopban",
+        "Fehér felhőben",
+        "Tüzes szekéren, forgószélben"
+      ],
+      "correctIndex": 3,
+      "reference": "2Királyok 2,11"
+    },
+    {
+      "id": "mc_075",
+      "difficulty": "easy",
+      "question": "Ki lett Illés próféta utódja, akire a palástja is rászállt?",
+      "options": [
+        "Elizeus",
+        "Ézsaiás",
+        "Jeremiás",
+        "Ezékiel"
+      ],
+      "correctIndex": 0,
+      "reference": "2Királyok 2,13-15"
+    },
+    {
+      "id": "mc_076",
+      "difficulty": "medium",
+      "question": "Hányszor kellett Naámán arámi hadvezérnek megmártóznia a Jordánban, hogy meggyógyuljon a leprájából?",
+      "options": [
+        "Háromszor",
+        "Ötször",
+        "Hétszer",
+        "Tízszer"
+      ],
+      "correctIndex": 2,
+      "reference": "2Királyok 5,10-14"
+    },
+    {
+      "id": "mc_077",
+      "difficulty": "medium",
+      "question": "Mi volt a neve a gonosz izraeli királynénak, Akháb feleségének, aki üldözte Illést?",
+      "options": [
+        "Atália",
+        "Jézabel",
+        "Delila",
+        "Míkál"
+      ],
+      "correctIndex": 1,
+      "reference": "1Királyok 19,1-2"
+    },
+    {
+      "id": "mc_078",
+      "difficulty": "hard",
+      "question": "Hány éves volt Jósiás, amikor Júda királya lett?",
+      "options": [
+        "8 éves",
+        "12 éves",
+        "16 éves",
+        "20 éves"
+      ],
+      "correctIndex": 0,
+      "reference": "2Királyok 22,1"
+    },
+    {
+      "id": "mc_079",
+      "difficulty": "hard",
+      "question": "Ki volt Dávid király apja?",
+      "options": [
+        "Boáz",
+        "Kís",
+        "Isai",
+        "Éliáb"
+      ],
+      "correctIndex": 2,
+      "reference": "1Sámuel 16,11"
+    },
+    {
+      "id": "mc_080",
+      "difficulty": "easy",
+      "question": "Melyik városba küldte Isten Jónás prófétát prédikálni?",
+      "options": [
+        "Babilonba",
+        "Jerikóba",
+        "Tarsísba",
+        "Ninivébe"
+      ],
+      "correctIndex": 3,
+      "reference": "Jónás 1,2"
+    },
+    {
+      "id": "mc_081",
+      "difficulty": "easy",
+      "question": "Hány napot és éjszakát töltött Jónás a nagy hal gyomrában?",
+      "options": [
+        "Hármat",
+        "Kettőt",
+        "Egyet",
+        "Hetet"
+      ],
+      "correctIndex": 0,
+      "reference": "Jónás 2,1"
+    },
+    {
+      "id": "mc_082",
+      "difficulty": "easy",
+      "question": "Hová dobták Dánielt, mert nem hagyta abba az imádkozást?",
+      "options": [
+        "Tüzes kemencébe",
+        "Oroszlánok vermébe",
+        "Börtönverembe",
+        "Tengerbe"
+      ],
+      "correctIndex": 1,
+      "reference": "Dániel 6,17"
+    },
+    {
+      "id": "mc_083",
+      "difficulty": "easy",
+      "question": "Hány barátját dobták Dánielnek a tüzes kemencébe, mert nem hajoltak meg az aranyszobor előtt?",
+      "options": [
+        "Kettőt",
+        "Négyet",
+        "Hármat",
+        "Ötöt"
+      ],
+      "correctIndex": 2,
+      "reference": "Dániel 3,19-23"
+    },
+    {
+      "id": "mc_084",
+      "difficulty": "medium",
+      "question": "Mi volt Dániel három barátjának a babiloni neve?",
+      "options": [
+        "Péter, Jakab és János",
+        "Káin, Ábel és Sét",
+        "Sém, Hám és Jáfet",
+        "Sadrak, Mésak és Abédnegó"
+      ],
+      "correctIndex": 3,
+      "reference": "Dániel 1,7"
+    },
+    {
+      "id": "mc_085",
+      "difficulty": "medium",
+      "question": "Mit látott Belsaccar király a falon a babiloni lakomán?",
+      "options": [
+        "Egy égő kardot",
+        "Egy kéz írását (Mené, mené, tekél…)",
+        "Egy aranykoronát",
+        "Egy szárnyas oroszlánt"
+      ],
+      "correctIndex": 1,
+      "reference": "Dániel 5,5-25"
+    },
+    {
+      "id": "mc_086",
+      "difficulty": "easy",
+      "question": "Melyik zsidó királyné mentette meg népét Hámán gonosz tervétől Perzsiában?",
+      "options": [
+        "Eszter",
+        "Rúth",
+        "Debóra",
+        "Sára"
+      ],
+      "correctIndex": 0,
+      "reference": "Eszter 7,3-6"
+    },
+    {
+      "id": "mc_087",
+      "difficulty": "medium",
+      "question": "Ki volt Eszter királyné nevelőapja (unokatestvére), aki nem volt hajlandó leborulni Hámán előtt?",
+      "options": [
+        "Nehémiás",
+        "Márdokeus",
+        "Ezsdrás",
+        "Círus"
+      ],
+      "correctIndex": 1,
+      "reference": "Eszter 3,2"
+    },
+    {
+      "id": "mc_088",
+      "difficulty": "easy",
+      "question": "Ki volt az az ószövetségi férfi, aki hatalmas szenvedések közepette is hűséges maradt Istenhez?",
+      "options": [
+        "Lót",
+        "Jónás",
+        "Jób",
+        "Saul"
+      ],
+      "correctIndex": 2,
+      "reference": "Jób 1,21-22"
+    },
+    {
+      "id": "mc_089",
+      "difficulty": "easy",
+      "question": "Hogyan kezdődik a leghíresebb, 23. zsoltár?",
+      "options": [
+        "„Kezdetben teremtette Isten…”",
+        "„Dicsérjétek az Urat minden népek”",
+        "„Boldogok a lelki szegények”",
+        "„Az Úr az én pásztorom, nem szűkölködöm”"
+      ],
+      "correctIndex": 3,
+      "reference": "Zsoltárok 23,1"
+    },
+    {
+      "id": "mc_090",
+      "difficulty": "easy",
+      "question": "Kinek a nevéhez fűződik a Zsoltárok nagy része?",
+      "options": [
+        "Dávid királyhoz",
+        "Mózeshez",
+        "Illéshez",
+        "Pál apostolhoz"
+      ],
+      "correctIndex": 0,
+      "reference": "Zsoltárok"
+    },
+    {
+      "id": "mc_091",
+      "difficulty": "easy",
+      "question": "Kinek tulajdonítja a Biblia a Példabeszédek könyvének nagy részét?",
+      "options": [
+        "Dávidnak",
+        "Salamonnak",
+        "Jóbnak",
+        "Sámuelnek"
+      ],
+      "correctIndex": 1,
+      "reference": "Példabeszédek 1,1"
+    },
+    {
+      "id": "mc_092",
+      "difficulty": "medium",
+      "question": "Ki építette újjá Jeruzsálem lerombolt falait a babiloni fogság után?",
+      "options": [
+        "Dániel",
+        "Jeremiás",
+        "Nehémiás",
+        "Józsué"
+      ],
+      "correctIndex": 2,
+      "reference": "Nehémiás 2,17"
+    },
+    {
+      "id": "mc_093",
+      "difficulty": "medium",
+      "question": "Melyik prófétát hívják gyakran a „síró prófétának”?",
+      "options": [
+        "Ézsaiást",
+        "Hóseást",
+        "Ezékielt",
+        "Jeremiást"
+      ],
+      "correctIndex": 3,
+      "reference": "Jeremiás 9,1"
+    },
+    {
+      "id": "mc_094",
+      "difficulty": "medium",
+      "question": "Melyik próféta látott látomásban egy száraz csontokkal teli völgyet, amely megelevenedett?",
+      "options": [
+        "Ezékiel",
+        "Dániel",
+        "Jónás",
+        "Malakiás"
+      ],
+      "correctIndex": 0,
+      "reference": "Ezékiel 37,1-10"
+    },
+    {
+      "id": "mc_095",
+      "difficulty": "medium",
+      "question": "Melyik próféta írta le részletesen a szenvedő szolgáról szóló próféciát (53. fejezet)?",
+      "options": [
+        "Mikeás",
+        "Ézsaiás",
+        "Ámósz",
+        "Zakariás"
+      ],
+      "correctIndex": 1,
+      "reference": "Ézsaiás 53"
+    },
+    {
+      "id": "mc_096",
+      "difficulty": "medium",
+      "question": "Melyik az Ószövetség legutolsó könyve?",
+      "options": [
+        "Zakariás",
+        "Dániel",
+        "Malakiás",
+        "Jónás"
+      ],
+      "correctIndex": 2,
+      "reference": "Malakiás"
+    },
+    {
+      "id": "mc_097",
+      "difficulty": "hard",
+      "question": "Melyik próféta jövendölte meg név szerint, hogy a Messiás Betlehemben fog születni?",
+      "options": [
+        "Hóseás",
+        "Habakuk",
+        "Náhum",
+        "Mikeás"
+      ],
+      "correctIndex": 3,
+      "reference": "Mikeás 5,1"
+    },
+    {
+      "id": "mc_098",
+      "difficulty": "hard",
+      "question": "Mi volt Ámósz próféta eredeti foglalkozása elhívása előtt?",
+      "options": [
+        "Pásztor és fügeszedő",
+        "Halász és sátorkészítő",
+        "Írástudó és pap",
+        "Királyi pohárnok"
+      ],
+      "correctIndex": 0,
+      "reference": "Ámósz 7,14"
+    },
+    {
+      "id": "mc_099",
+      "difficulty": "hard",
+      "question": "Melyik a Biblia legrövidebb ószövetségi könyve (mindössze 1 fejezet, 21 vers)?",
+      "options": [
+        "Haggeus",
+        "Abdiás",
+        "Jóel",
+        "Sofóniás"
+      ],
+      "correctIndex": 1,
+      "reference": "Abdiás"
+    },
+    {
+      "id": "mc_100",
+      "difficulty": "easy",
+      "question": "Melyik városban született Jézus?",
+      "options": [
+        "Jeruzsálemben",
+        "Názáretben",
+        "Betlehemben",
+        "Hebronban"
+      ],
+      "correctIndex": 2,
+      "reference": "Lukács 2,4-7"
+    },
+    {
+      "id": "mc_101",
+      "difficulty": "easy",
+      "question": "Melyik angyal adta hírül Máriának, hogy gyermeke fog születni?",
+      "options": [
+        "Mihály",
+        "Uriel",
+        "Rafael",
+        "Gábriel"
+      ],
+      "correctIndex": 3,
+      "reference": "Lukács 1,26-31"
+    },
+    {
+      "id": "mc_102",
+      "difficulty": "easy",
+      "question": "Melyik városban nőtt fel Jézus?",
+      "options": [
+        "Názáretben",
+        "Betlehemben",
+        "Jerikóban",
+        "Kapernaumban"
+      ],
+      "correctIndex": 0,
+      "reference": "Lukács 2,39-40"
+    },
+    {
+      "id": "mc_103",
+      "difficulty": "easy",
+      "question": "Milyen ajándékokat vittek a napkeleti bölcsek a kis Jézusnak?",
+      "options": [
+        "Ezüstöt, olajat és mézet",
+        "Aranyat, tömjént és mirhát",
+        "Bíbor ruhát, sót és gyöngyöt",
+        "Búzát, bort és olajfát"
+      ],
+      "correctIndex": 1,
+      "reference": "Máté 2,11"
+    },
+    {
+      "id": "mc_104",
+      "difficulty": "easy",
+      "question": "Melyik országba menekült József és Mária a kis Jézussal Heródes elől?",
+      "options": [
+        "Szíriába",
+        "Görögországba",
+        "Egyiptomba",
+        "Rómába"
+      ],
+      "correctIndex": 2,
+      "reference": "Máté 2,13-14"
+    },
+    {
+      "id": "mc_105",
+      "difficulty": "easy",
+      "question": "Ki keresztelte meg Jézust a Jordán folyóban?",
+      "options": [
+        "Péter apostol",
+        "Simeon",
+        "András apostol",
+        "Keresztelő János"
+      ],
+      "correctIndex": 3,
+      "reference": "Máté 3,13-16"
+    },
+    {
+      "id": "mc_106",
+      "difficulty": "easy",
+      "question": "Milyen alakban szállt le a Szentlélek Jézusra a megkeresztelkedésekor?",
+      "options": [
+        "Galambként",
+        "Lángnyelvként",
+        "Sasként",
+        "Fényoszlopként"
+      ],
+      "correctIndex": 0,
+      "reference": "Máté 3,16"
+    },
+    {
+      "id": "mc_107",
+      "difficulty": "easy",
+      "question": "Hány napig böjtölt Jézus a pusztában a megkísértése előtt?",
+      "options": [
+        "7 napig",
+        "12 napig",
+        "30 napig",
+        "40 napig"
+      ],
+      "correctIndex": 3,
+      "reference": "Máté 4,2"
+    },
+    {
+      "id": "mc_108",
+      "difficulty": "easy",
+      "question": "Hány apostolt választott ki Jézus maga mellé?",
+      "options": [
+        "Hetet",
+        "Tizenkettőt",
+        "Tízet",
+        "Hetvenet"
+      ],
+      "correctIndex": 1,
+      "reference": "Márk 3,14"
+    },
+    {
+      "id": "mc_109",
+      "difficulty": "easy",
+      "question": "Mi volt Péter, András, Jakab és János foglalkozása, mielőtt Jézus elhívta őket?",
+      "options": [
+        "Ácsok voltak",
+        "Vámszedők voltak",
+        "Halászok voltak",
+        "Katonák voltak"
+      ],
+      "correctIndex": 2,
+      "reference": "Máté 4,18-21"
+    },
+    {
+      "id": "mc_110",
+      "difficulty": "easy",
+      "question": "Mi volt Máté (Lévi) foglalkozása, mielőtt Jézus tanítványa lett?",
+      "options": [
+        "Orvos",
+        "Halász",
+        "Sátorkészítő",
+        "Vámszedő"
+      ],
+      "correctIndex": 3,
+      "reference": "Máté 9,9"
+    },
+    {
+      "id": "mc_111",
+      "difficulty": "easy",
+      "question": "Mi volt József, Jézus nevelőapja szakmája?",
+      "options": [
+        "Ács",
+        "Halász",
+        "Pásztor",
+        "Kőműves"
+      ],
+      "correctIndex": 0,
+      "reference": "Máté 13,55"
+    },
+    {
+      "id": "mc_112",
+      "difficulty": "easy",
+      "question": "Melyik evangéliumban olvasható a leghosszabban a Hegyi beszéd?",
+      "options": [
+        "Márk",
+        "Máté",
+        "Lukács",
+        "János"
+      ],
+      "correctIndex": 1,
+      "reference": "Máté 5–7"
+    },
+    {
+      "id": "mc_113",
+      "difficulty": "easy",
+      "question": "Mi a négy evangélium sorrendje a Bibliában?",
+      "options": [
+        "János, Máté, Márk, Lukács",
+        "Márk, Máté, János, Lukács",
+        "Máté, Márk, Lukács, János",
+        "Lukács, Máté, Márk, János"
+      ],
+      "correctIndex": 2,
+      "reference": "Újszövetség"
+    },
+    {
+      "id": "mc_114",
+      "difficulty": "easy",
+      "question": "Milyen fára mászott fel Zakeus Jerikóban, hogy lássa Jézust?",
+      "options": [
+        "Fügefa",
+        "Olajfa",
+        "Pálmafa",
+        "Eperfügefa (vadfügefa)"
+      ],
+      "correctIndex": 3,
       "reference": "Lukács 19,4"
+    },
+    {
+      "id": "mc_115",
+      "difficulty": "easy",
+      "question": "Ki volt az a farizeus, aki éjszaka ment el Jézushoz beszélgetni az újjászületésről?",
+      "options": [
+        "Nikodémus",
+        "Kajafás",
+        "Gamáliel",
+        "Pilátus"
+      ],
+      "correctIndex": 0,
+      "reference": "János 3,1-3"
+    },
+    {
+      "id": "mc_116",
+      "difficulty": "easy",
+      "question": "Hol beszélgetett Jézus a samáriai asszonnyal az „élő vízről”?",
+      "options": [
+        "A templomban",
+        "Jákob kútjánál",
+        "A Galileai-tenger partján",
+        "A piacon"
+      ],
+      "correctIndex": 1,
+      "reference": "János 4,6-10"
+    },
+    {
+      "id": "mc_117",
+      "difficulty": "easy",
+      "question": "Kik voltak Lázár testvérei, akikhez Jézus szívesen látogatott el Betániába?",
+      "options": [
+        "Sára és Rebeka",
+        "Erzsébet és Anna",
+        "Mária és Márta",
+        "Priszcilla és Lídia"
+      ],
+      "correctIndex": 2,
+      "reference": "János 11,1-2"
+    },
+    {
+      "id": "mc_118",
+      "difficulty": "easy",
+      "question": "Melyik imádságot tanította Jézus a tanítványainak a Hegyi beszédben?",
+      "options": [
+        "A 23. zsoltárt",
+        "A Magnificatot",
+        "Az ároni áldást",
+        "A Miatyánkot"
+      ],
+      "correctIndex": 3,
+      "reference": "Máté 6,9-13"
+    },
+    {
+      "id": "mc_119",
+      "difficulty": "medium",
+      "question": "Melyik két ószövetségi személy jelent meg Jézus mellett a megdicsőülés hegyén?",
+      "options": [
+        "Mózes és Illés",
+        "Ábrahám és Dávid",
+        "Noé és Ézsaiás",
+        "Sámuel és Dániel"
+      ],
+      "correctIndex": 0,
+      "reference": "Máté 17,3"
+    },
+    {
+      "id": "mc_120",
+      "difficulty": "medium",
+      "question": "Mi volt Lukács evangélista foglalkozása Pál levele szerint?",
+      "options": [
+        "Ügyvéd",
+        "Orvos",
+        "Kereskedő",
+        "Halász"
+      ],
+      "correctIndex": 1,
+      "reference": "Kolossé 4,14"
+    },
+    {
+      "id": "mc_121",
+      "difficulty": "hard",
+      "question": "Kinek a fia volt Keresztelő János?",
+      "options": [
+        "Józsefnek",
+        "Simeonnak",
+        "Zakariás papnak",
+        "Alfeusnak"
+      ],
+      "correctIndex": 2,
+      "reference": "Lukács 1,5-13"
+    },
+    {
+      "id": "mc_122",
+      "difficulty": "easy",
+      "question": "Hol tette Jézus az első csodáját (a víz borrá változtatását)?",
+      "options": [
+        "Názáretben",
+        "Kapernaumban",
+        "Betániában",
+        "Kánában"
+      ],
+      "correctIndex": 3,
+      "reference": "János 2,1-11"
+    },
+    {
+      "id": "mc_123",
+      "difficulty": "easy",
+      "question": "Mennyi étellel lakatott jól Jézus több mint ötezer embert?",
+      "options": [
+        "3 kenyérrel és 3 hallal",
+        "5 kenyérrel és 2 hallal",
+        "7 kenyérrel és 5 hallal",
+        "12 kenyérrel és 1 hallal"
+      ],
+      "correctIndex": 1,
+      "reference": "Máté 14,17"
+    },
+    {
+      "id": "mc_124",
+      "difficulty": "easy",
+      "question": "Hány kosár maradékot szedtek össze az ötezer ember megvendégelése után?",
+      "options": [
+        "Tizenkettőt",
+        "Hetet",
+        "Hármat",
+        "Húszat"
+      ],
+      "correctIndex": 0,
+      "reference": "Máté 14,20"
+    },
+    {
+      "id": "mc_125",
+      "difficulty": "easy",
+      "question": "Melyik tanítvány lépett ki a hajóból, és járt rövid ideig a vízen Jézus felé?",
+      "options": [
+        "János",
+        "Péter",
+        "Tamás",
+        "András"
+      ],
+      "correctIndex": 1,
+      "reference": "Máté 14,28-29"
+    },
+    {
+      "id": "mc_126",
+      "difficulty": "easy",
+      "question": "Hogyan juttatták be a négy barát a bénát a zsúfolt házba Jézus elé?",
+      "options": [
+        "A hátsó ablakon át",
+        "A pincéből",
+        "A tetőt megbontva leengedték",
+        "A tömeget szétkergetve"
+      ],
+      "correctIndex": 2,
+      "reference": "Márk 2,4"
+    },
+    {
+      "id": "mc_127",
+      "difficulty": "easy",
+      "question": "Hány napja volt Lázár a sírban, mielőtt Jézus feltámasztotta?",
+      "options": [
+        "Két napja",
+        "Három napja",
+        "Négy napja",
+        "Hét napja"
+      ],
+      "correctIndex": 2,
+      "reference": "János 11,39"
+    },
+    {
+      "id": "mc_128",
+      "difficulty": "easy",
+      "question": "A tíz meggyógyított leprás közül hányan mentek vissza megköszönni Jézusnak?",
+      "options": [
+        "Mind a tíz",
+        "Kettő",
+        "Öt",
+        "Egyetlenegy"
+      ],
+      "correctIndex": 3,
+      "reference": "Lukács 17,15-17"
+    },
+    {
+      "id": "mc_129",
+      "difficulty": "easy",
+      "question": "Ki állt meg és segített a rablók által megvert emberen Jézus példázatában?",
+      "options": [
+        "Egy pap",
+        "Egy lévita",
+        "Egy irgalmas samáriai",
+        "Egy római katona"
+      ],
+      "correctIndex": 2,
+      "reference": "Lukács 10,33"
+    },
+    {
+      "id": "mc_130",
+      "difficulty": "easy",
+      "question": "Mit kért a tékozló fiú az apjától, mielőtt elment otthonról?",
+      "options": [
+        "Az öröksége rá eső részét",
+        "Egy hajót",
+        "Egy házat",
+        "Egy hadsereget"
+      ],
+      "correctIndex": 0,
+      "reference": "Lukács 15,12"
+    },
+    {
+      "id": "mc_131",
+      "difficulty": "easy",
+      "question": "Milyen állatokat őrzött a tékozló fiú, amikor minden pénze elfogyott?",
+      "options": [
+        "Juhokat",
+        "Disznókat",
+        "Kecskéket",
+        "Tevéket"
+      ],
+      "correctIndex": 1,
+      "reference": "Lukács 15,15"
+    },
+    {
+      "id": "mc_132",
+      "difficulty": "easy",
+      "question": "Hány bárányt hagyott hátra a jó pásztor, hogy megkeresse az egy elveszettet?",
+      "options": [
+        "Tíz",
+        "Ötven",
+        "Kilencvenkilenc",
+        "Száz"
+      ],
+      "correctIndex": 2,
+      "reference": "Lukács 15,4"
+    },
+    {
+      "id": "mc_133",
+      "difficulty": "easy",
+      "question": "Mire építette a házát a bölcs ember Jézus példázatában?",
+      "options": [
+        "Homokra",
+        "Agyagra",
+        "Kősziklára",
+        "Fűre"
+      ],
+      "correctIndex": 2,
+      "reference": "Máté 7,24"
+    },
+    {
+      "id": "mc_134",
+      "difficulty": "easy",
+      "question": "Milyen apró maghoz hasonlította Jézus Isten országát és a hitet?",
+      "options": [
+        "Napraforgómaghoz",
+        "Tökmaghoz",
+        "Búzaszemhez",
+        "Mustármaghoz"
+      ],
+      "correctIndex": 3,
+      "reference": "Máté 13,31"
+    },
+    {
+      "id": "mc_135",
+      "difficulty": "easy",
+      "question": "A magvető példázatában mi fojtotta meg a magok egy részét?",
+      "options": [
+        "A tövisek",
+        "A vihar",
+        "A jégeső",
+        "A bogarak"
+      ],
+      "correctIndex": 0,
+      "reference": "Máté 13,7"
+    },
+    {
+      "id": "mc_136",
+      "difficulty": "easy",
+      "question": "Mit csinált az egy talentumot kapott szolga a rábízott pénzzel?",
+      "options": [
+        "Kereskedett vele",
+        "Elásta a földbe",
+        "Elvesztette",
+        "Elajándékozta"
+      ],
+      "correctIndex": 1,
+      "reference": "Máté 25,18"
+    },
+    {
+      "id": "mc_137",
+      "difficulty": "easy",
+      "question": "Mit felejtett el magával vinni az öt balga szűz a menyegzőre?",
+      "options": [
+        "A ruháját",
+        "A meghívóját",
+        "Tartalék olajat a lámpásba",
+        "Az ajándékát"
+      ],
+      "correctIndex": 2,
+      "reference": "Máté 25,3"
+    },
+    {
+      "id": "mc_138",
+      "difficulty": "medium",
+      "question": "Mit tett Jézus a viharos Galileai-tengeren, mielőtt a tanítványok felébresztették?",
+      "options": [
+        "Imádkozott az orrban",
+        "Hálót foltozott",
+        "Evezett",
+        "Aludt a hajó tatjában egy párnán"
+      ],
+      "correctIndex": 3,
+      "reference": "Márk 4,38"
+    },
+    {
+      "id": "mc_139",
+      "difficulty": "medium",
+      "question": "Kinek a 12 éves lányát támasztotta fel Jézus a „Talita kúmi!” szavakkal?",
+      "options": [
+        "Jairus zsinagógai elöljáró",
+        "Zakeus",
+        "Nikodémus",
+        "Kornéliusz"
+      ],
+      "correctIndex": 0,
+      "reference": "Márk 5,22-41"
+    },
+    {
+      "id": "mc_140",
+      "difficulty": "medium",
+      "question": "Hogyan hívták a jerikói vak koldust, aki így kiáltott: „Dávid Fia, Jézus, könyörülj rajtam!”?",
+      "options": [
+        "Lázár",
+        "Bartimeus",
+        "Barnabás",
+        "Titusz"
+      ],
+      "correctIndex": 1,
+      "reference": "Márk 10,46-47"
+    },
+    {
+      "id": "mc_141",
+      "difficulty": "hard",
+      "question": "Melyik tónál gyógyította meg Jézus a 38 éve beteg embert Jeruzsálemben?",
+      "options": [
+        "A Siloám-tavánál",
+        "A Galileai-tónál",
+        "A Betesda-tónál",
+        "A Mérom-tónál"
+      ],
+      "correctIndex": 2,
+      "reference": "János 5,2-5"
+    },
+    {
+      "id": "mc_142",
+      "difficulty": "easy",
+      "question": "Milyen állat hátán vonult be Jézus Jeruzsálembe virágvasárnap?",
+      "options": [
+        "Fehér lovon",
+        "Öszvéren",
+        "Tevén",
+        "Szamárcsikón"
+      ],
+      "correctIndex": 3,
+      "reference": "Máté 21,5-7"
+    },
+    {
+      "id": "mc_143",
+      "difficulty": "easy",
+      "question": "Mennyi ezüstpénzért árulta el Iskáriótes Júdás Jézust?",
+      "options": [
+        "10 ezüstért",
+        "20 ezüstért",
+        "30 ezüstért",
+        "50 ezüstért"
+      ],
+      "correctIndex": 2,
+      "reference": "Máté 26,15"
+    },
+    {
+      "id": "mc_144",
+      "difficulty": "easy",
+      "question": "Milyen szolgálattal adott példát az alázatra Jézus az utolsó vacsorán?",
+      "options": [
+        "Megmosta a tanítványok lábát",
+        "Kenyeret sütött",
+        "Elsöpörte a termet",
+        "Vízért ment a kútra"
+      ],
+      "correctIndex": 0,
+      "reference": "János 13,4-5"
+    },
+    {
+      "id": "mc_145",
+      "difficulty": "easy",
+      "question": "Melyik kertben imádkozott Jézus az elfogatása előtti éjszakán?",
+      "options": [
+        "Az Éden kertjében",
+        "A Gecsemáné kertjében",
+        "A király kertjében",
+        "A Templom kertjében"
+      ],
+      "correctIndex": 1,
+      "reference": "Máté 26,36"
+    },
+    {
+      "id": "mc_146",
+      "difficulty": "easy",
+      "question": "Milyen jellel mutatta meg Júdás a katonáknak, hogy ki Jézus?",
+      "options": [
+        "Rámutatott",
+        "Átadott neki egy lámpást",
+        "Megcsókolta",
+        "Kezet fogott vele"
+      ],
+      "correctIndex": 2,
+      "reference": "Máté 26,48-49"
+    },
+    {
+      "id": "mc_147",
+      "difficulty": "easy",
+      "question": "Mit mondott Jézus Péternek, hányszor fogja megtagadni Őt kakasszó előtt?",
+      "options": [
+        "Kétszer",
+        "Háromszor",
+        "Négyszer",
+        "Ötször"
+      ],
+      "correctIndex": 1,
+      "reference": "Máté 26,34"
+    },
+    {
+      "id": "mc_148",
+      "difficulty": "easy",
+      "question": "Melyik római helytartó mondta ki Jézus halálos ítéletét, miközben megmosta a kezét?",
+      "options": [
+        "Heródes",
+        "Festus",
+        "Félix",
+        "Poncius Pilátus"
+      ],
+      "correctIndex": 3,
+      "reference": "Máté 27,24"
+    },
+    {
+      "id": "mc_149",
+      "difficulty": "easy",
+      "question": "Kit engedett szabadon Pilátus a tömeg kérésére Jézus helyett?",
+      "options": [
+        "Barabbást",
+        "Simon mágust",
+        "Anániást",
+        "Kajafást"
+      ],
+      "correctIndex": 0,
+      "reference": "Máté 27,26"
+    },
+    {
+      "id": "mc_150",
+      "difficulty": "easy",
+      "question": "Ki segített vinni Jézus keresztjét a Golgotára?",
+      "options": [
+        "Arimateai József",
+        "Cirénei Simon",
+        "Péter apostol",
+        "Nikodémus"
+      ],
+      "correctIndex": 1,
+      "reference": "Máté 27,32"
+    },
+    {
+      "id": "mc_151",
+      "difficulty": "easy",
+      "question": "Mi volt annak a helynek a neve, ahol Jézust keresztre feszítették (jelentése: Koponya helye)?",
+      "options": [
+        "Tábor",
+        "Gecsemáné",
+        "Golgota",
+        "Kármel"
+      ],
+      "correctIndex": 2,
+      "reference": "János 19,17"
+    },
+    {
+      "id": "mc_152",
+      "difficulty": "easy",
+      "question": "Mi történt a jeruzsálemi templom kárpitjával Jézus halála pillanatában?",
+      "options": [
+        "Elégett",
+        "Eltűnt",
+        "Fehérré változott",
+        "Fentről az aljáig kettéhasadt"
+      ],
+      "correctIndex": 3,
+      "reference": "Máté 27,51"
+    },
+    {
+      "id": "mc_153",
+      "difficulty": "easy",
+      "question": "Melyik tanítvány mondta, hogy csak akkor hiszi el Jézus feltámadását, ha megérinti a sebeit?",
+      "options": [
+        "Tamás",
+        "Péter",
+        "Fülöp",
+        "Bertalan"
+      ],
+      "correctIndex": 0,
+      "reference": "János 20,25"
+    },
+    {
+      "id": "mc_154",
+      "difficulty": "medium",
+      "question": "Melyik faluba tartott az a két tanítvány, akikhez a feltámadt Jézus csatlakozott az úton?",
+      "options": [
+        "Betániába",
+        "Emmausba",
+        "Kánába",
+        "Nainba"
+      ],
+      "correctIndex": 1,
+      "reference": "Lukács 24,13"
+    },
+    {
+      "id": "mc_155",
+      "difficulty": "hard",
+      "question": "Hogyan hívták a főpap szolgáját, akinek Péter levágta a jobb fülét a Gecsemáné kertben?",
+      "options": [
+        "Annás",
+        "Kajafás",
+        "Málkus",
+        "Szkéva"
+      ],
+      "correctIndex": 2,
+      "reference": "János 18,10"
+    },
+    {
+      "id": "mc_156",
+      "difficulty": "easy",
+      "question": "Milyen jelenségek kísérték a Szentlélek kiáradását pünkösdkor?",
+      "options": [
+        "Földrengés és hóesés",
+        "Napsötétedés és eső",
+        "Villámlás és trombitaszó",
+        "Erős szélzúgás és lángnyelvek"
+      ],
+      "correctIndex": 3,
+      "reference": "Apostolok cselekedetei 2,2-3"
+    },
+    {
+      "id": "mc_157",
+      "difficulty": "easy",
+      "question": "Ki volt az első keresztény vértanú, akit megköveztek Jeruzsálemben?",
+      "options": [
+        "István",
+        "Jakab",
+        "Pál",
+        "Fülöp"
+      ],
+      "correctIndex": 0,
+      "reference": "Apostolok cselekedetei 7,59"
+    },
+    {
+      "id": "mc_158",
+      "difficulty": "easy",
+      "question": "Melyik városba tartott Saul (Pál apostol), amikor megjelent neki Jézus?",
+      "options": [
+        "Antiókhiába",
+        "Damaszkuszba",
+        "Rómába",
+        "Korinthusba"
+      ],
+      "correctIndex": 1,
+      "reference": "Apostolok cselekedetei 9,3"
+    },
+    {
+      "id": "mc_159",
+      "difficulty": "easy",
+      "question": "Mi volt Pál apostol kétkezi foglalkozása?",
+      "options": [
+        "Halász",
+        "Ács",
+        "Sátorkészítő",
+        "Kovács"
+      ],
+      "correctIndex": 2,
+      "reference": "Apostolok cselekedetei 18,3"
+    },
+    {
+      "id": "mc_160",
+      "difficulty": "easy",
+      "question": "Melyik gyülekezetnek írt levelében szerepel Pál híres „Szeretet himnusza” (13. fejezet)?",
+      "options": [
+        "Rómaiaknak",
+        "Filippibelieknek",
+        "Efezusiaknak",
+        "Korinthusiaknak (1Kor 13)"
+      ],
+      "correctIndex": 3,
+      "reference": "1Korinthus 13"
+    },
+    {
+      "id": "mc_161",
+      "difficulty": "easy",
+      "question": "Melyik szigeten szenvedett hajótörést Pál apostol Róma felé menet, ahol egy vipera is megmarta?",
+      "options": [
+        "Máltán",
+        "Krétán",
+        "Cipruson",
+        "Rodoszon"
+      ],
+      "correctIndex": 0,
+      "reference": "Apostolok cselekedetei 28,1-3"
+    },
+    {
+      "id": "mc_162",
+      "difficulty": "medium",
+      "question": "Kit választottak ki sorshúzással a tizenkettedik apostolnak Júdás helyére?",
+      "options": [
+        "Pált",
+        "Mátyást",
+        "Barnabást",
+        "Istvánt"
+      ],
+      "correctIndex": 1,
+      "reference": "Apostolok cselekedetei 1,26"
+    },
+    {
+      "id": "mc_163",
+      "difficulty": "medium",
+      "question": "Kivel énekelt Pál apostol éjfélkor a filippi börtönben, amikor földrengés nyitotta ki az ajtókat?",
+      "options": [
+        "Péterrel",
+        "Lukáccsal",
+        "Silással",
+        "Timóteussal"
+      ],
+      "correctIndex": 2,
+      "reference": "Apostolok cselekedetei 16,25-26"
+    },
+    {
+      "id": "mc_164",
+      "difficulty": "medium",
+      "question": "Melyik városban nevezték először „keresztényeknek” Jézus követőit?",
+      "options": [
+        "Jeruzsálemben",
+        "Rómában",
+        "Athénban",
+        "Antiókhiában"
+      ],
+      "correctIndex": 3,
+      "reference": "Apostolok cselekedetei 11,26"
+    },
+    {
+      "id": "mc_165",
+      "difficulty": "medium",
+      "question": "Melyik szigetre száműzték János apostolt, ahol a Jelenések könyvét írta?",
+      "options": [
+        "Patmoszra",
+        "Ciprusra",
+        "Szicíliára",
+        "Krétára"
+      ],
+      "correctIndex": 0,
+      "reference": "Jelenések 1,9"
+    },
+    {
+      "id": "mc_166",
+      "difficulty": "hard",
+      "question": "Hogyan hívták a fiatalembert, aki elaludt Pál hosszú prédikációja alatt és kiesett a harmadik emeleti ablakon?",
+      "options": [
+        "Onézimusz",
+        "Eutükhosz",
+        "Epafroditosz",
+        "Tükhikosz"
+      ],
+      "correctIndex": 1,
+      "reference": "Apostolok cselekedetei 20,9"
+    },
+    {
+      "id": "mc_167",
+      "difficulty": "hard",
+      "question": "Melyik szökött rabszolga érdekében írt Pál apostol rövid levelet Filemonnak?",
+      "options": [
+        "Démász",
+        "Titusz",
+        "Onézimusz",
+        "Gájusz"
+      ],
+      "correctIndex": 2,
+      "reference": "Filemon 1,10"
+    },
+    {
+      "id": "mc_168",
+      "difficulty": "hard",
+      "question": "Mi volt Barnabás apostol eredeti neve, mielőtt az apostolok elnevezték a „vigasztalás fiának”?",
+      "options": [
+        "Lázár",
+        "Júdás",
+        "Simon",
+        "József"
+      ],
+      "correctIndex": 3,
+      "reference": "Apostolok cselekedetei 4,36"
+    },
+    {
+      "id": "mc_169",
+      "difficulty": "hard",
+      "question": "Ki volt az az ószövetségi sálemi király és pap, akinek Ábrahám tizedet adott, és akihez a Zsidókhoz írt levél Jézust hasonlítja?",
+      "options": [
+        "Melkisédek",
+        "Abimelek",
+        "Jetró",
+        "Cádók"
+      ],
+      "correctIndex": 0,
+      "reference": "1Mózes 14,18; Zsidók 7,1"
+    },
+    {
+      "id": "mc_170",
+      "difficulty": "hard",
+      "question": "Mi volt az első európai keresztényként ismert bíborárus asszony neve, aki Filippiben fogadta be Pált?",
+      "options": [
+        "Priszcilla",
+        "Lídia",
+        "Fébé",
+        "Dorkász"
+      ],
+      "correctIndex": 1,
+      "reference": "Apostolok cselekedetei 16,14"
     }
   ],
   "estimation": [

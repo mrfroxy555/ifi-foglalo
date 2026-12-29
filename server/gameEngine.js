@@ -1113,6 +1113,7 @@ export class GameManager {
     const base = {
       id: q.id,
       type: q.type,
+      difficulty: q.difficulty || 'easy',
       question: q.question,
       unit: q.unit || '',
       purpose: q.purpose,

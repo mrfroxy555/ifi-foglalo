@@ -99,6 +99,19 @@ export default function QuestionOverlay({
                   <Zap className="w-3.5 h-3.5" /> Döntő tippelés
                 </span>
               )}
+              {q?.type === 'mc' && q?.difficulty && (
+                <span
+                  className={`px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider border ${
+                    q.difficulty === 'hard'
+                      ? 'bg-red-500/15 border-red-400/50 text-red-300'
+                      : q.difficulty === 'medium'
+                      ? 'bg-[#c9a259]/15 border-[#c9a259]/45 text-[#e2be76]'
+                      : 'bg-emerald-500/12 border-emerald-500/35 text-emerald-300'
+                  }`}
+                >
+                  {q.difficulty === 'hard' ? 'Nehéz' : q.difficulty === 'medium' ? 'Közepes' : 'Könnyű'}
+                </span>
+              )}
             </div>
 
             {isQuestionPhase && (
