@@ -36,22 +36,20 @@ export default function HostControlBar({
   const isGameOver = state.phase === 'GAME_OVER';
 
   return (
-    <footer className="relative h-14 bg-slate-900/95 border-t border-slate-800 px-4 flex items-center justify-between gap-3 shrink-0 z-40">
-      {/* Bal oldal: Undo + Bázis sorsolás + Pont korrekció */}
+    <footer className="relative h-12 bg-[#0e1014] border-t border-white/10 px-5 flex items-center justify-between gap-3 shrink-0 z-40">
+      {/* Bal oldal */}
       <div className="flex items-center gap-2">
         <button
           type="button"
           onClick={onUndo}
           disabled={state.undoCount === 0}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-35 text-xs font-bold text-slate-200 transition cursor-pointer"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/10 border border-white/10 disabled:opacity-30 text-xs font-bold text-[#f3efe6] transition cursor-pointer"
           title="Utolsó lépés visszavonása"
         >
-          <Undo2 className="w-4 h-4" />
+          <Undo2 className="w-3.5 h-3.5" />
           <span>Visszavonás</span>
           {state.undoCount > 0 && (
-            <span className="bg-slate-950 text-amber-300 px-1.5 py-0.5 rounded text-[11px]">
-              {state.undoCount}
-            </span>
+            <span className="font-mono text-[#c9a259] text-[11px]">({state.undoCount})</span>
           )}
         </button>
 
@@ -59,9 +57,9 @@ export default function HostControlBar({
           <button
             type="button"
             onClick={onRandomBases}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-xs font-bold text-amber-200 transition cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#c9a259]/15 hover:bg-[#c9a259]/25 border border-[#c9a259]/40 text-xs font-bold text-[#e2be76] transition cursor-pointer"
           >
-            <Dice5 className="w-4 h-4" />
+            <Dice5 className="w-3.5 h-3.5" />
             <span>Véletlen bázisok</span>
           </button>
         )}
@@ -74,19 +72,19 @@ export default function HostControlBar({
                 setScoreOpen((v) => !v);
                 setEndConfirm(false);
               }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/10 border border-white/10 text-xs font-bold text-[#f3efe6] transition cursor-pointer"
             >
-              <SlidersHorizontal className="w-4 h-4" />
+              <SlidersHorizontal className="w-3.5 h-3.5" />
               <span>Pont korrekció</span>
             </button>
 
             {scoreOpen && (
-              <div className="absolute bottom-12 left-0 w-72 bg-slate-900 border border-slate-700 rounded-2xl p-3 shadow-2xl flex flex-col gap-2">
-                <div className="text-xs font-bold text-slate-400 uppercase tracking-wider px-1">
+              <div className="absolute bottom-11 left-0 w-72 bg-[#15181f] border border-white/15 rounded-xl p-3 shadow-2xl flex flex-col gap-2">
+                <div className="text-[11px] font-bold text-[#98938a] uppercase tracking-wider px-1">
                   Manuális pont módosítás
                 </div>
                 {state.teams.map((t) => (
-                  <div key={t.id} className="flex items-center justify-between gap-2 bg-slate-950 px-2.5 py-1.5 rounded-xl">
+                  <div key={t.id} className="flex items-center justify-between gap-2 bg-[#0e1014] px-2.5 py-1.5 rounded-lg border border-white/5">
                     <span className="font-bold text-xs truncate" style={{ color: t.fill }}>
                       {t.name} ({t.score})
                     </span>
@@ -94,14 +92,14 @@ export default function HostControlBar({
                       <button
                         type="button"
                         onClick={() => onAdjustScore(t.id, -100)}
-                        className="px-2 py-1 rounded-md bg-red-500/20 hover:bg-red-500/35 text-red-300 text-xs font-black cursor-pointer"
+                        className="px-2 py-1 rounded bg-red-500/15 hover:bg-red-500/30 text-red-300 text-xs font-mono font-bold cursor-pointer"
                       >
                         -100
                       </button>
                       <button
                         type="button"
                         onClick={() => onAdjustScore(t.id, 100)}
-                        className="px-2 py-1 rounded-md bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 text-xs font-black cursor-pointer"
+                        className="px-2 py-1 rounded bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 text-xs font-mono font-bold cursor-pointer"
                       >
                         +100
                       </button>
@@ -114,41 +112,40 @@ export default function HostControlBar({
         )}
       </div>
 
-      {/* Közép: Időzítő / Kérdés vezérlés / Tovább */}
+      {/* Közép */}
       <div className="flex items-center gap-2">
         {isQuestion && (
           <>
             <button
               type="button"
               onClick={() => onTimerAction(state.timer.running ? 'pause' : 'resume')}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-100 cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/10 border border-white/10 text-xs font-bold text-[#f3efe6] cursor-pointer"
             >
-              {state.timer.running ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+              {state.timer.running ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
               <span>{state.timer.running ? 'Szünet' : 'Folytatás'}</span>
             </button>
             <button
               type="button"
               onClick={() => onTimerAction('restart')}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-100 cursor-pointer"
-              title="Időzítő újraindítása"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/10 border border-white/10 text-xs font-bold text-[#f3efe6] cursor-pointer"
             >
-              <RotateCcw className="w-4 h-4" />
+              <RotateCcw className="w-3.5 h-3.5" />
               <span>Újraindít</span>
             </button>
             <button
               type="button"
               onClick={onSkipQuestion}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-amber-300 cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/10 border border-white/10 text-xs font-bold text-[#e2be76] cursor-pointer"
             >
-              <SkipForward className="w-4 h-4" />
+              <SkipForward className="w-3.5 h-3.5" />
               <span>Átugrás</span>
             </button>
             <button
               type="button"
               onClick={() => onTimerAction('force_reveal')}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-xs font-black text-slate-950 cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#c9a259] hover:bg-[#d8b46d] text-xs font-extrabold text-[#0e1014] cursor-pointer"
             >
-              <Eye className="w-4 h-4" />
+              <Eye className="w-3.5 h-3.5" />
               <span>Eredmény</span>
             </button>
           </>
@@ -158,10 +155,10 @@ export default function HostControlBar({
           <button
             type="button"
             onClick={onNext}
-            className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-xs font-black text-slate-950 cursor-pointer"
+            className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#c9a259] hover:bg-[#d8b46d] text-xs font-extrabold text-[#0e1014] cursor-pointer"
           >
             <span>Tovább</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-3.5 h-3.5" />
           </button>
         )}
 
@@ -169,29 +166,29 @@ export default function HostControlBar({
           <button
             type="button"
             onClick={onNext}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/10 border border-white/10 text-xs font-bold text-[#98938a] hover:text-[#f3efe6] cursor-pointer"
           >
-            <SkipForward className="w-4 h-4" />
+            <SkipForward className="w-3.5 h-3.5" />
             <span>Kör átugrása</span>
           </button>
         )}
 
         {state.usedCounts && !isLobby && (
-          <span className="text-[11px] text-slate-500 font-mono hidden lg:inline ml-2">
-            Kérdések: {state.usedCounts.mc}/{state.usedCounts.mcTotal} MC • {state.usedCounts.est}/{state.usedCounts.estTotal} tipp
+          <span className="text-[11px] text-[#98938a]/70 font-mono hidden lg:inline ml-2">
+            {state.usedCounts.mc}/{state.usedCounts.mcTotal} MC • {state.usedCounts.est}/{state.usedCounts.estTotal} tipp
           </span>
         )}
       </div>
 
-      {/* Jobb oldal: Hang + Játék lezárása */}
+      {/* Jobb oldal */}
       <div className="flex items-center gap-2 relative">
         <button
           type="button"
           onClick={onToggleMute}
-          className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer"
+          className="p-1.5 rounded-lg bg-white/[0.04] hover:bg-white/10 border border-white/10 text-[#f3efe6] cursor-pointer"
           title={muted ? 'Hang bekapcsolása' : 'Némítás'}
         >
-          {muted ? <VolumeX className="w-4 h-4 text-slate-400" /> : <Volume2 className="w-4 h-4 text-amber-300" />}
+          {muted ? <VolumeX className="w-4 h-4 text-[#98938a]" /> : <Volume2 className="w-4 h-4 text-[#c9a259]" />}
         </button>
 
         {!isLobby && !isGameOver && (
@@ -202,21 +199,21 @@ export default function HostControlBar({
                 setEndConfirm((v) => !v);
                 setScoreOpen(false);
               }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/35 border border-red-500/40 text-xs font-bold text-red-300 transition cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-xs font-bold text-red-300 transition cursor-pointer"
             >
-              <Flag className="w-4 h-4" />
-              <span>Játék lezárása most</span>
+              <Flag className="w-3.5 h-3.5" />
+              <span>Játék lezárása</span>
             </button>
             {endConfirm && (
-              <div className="absolute bottom-12 right-0 w-60 bg-slate-900 border border-red-500/50 rounded-2xl p-3 shadow-2xl flex flex-col gap-2">
-                <div className="text-xs font-bold text-white">
+              <div className="absolute bottom-11 right-0 w-60 bg-[#15181f] border border-red-500/40 rounded-xl p-3 shadow-2xl flex flex-col gap-2.5">
+                <div className="text-xs font-semibold text-[#f3efe6]">
                   Biztosan lezárod most a játékot és az eredményhirdetésre ugrasz?
                 </div>
                 <div className="flex gap-2">
                   <button
                     type="button"
                     onClick={() => setEndConfirm(false)}
-                    className="flex-1 py-1.5 rounded-lg bg-slate-800 text-xs font-bold text-slate-300 cursor-pointer"
+                    className="flex-1 py-1.5 rounded-lg bg-white/5 text-xs font-bold text-[#98938a] cursor-pointer"
                   >
                     Mégsem
                   </button>
@@ -226,9 +223,9 @@ export default function HostControlBar({
                       setEndConfirm(false);
                       onEndGame();
                     }}
-                    className="flex-1 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-xs font-black text-white cursor-pointer"
+                    className="flex-1 py-1.5 rounded-lg bg-[#c43c3c] hover:bg-[#d64545] text-xs font-bold text-white cursor-pointer"
                   >
-                    Igen, lezárom
+                    Lezárom
                   </button>
                 </div>
               </div>

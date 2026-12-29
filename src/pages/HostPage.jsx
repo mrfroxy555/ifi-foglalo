@@ -112,7 +112,7 @@ export default function HostPage() {
     };
   }, []);
 
-  // Render free tier keep-alive ping (4 percenként, hogy a játék alatt ne aludjon el a szerver)
+  // Render free tier keep-alive ping
   useEffect(() => {
     const ping = setInterval(() => {
       fetch('/api/health').catch(() => {});
@@ -120,7 +120,6 @@ export default function HostPage() {
     return () => clearInterval(ping);
   }, []);
 
-  // Simább helyi visszaszámláló + figyelmeztető csipogás az utolsó 5 mp-ben
   useEffect(() => {
     const interval = setInterval(() => {
       const base = timerBaseRef.current;
@@ -159,14 +158,16 @@ export default function HostPage() {
   function handleShuffleTeams() {
     setShuffling(true);
     emitHost('host:shuffle_teams');
-    setTimeout(() => setShuffling(false), 380);
+    setTimeout(() => setShuffling(false), 320);
   }
 
   if (!state) {
     return (
-      <div className="h-screen w-screen overflow-hidden flex flex-col items-center justify-center bg-slate-950 text-white gap-4">
-        <div className="w-12 h-12 rounded-full border-4 border-amber-400 border-t-transparent animate-spin" />
-        <div className="text-xl font-bold text-slate-300">Ifi Foglaló betöltése...</div>
+      <div className="h-screen w-screen overflow-hidden flex flex-col items-center justify-center bg-[#0e1014] text-[#f3efe6] gap-4">
+        <div className="w-10 h-10 rounded-full border-2 border-[#c9a259] border-t-transparent animate-spin" />
+        <div className="text-sm font-semibold tracking-wider uppercase text-[#98938a]">
+          Ifi Foglaló betöltése…
+        </div>
       </div>
     );
   }
@@ -185,108 +186,103 @@ export default function HostPage() {
   const defender = state.battleState?.defenderId ? teamMap[state.battleState.defenderId] : null;
 
   return (
-    <div className="h-screen w-screen overflow-hidden flex flex-col bg-slate-950 text-white relative">
-      {/* Háttér fény */}
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_top,rgba(245,158,11,0.08),transparent_55%)]" />
-
-      {/* Felső sáv: Cím + 3 csapat eredményjelző és kapcsolatjelző */}
-      <header className="h-16 bg-slate-900/90 border-b border-slate-800 px-4 flex items-center justify-between gap-4 shrink-0 z-20">
+    <div className="h-screen w-screen overflow-hidden flex flex-col bg-[#0e1014] text-[#f3efe6] relative">
+      {/* Letisztult, keskeny stúdió fejléc */}
+      <header className="h-14 bg-[#12141a] border-b border-white/10 px-5 flex items-center justify-between gap-4 shrink-0 z-20">
         <div className="flex items-center gap-3 shrink-0">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 shadow-lg shadow-amber-500/20">
-            <Castle className="w-5 h-5 stroke-[2.4]" />
+          <div className="w-8 h-8 rounded-lg bg-[#c9a259] flex items-center justify-center text-[#0e1014]">
+            <Castle className="w-4 h-4 stroke-[2.5]" />
           </div>
-          <div>
-            <div className="font-black text-lg leading-none tracking-tight text-amber-300">
+          <div className="flex items-center gap-3">
+            <span className="font-display font-extrabold text-base tracking-[0.06em] uppercase text-[#f3efe6]">
               Ifi Foglaló
-            </div>
-            <div className="flex items-center gap-2 text-[11px] font-bold text-slate-400 mt-0.5">
-              <span className="font-mono text-white bg-slate-800 px-1.5 py-0.5 rounded">
-                {state.code}
+            </span>
+            <span className="text-white/15">|</span>
+            <span className="font-mono text-xs font-bold tracking-widest text-[#c9a259] bg-white/[0.04] border border-white/10 px-2 py-0.5 rounded">
+              {state.code}
+            </span>
+            {connected ? (
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-400/90">
+                <Wifi className="w-3 h-3" /> Élő
               </span>
-              {connected ? (
-                <span className="flex items-center gap-1 text-emerald-400">
-                  <Wifi className="w-3 h-3" /> Szerver OK
-                </span>
-              ) : (
-                <span className="flex items-center gap-1 text-red-400">
-                  <WifiOff className="w-3 h-3" /> Újracsatlakozás...
-                </span>
-              )}
-            </div>
+            ) : (
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-red-400">
+                <WifiOff className="w-3 h-3" /> Újracsatlakozás…
+              </span>
+            )}
           </div>
         </div>
 
-        {/* 3 Csapat eredményjelző */}
-        <div className="flex items-center gap-3 flex-1 justify-end max-w-4xl">
-          {state.teams.map((team) => {
-            const isActiveTurn =
-              (state.phase === 'BASE_SELECT' && basePicker?.id === team.id) ||
-              (state.phase === 'EXPANSION_PICK' && expPicker?.id === team.id) ||
-              (state.phase === 'BATTLE_SELECT' && attacker?.id === team.id);
+        {/* 3 csapat kompakt eredményjelző — csak játék közben teljes, lobbiban diszkrét */}
+        {!isLobby && (
+          <div className="flex items-center gap-2.5 flex-1 justify-end max-w-3xl">
+            {state.teams.map((team) => {
+              const isActiveTurn =
+                (state.phase === 'BASE_SELECT' && basePicker?.id === team.id) ||
+                (state.phase === 'EXPANSION_PICK' && expPicker?.id === team.id) ||
+                (state.phase === 'BATTLE_SELECT' && attacker?.id === team.id);
 
-            return (
-              <div
-                key={team.id}
-                className={`flex items-center gap-3 px-3 py-1.5 rounded-2xl border-2 transition flex-1 max-w-[270px] ${
-                  isActiveTurn
-                    ? 'bg-slate-800 shadow-lg scale-[1.02]'
-                    : 'bg-slate-950/80 border-slate-800'
-                } ${team.eliminated ? 'opacity-45 grayscale' : ''}`}
-                style={{
-                  borderColor: isActiveTurn ? team.fill : undefined,
-                  boxShadow: isActiveTurn ? `0 0 18px ${team.fillSoft}` : undefined,
-                }}
-              >
-                {/* Státusz pötty (zöld = online, piros = megszakadt) */}
-                <span
-                  title={
-                    !team.joined
-                      ? 'Még nem csatlakozott'
-                      : team.connected
-                      ? 'Online'
-                      : 'Kapcsolat megszakadt!'
-                  }
-                  className={`w-3 h-3 rounded-full shrink-0 ${
-                    !team.joined
-                      ? 'bg-slate-600'
-                      : team.connected
-                      ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]'
-                      : 'bg-red-500 animate-pulse shadow-[0_0_8px_rgba(239,68,68,0.9)]'
-                  }`}
-                />
+              return (
+                <div
+                  key={team.id}
+                  className={`relative flex items-center gap-3 pl-3.5 pr-3 py-1.5 rounded-lg border transition flex-1 max-w-[255px] overflow-hidden ${
+                    isActiveTurn
+                      ? 'bg-[#1c202a] border-[#c9a259]/70'
+                      : 'bg-[#0e1014]/70 border-white/10'
+                  } ${team.eliminated ? 'opacity-40 grayscale' : ''}`}
+                >
+                  <span
+                    className="absolute left-0 top-0 bottom-0 w-1"
+                    style={{ backgroundColor: team.fill }}
+                  />
 
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5">
-                    <span className="font-extrabold text-sm truncate" style={{ color: team.fill }}>
+                  <span
+                    title={
+                      !team.joined
+                        ? 'Még nem csatlakozott'
+                        : team.connected
+                        ? 'Online'
+                        : 'Kapcsolat megszakadt!'
+                    }
+                    className={`w-2 h-2 rounded-full shrink-0 ${
+                      !team.joined
+                        ? 'bg-white/20'
+                        : team.connected
+                        ? 'bg-emerald-400'
+                        : 'bg-red-500 animate-pulse'
+                    }`}
+                  />
+
+                  <div className="min-w-0 flex-1">
+                    <div className="font-bold text-xs text-[#f3efe6] truncate leading-tight">
                       {team.name}
-                    </span>
+                    </div>
+                    <div className="flex items-center gap-2 text-[11px] font-medium text-[#98938a] mt-0.5">
+                      <span>{team.territoryCount} ter.</span>
+                      {!team.eliminated && (
+                        <span className="flex items-center gap-0.5" title="Bázis élete">
+                          {[0, 1, 2].map((i) => (
+                            <span
+                              key={i}
+                              className={`w-1.5 h-1.5 rotate-45 ${
+                                i < team.baseHp ? 'bg-[#c9a259]' : 'bg-white/15'
+                              }`}
+                            />
+                          ))}
+                        </span>
+                      )}
+                      {team.eliminated && <span className="text-red-400">Kiesett</span>}
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2 text-[11px] font-bold text-slate-300">
-                    <span>{team.territoryCount} ter.</span>
-                    {isBoardPhase && !team.eliminated && (
-                      <span className="flex items-center gap-0.5" title="Bázis élet">
-                        {[0, 1, 2].map((i) => (
-                          <span
-                            key={i}
-                            className={`w-2 h-2 rounded-full ${
-                              i < team.baseHp ? 'bg-amber-300' : 'bg-slate-700'
-                            }`}
-                          />
-                        ))}
-                      </span>
-                    )}
-                    {team.eliminated && <span className="text-red-400">Kiesett</span>}
-                  </div>
-                </div>
 
-                <div className="text-right shrink-0">
-                  <div className="text-xl font-black text-white leading-none">{team.score}</div>
-                  <div className="text-[10px] font-bold text-slate-500 uppercase">pont</div>
+                  <div className="font-mono text-lg font-extrabold text-[#f3efe6] tabular-nums shrink-0">
+                    {team.score}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </header>
 
       {/* Fő tartalom */}
@@ -303,9 +299,9 @@ export default function HostPage() {
         )}
 
         {isBoardPhase && (
-          <div className="flex-1 min-h-0 grid grid-cols-12 gap-3 p-3">
-            {/* Nagy interaktív SVG térkép */}
-            <div className="col-span-9 min-h-0 bg-slate-900/60 border border-slate-800/80 rounded-3xl p-2 flex items-center justify-center relative overflow-hidden">
+          <div className="flex-1 min-h-0 grid grid-cols-12 overflow-hidden">
+            {/* Nagy 3D interaktív térkép */}
+            <div className="col-span-9 min-h-0 bg-[#0b0d11] p-2.5 flex items-center justify-center relative overflow-hidden">
               <InteractiveMap
                 regions={state.regions}
                 teams={state.teams}
@@ -318,26 +314,26 @@ export default function HostPage() {
               />
             </div>
 
-            {/* Jobb oldali dinamikus információs panel */}
-            <aside className="col-span-3 flex flex-col gap-3 min-h-0">
-              {/* Aktuális fázis / utasítás kártya */}
-              <div className="bg-slate-900/95 border-2 border-slate-800 rounded-3xl p-4 flex flex-col gap-3 shrink-0">
+            {/* Letisztult jobb oldali információs sáv (nincs doboz a dobozban!) */}
+            <aside className="col-span-3 min-h-0 bg-[#12141a] border-l border-white/10 flex flex-col overflow-hidden">
+              {/* Aktuális fázis blokk */}
+              <div className="p-5 border-b border-white/10 flex flex-col gap-3 shrink-0">
                 {state.phase === 'BASE_SELECT' && basePicker && (
                   <>
-                    <div className="flex items-center gap-2 text-amber-300 text-xs font-black uppercase tracking-wider">
-                      <Crown className="w-4 h-4" />
+                    <div className="flex items-center gap-2 text-[#c9a259] text-[11px] font-bold uppercase tracking-[0.16em]">
+                      <Crown className="w-3.5 h-3.5" />
                       <span>Bázisválasztás</span>
                     </div>
-                    <div className="text-2xl font-black leading-tight" style={{ color: basePicker.fill }}>
+                    <div className="font-display text-2xl font-extrabold leading-tight" style={{ color: basePicker.fill }}>
                       {basePicker.name}
                     </div>
-                    <p className="text-sm text-slate-300 leading-snug">
-                      Kattints a térképen egy szabad területre a kezdő bázishoz (3 élet, 1000 pt)!
+                    <p className="text-xs text-[#98938a] leading-relaxed">
+                      Kattints a térképen egy szabad területre a kezdő bázishoz (3 élet, 1000 pont).
                     </p>
                     <button
                       type="button"
                       onClick={() => emitHost('host:random_bases')}
-                      className="w-full flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black py-2.5 rounded-xl text-sm cursor-pointer transition active:scale-95"
+                      className="w-full flex items-center justify-center gap-2 bg-[#c9a259] hover:bg-[#d8b46d] text-[#0e1014] font-extrabold py-2.5 rounded-lg text-xs cursor-pointer transition active:scale-[0.98]"
                     >
                       <Dice5 className="w-4 h-4" />
                       <span>Véletlenszerű bázisok</span>
@@ -347,76 +343,76 @@ export default function HostPage() {
 
                 {state.phase === 'EXPANSION_PICK' && expPicker && (
                   <>
-                    <div className="flex items-center gap-2 text-amber-300 text-xs font-black uppercase tracking-wider">
-                      <MapPin className="w-4 h-4" />
-                      <span>Terjeszkedés — {state.freeRegionCount} szabad</span>
+                    <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.16em] text-[#c9a259]">
+                      <span className="flex items-center gap-1.5">
+                        <MapPin className="w-3.5 h-3.5" /> Terjeszkedés
+                      </span>
+                      <span className="font-mono text-[#98938a]">{state.freeRegionCount} szabad</span>
                     </div>
-                    <div className="text-2xl font-black leading-tight" style={{ color: expPicker.fill }}>
+                    <div className="font-display text-2xl font-extrabold leading-tight" style={{ color: expPicker.fill }}>
                       {expPicker.name}
                     </div>
-                    <div className="bg-amber-400/15 border border-amber-400/40 rounded-xl px-3 py-2 text-amber-200 font-extrabold text-base text-center">
-                      Még {expPickerEntry.remaining} területet választhat!
+                    <div className="bg-[#c9a259]/12 border border-[#c9a259]/35 rounded-lg px-3 py-2 text-[#e2be76] font-bold text-sm text-center">
+                      Még {expPickerEntry.remaining} terület választható
                     </div>
-                    <p className="text-xs text-slate-400">
-                      Kattints a bemondott sárga keretes szabad területre a térképen.
+                    <p className="text-xs text-[#98938a] leading-relaxed">
+                      Kattints a bemondott szabad területre a térképen.
                     </p>
                   </>
                 )}
 
                 {state.phase === 'BATTLE_SELECT' && attacker && (
                   <>
-                    <div className="flex items-center justify-between text-xs font-black uppercase tracking-wider text-red-300">
-                      <span className="flex items-center gap-1.5">
-                        <Swords className="w-4 h-4" /> Harc fázis
+                    <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.16em]">
+                      <span className="flex items-center gap-1.5 text-red-400">
+                        <Swords className="w-3.5 h-3.5" /> Harc fázis
                       </span>
-                      <span className="bg-slate-950 px-2 py-0.5 rounded-full text-amber-300">
+                      <span className="font-mono text-[#c9a259]">
                         {state.battleState.currentRound}. / {state.settings.battleRoundsPerTeam} kör
                       </span>
                     </div>
-                    <div className="text-2xl font-black leading-tight" style={{ color: attacker.fill }}>
-                      {attacker.name} támad!
+                    <div className="font-display text-2xl font-extrabold leading-tight" style={{ color: attacker.fill }}>
+                      {attacker.name} támad
                     </div>
-                    <p className="text-sm text-slate-300 leading-snug">
-                      Kérdezd meg, melyik <strong className="text-amber-300">szomszédos ellenséges</strong> területet támadják, és kattints rá a térképen!
+                    <p className="text-xs text-[#98938a] leading-relaxed">
+                      Kérdezd meg, melyik <strong className="text-[#f3efe6]">szomszédos ellenséges</strong> területet támadják, és kattints rá.
                     </p>
-                    <div className="text-xs text-slate-400 font-semibold flex items-center gap-1.5">
-                      <Shield className="w-3.5 h-3.5 text-slate-400" />
+                    <div className="text-[11px] text-[#98938a] font-semibold flex items-center gap-1.5">
+                      <Shield className="w-3.5 h-3.5 text-[#c9a259]" />
                       <span>{state.validTargets.length} támadható célpont</span>
                     </div>
                   </>
                 )}
 
                 {['EXPANSION_QUESTION', 'EXPANSION_RESULT', 'BATTLE_MC_QUESTION', 'BATTLE_MC_RESULT', 'BATTLE_TIEBREAKER', 'BATTLE_RESULT'].includes(state.phase) && (
-                  <div className="text-sm font-bold text-slate-300 text-center py-2">
-                    {defender ? `${attacker?.name} vs ${defender?.name}` : 'Tippelős kör folyamatban...'}
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#98938a] text-center py-1">
+                    {defender ? `${attacker?.name} vs ${defender?.name}` : 'Tippelős kör folyamatban'}
                   </div>
                 )}
               </div>
 
-              {/* Csapatok taglistája kisképekkel */}
-              <div className="flex-1 min-h-0 flex flex-col gap-2 overflow-hidden">
+              {/* Csapatlisták tiszta elválasztóvonalakkal */}
+              <div className="flex-1 min-h-0 flex flex-col divide-y divide-white/10 overflow-hidden">
                 {state.teams.map((t) => (
                   <div
                     key={t.id}
-                    className={`bg-slate-900/80 border rounded-2xl p-2.5 flex flex-col gap-1.5 ${
-                      t.eliminated ? 'opacity-40 border-slate-800' : 'border-slate-800'
-                    }`}
+                    className={`px-5 py-3.5 flex flex-col gap-2 ${t.eliminated ? 'opacity-35' : ''}`}
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 min-w-0">
                         <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: t.fill }} />
-                        <span className="text-xs font-extrabold truncate" style={{ color: t.fill }}>
+                        <span className="text-xs font-extrabold text-[#f3efe6] truncate">
                           {t.name}
                         </span>
                       </div>
-                      <span className="text-[11px] font-bold text-slate-400">{t.territoryCount} ter.</span>
+                      <span className="font-mono text-[11px] font-bold text-[#98938a]">{t.territoryCount} ter.</span>
                     </div>
                     {t.members.length > 0 && (
-                      <div className="flex items-center gap-1.5 flex-wrap">
+                      <div className="grid grid-cols-2 gap-1.5">
                         {t.members.map((m) => (
-                          <div key={m.id} className="flex items-center gap-1 bg-slate-950/70 rounded-lg px-1.5 py-0.5">
-                            <img src={m.avatar} alt={m.name} className="w-6 h-6 object-contain" />
-                            <span className="text-[11px] font-semibold text-slate-200">{m.name}</span>
+                          <div key={m.id} className="flex items-center gap-2 py-0.5">
+                            <img src={m.avatar} alt={m.name} className="w-6 h-6 object-contain shrink-0" />
+                            <span className="text-xs font-semibold text-[#f3efe6]/85 truncate">{m.name}</span>
                           </div>
                         ))}
                       </div>
@@ -426,7 +422,6 @@ export default function HostPage() {
               </div>
             </aside>
 
-            {/* Kérdés & eredmény overlay */}
             <QuestionOverlay
               state={state}
               remainingMs={remainingMs}
@@ -442,15 +437,13 @@ export default function HostPage() {
           />
         )}
 
-        {/* Értesítés toast */}
         {toast && (
-          <div className="absolute top-4 left-1/2 -translate-x-1/2 z-50 bg-red-600/95 text-white font-bold px-5 py-2.5 rounded-2xl shadow-xl animate-pop-in text-sm">
+          <div className="absolute top-4 left-1/2 -translate-x-1/2 z-50 bg-[#c43c3c] text-white font-bold px-5 py-2 rounded-lg shadow-xl animate-pop-in text-sm">
             {toast}
           </div>
         )}
       </main>
 
-      {/* Diszkrét Host vezérlőpult */}
       <HostControlBar
         state={state}
         muted={muted}

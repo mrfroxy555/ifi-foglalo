@@ -1,10 +1,25 @@
-import { CheckCircle2, XCircle, Swords, ArrowRight, Clock, Shield, Crown, Zap, Compass, Flame, Trophy, BookOpen, Castle } from 'lucide-react';
+import {
+  CheckCircle2,
+  XCircle,
+  Swords,
+  ArrowRight,
+  Clock,
+  Shield,
+  Crown,
+  Zap,
+  Compass,
+  Flame,
+  Trophy,
+  BookOpen,
+  Castle,
+  Award,
+} from 'lucide-react';
 
 const OPTION_STYLES = [
-  { label: 'A', bg: 'bg-red-600', border: 'border-red-400' },
-  { label: 'B', bg: 'bg-blue-600', border: 'border-blue-400' },
-  { label: 'C', bg: 'bg-amber-500 text-slate-950', border: 'border-amber-300' },
-  { label: 'D', bg: 'bg-emerald-600', border: 'border-emerald-400' },
+  { label: 'A', bg: 'bg-[#b83232]', border: 'border-[#e06666]/60' },
+  { label: 'B', bg: 'bg-[#2559ad]', border: 'border-[#6da0f0]/60' },
+  { label: 'C', bg: 'bg-[#c9962c] text-[#0e1014]', border: 'border-[#ebd08a]/70' },
+  { label: 'D', bg: 'bg-[#217a4b]', border: 'border-[#67cc96]/60' },
 ];
 
 function fmtSec(ms) {
@@ -38,63 +53,65 @@ export default function QuestionOverlay({
     : null;
 
   return (
-    <div className="absolute inset-0 z-30 flex items-center justify-center p-5 bg-slate-950/75 backdrop-blur-md animate-pop-in">
+    <div className="absolute inset-0 z-30 flex items-center justify-center p-6 bg-[#0a0c10]/82 backdrop-blur-md animate-pop-in">
       <div
-        className={`w-full max-w-5xl bg-slate-900 border-2 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-full ${
-          isUrgent ? 'border-red-500 animate-urgent' : 'border-amber-400/50'
+        className={`w-full max-w-5xl bg-[#15181f] border rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-full ${
+          isUrgent ? 'border-red-500/80' : 'border-white/15'
         }`}
       >
         {/* Visszaszámláló sáv */}
         {isQuestionPhase && (
-          <div className="h-3.5 w-full bg-slate-800 relative overflow-hidden">
+          <div className="h-2 w-full bg-white/5 relative overflow-hidden">
             <div
               className={`h-full transition-all duration-150 ${
-                isUrgent ? 'bg-red-500' : isWarn ? 'bg-amber-400' : 'bg-emerald-400'
+                isUrgent ? 'bg-red-500' : isWarn ? 'bg-[#c9a259]' : 'bg-emerald-500'
               }`}
               style={{ width: `${pct}%` }}
             />
           </div>
         )}
 
-        <div className="p-6 flex flex-col gap-5">
+        <div className="p-7 flex flex-col gap-5">
           {/* Felső fejléc */}
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center justify-between gap-4 pb-3 border-b border-white/10">
             <div className="flex items-center gap-3 flex-wrap">
               {phase.startsWith('EXPANSION') ? (
-                <span className="inline-flex items-center gap-2 bg-amber-400/15 border border-amber-400/50 text-amber-300 font-extrabold px-4 py-1.5 rounded-full text-sm uppercase tracking-wider">
+                <span className="inline-flex items-center gap-2 text-[#c9a259] font-bold text-xs uppercase tracking-[0.18em]">
                   <Compass className="w-4 h-4" />
                   <span>Terjeszkedés — Tippelős kérdés</span>
                 </span>
               ) : (
-                <div className="flex items-center gap-2 bg-slate-950 border border-slate-700 px-4 py-1.5 rounded-full text-sm font-extrabold">
+                <div className="flex items-center gap-2.5 text-sm font-extrabold">
                   <span style={{ color: attacker?.fill }}>{attacker?.name}</span>
-                  <Swords className="w-4 h-4 text-amber-400" />
+                  <Swords className="w-4 h-4 text-[#c9a259]" />
                   <span style={{ color: defender?.fill }}>{defender?.name}</span>
                   {targetRegion && (
-                    <span className="text-slate-400 font-semibold ml-1 inline-flex items-center gap-1">
-                      • {targetRegion.number}. {targetRegion.name} {targetRegion.isBase && <Castle className="w-3.5 h-3.5 text-amber-400" />}
+                    <span className="text-[#98938a] font-semibold inline-flex items-center gap-1.5">
+                      <span>•</span>
+                      <span>{targetRegion.number}. {targetRegion.name}</span>
+                      {targetRegion.isBase && <Castle className="w-3.5 h-3.5 text-[#c9a259]" />}
                     </span>
                   )}
                 </div>
               )}
               {(phase === 'BATTLE_TIEBREAKER' || res?.kind === 'battle_tiebreaker') && (
-                <span className="bg-yellow-400/20 border border-yellow-400 text-yellow-300 font-black px-3 py-1 rounded-full text-sm flex items-center gap-1">
-                  <Zap className="w-4 h-4" /> Döntő tippelés!
+                <span className="bg-[#c9a259]/15 border border-[#c9a259]/50 text-[#e2be76] font-bold px-2.5 py-0.5 rounded text-xs flex items-center gap-1 uppercase tracking-wider">
+                  <Zap className="w-3.5 h-3.5" /> Döntő tippelés
                 </span>
               )}
             </div>
 
             {isQuestionPhase && (
               <div
-                className={`flex items-center gap-2 font-black text-3xl font-mono px-4 py-1 rounded-2xl border ${
+                className={`flex items-center gap-2 font-mono font-extrabold text-2xl tabular-nums px-3.5 py-1 rounded-lg border ${
                   isUrgent
-                    ? 'bg-red-500/20 border-red-400 text-red-300'
+                    ? 'bg-red-500/15 border-red-500/60 text-red-300'
                     : timer.running
-                    ? 'bg-slate-950 border-slate-700 text-amber-300'
-                    : 'bg-amber-500/20 border-amber-400 text-amber-200'
+                    ? 'bg-[#0e1014] border-white/10 text-[#f3efe6]'
+                    : 'bg-[#c9a259]/15 border-[#c9a259]/40 text-[#e2be76]'
                 }`}
               >
-                <Clock className="w-6 h-6" />
+                <Clock className="w-5 h-5 text-[#c9a259]" />
                 <span>{timer.running ? remSec : `⏸ ${remSec}`}</span>
               </div>
             )}
@@ -103,57 +120,57 @@ export default function QuestionOverlay({
           {/* KÉRDÉS NÉZET */}
           {isQuestionPhase && q && (
             <>
-              <h2 className="text-3xl lg:text-4xl font-black text-white leading-tight text-center py-2">
+              <h2 className="font-display text-3xl lg:text-4xl font-extrabold text-[#f3efe6] leading-tight text-center py-2">
                 {q.question}
               </h2>
 
               {q.type === 'mc' ? (
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-2 gap-3.5">
                   {q.options.map((opt, idx) => {
                     const st = OPTION_STYLES[idx];
                     return (
                       <div
                         key={idx}
-                        className={`${st.bg} border-2 ${st.border} rounded-2xl p-5 flex items-center gap-4 shadow-lg`}
+                        className={`${st.bg} border ${st.border} rounded-xl p-5 flex items-center gap-4`}
                       >
-                        <div className="w-12 h-12 rounded-xl bg-black/25 flex items-center justify-center font-black text-2xl shrink-0">
+                        <div className="w-11 h-11 rounded-lg bg-black/25 flex items-center justify-center font-display font-black text-2xl shrink-0">
                           {st.label}
                         </div>
-                        <div className="text-2xl font-extrabold leading-snug">{opt}</div>
+                        <div className="text-2xl font-bold leading-snug">{opt}</div>
                       </div>
                     );
                   })}
                 </div>
               ) : (
                 <div className="text-center py-4">
-                  <div className="inline-flex items-center gap-3 bg-slate-950 border-2 border-dashed border-amber-400/50 rounded-2xl px-8 py-4 text-xl text-amber-200 font-bold">
-                    <span>Írjátok be a tippet a telefonon!</span>
+                  <div className="inline-flex items-center gap-3 bg-[#0e1014] border border-white/10 rounded-xl px-7 py-3.5 text-lg text-[#f3efe6]/90 font-semibold">
+                    <span>Írjátok be a tippet a telefonon</span>
                     {q.unit && (
-                      <span className="bg-amber-400/20 text-amber-300 px-3 py-0.5 rounded-lg text-lg">
-                        Mértékegység: {q.unit}
+                      <span className="font-mono bg-[#c9a259]/15 text-[#e2be76] px-2.5 py-0.5 rounded text-base font-bold">
+                        {q.unit}
                       </span>
                     )}
                   </div>
                 </div>
               )}
 
-              {/* Ki küldte már be? */}
-              <div className="flex items-center justify-center gap-4 pt-1">
+              {/* Beküldött státuszok */}
+              <div className="flex items-center justify-center gap-3 pt-1">
                 {q.eligibleTeams.map((tid) => {
                   const t = teamMap[tid];
                   const answered = q.answeredTeams.includes(tid);
                   return (
                     <div
                       key={tid}
-                      className={`flex items-center gap-2.5 px-5 py-2.5 rounded-2xl border-2 font-extrabold text-base transition ${
+                      className={`flex items-center gap-2.5 px-4 py-2 rounded-lg border font-bold text-sm transition ${
                         answered
-                          ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200 scale-105'
-                          : 'bg-slate-950/70 border-slate-700 text-slate-400'
+                          ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-200'
+                          : 'bg-[#0e1014] border-white/10 text-[#98938a]'
                       }`}
                     >
-                      <span className="w-3.5 h-3.5 rounded-full" style={{ backgroundColor: t?.fill }} />
+                      <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: t?.fill }} />
                       <span>{t?.name}</span>
-                      <span className="text-sm">{answered ? '✓ Beérkezett' : '…'}</span>
+                      <span className="text-xs font-mono">{answered ? '✓ Kész' : '…'}</span>
                     </div>
                   );
                 })}
@@ -161,15 +178,15 @@ export default function QuestionOverlay({
             </>
           )}
 
-          {/* EREDMÉNY NÉZET — Terjeszkedés */}
+          {/* EREDMÉNY NÉZET — Terjeszkedés (Lépcsős dobogó: 2. balra +1, 1. középen +2, 3. jobbra 0) */}
           {phase === 'EXPANSION_RESULT' && res && (
             <>
               <div className="text-center">
-                <div className="text-xl text-slate-300 font-bold mb-2">{res.question}</div>
-                <div className="inline-flex items-baseline gap-2 bg-emerald-500/20 border-2 border-emerald-400 rounded-2xl px-8 py-3">
-                  <span className="text-emerald-300 text-lg font-bold">Helyes válasz:</span>
-                  <span className="text-5xl font-black text-white">{res.correctAnswer}</span>
-                  {res.unit && <span className="text-2xl font-bold text-emerald-200">{res.unit}</span>}
+                <div className="text-lg text-[#98938a] font-semibold mb-2">{res.question}</div>
+                <div className="inline-flex items-baseline gap-2.5 bg-[#0e1014] border border-emerald-500/40 rounded-xl px-7 py-2.5">
+                  <span className="text-emerald-400 text-sm font-bold uppercase tracking-wider">Helyes válasz</span>
+                  <span className="font-mono text-4xl font-extrabold text-[#f3efe6]">{res.correctAnswer}</span>
+                  {res.unit && <span className="text-xl font-bold text-emerald-300">{res.unit}</span>}
                 </div>
               </div>
 
@@ -185,46 +202,52 @@ export default function QuestionOverlay({
                   return (
                     <div key={entry.teamId} className="flex flex-col">
                       <div
-                        className={`border-2 p-4 flex flex-col items-center gap-1.5 text-center transition ${
+                        className={`border p-4 flex flex-col items-center gap-1.5 text-center transition ${
                           isFirst
-                            ? 'rounded-t-2xl border-b-0 bg-amber-500/15 border-amber-400 shadow-[0_0_28px_rgba(251,191,36,0.18)]'
+                            ? 'rounded-t-xl border-b-0 bg-[#1c202a] border-[#c9a259]'
                             : isSecond
-                            ? 'rounded-t-2xl border-b-0 bg-slate-800/85 border-slate-400/70'
-                            : 'rounded-2xl bg-slate-950/75 border-slate-800 opacity-85'
+                            ? 'rounded-t-xl border-b-0 bg-[#181b23] border-white/25'
+                            : 'rounded-xl bg-[#0e1014]/80 border-white/10 opacity-85'
                         }`}
                       >
-                        <div className="text-2xl font-black">
-                          {isFirst ? '🥇' : isSecond ? '🥈' : '🥉'}
+                        <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#98938a]">
+                          {isFirst ? (
+                            <Trophy className="w-4 h-4 text-[#c9a259]" />
+                          ) : isSecond ? (
+                            <Award className="w-4 h-4 text-slate-300" />
+                          ) : (
+                            <Award className="w-4 h-4 text-amber-700" />
+                          )}
+                          <span>{rankIdx + 1}. hely</span>
                         </div>
-                        <div className="font-extrabold text-xl" style={{ color: t?.fill }}>
+                        <div className="font-display font-extrabold text-xl" style={{ color: t?.fill }}>
                           {t?.name}
                         </div>
-                        <div className={`font-black text-white ${isFirst ? 'text-4xl' : 'text-3xl'}`}>
+                        <div className={`font-mono font-extrabold text-[#f3efe6] ${isFirst ? 'text-4xl' : 'text-3xl'}`}>
                           {entry.answered ? `${entry.value} ${res.unit}` : 'Nem tippelt'}
                         </div>
                         {entry.answered && (
-                          <div className="text-xs text-slate-300 font-mono">
-                            Eltérés: <strong>{entry.diff}</strong> • Idő: <strong>{fmtSec(entry.timeMs)}</strong>
+                          <div className="text-xs text-[#98938a] font-mono">
+                            Eltérés: <strong className="text-[#f3efe6]">{entry.diff}</strong> • {fmtSec(entry.timeMs)}
                           </div>
                         )}
                         {pickEntry ? (
-                          <div className="mt-1 bg-amber-400 text-slate-950 font-black px-3 py-1 rounded-full text-sm">
-                            +{pickEntry.remaining} terület választható!
+                          <div className="mt-1 bg-[#c9a259] text-[#0e1014] font-extrabold px-3 py-0.5 rounded text-xs uppercase tracking-wide">
+                            +{pickEntry.remaining} terület
                           </div>
                         ) : (
-                          <div className="mt-1 text-xs text-slate-500 font-semibold">Most nem választ</div>
+                          <div className="mt-1 text-xs text-[#98938a] font-medium">Most nem választ</div>
                         )}
                       </div>
 
-                      {/* Dobogó emelvény: 1. hely = 2 egység (h-16), 2. hely = 1 egység (h-8), 3. hely = 0 (legalul) */}
                       {isFirst && (
-                        <div className="h-16 rounded-b-2xl border-2 border-t border-amber-400 bg-gradient-to-b from-amber-400/35 to-amber-600/20 flex items-center justify-center">
-                          <span className="text-2xl font-black tracking-widest text-amber-300">1. HELY</span>
+                        <div className="h-16 rounded-b-xl border border-t border-[#c9a259] bg-[#c9a259]/18 flex items-center justify-center">
+                          <span className="font-display text-2xl font-black tracking-widest text-[#e2be76]">1.</span>
                         </div>
                       )}
                       {isSecond && (
-                        <div className="h-8 rounded-b-2xl border-2 border-t border-slate-400/70 bg-gradient-to-b from-slate-500/30 to-slate-800/40 flex items-center justify-center">
-                          <span className="text-xs font-black tracking-widest text-slate-300">2. HELY</span>
+                        <div className="h-8 rounded-b-xl border border-t border-white/25 bg-white/[0.06] flex items-center justify-center">
+                          <span className="font-display text-sm font-extrabold tracking-widest text-slate-300">2.</span>
                         </div>
                       )}
                     </div>
@@ -236,10 +259,10 @@ export default function QuestionOverlay({
                 <button
                   type="button"
                   onClick={onNext}
-                  className="flex items-center gap-2 bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xl px-10 py-3.5 rounded-2xl shadow-lg cursor-pointer transition active:scale-95"
+                  className="flex items-center gap-2 bg-[#f3efe6] hover:bg-white text-[#0e1014] font-display font-extrabold text-lg px-9 py-3 rounded-xl cursor-pointer transition active:scale-[0.98]"
                 >
                   <span>Tovább a területválasztáshoz</span>
-                  <ArrowRight className="w-6 h-6" />
+                  <ArrowRight className="w-5 h-5" />
                 </button>
               </div>
             </>
@@ -249,10 +272,10 @@ export default function QuestionOverlay({
           {phase === 'BATTLE_MC_RESULT' && res && (
             <>
               <div className="text-center">
-                <div className="text-2xl font-black text-white">{res.question}</div>
+                <div className="font-display text-2xl font-extrabold text-[#f3efe6]">{res.question}</div>
                 {res.reference && (
-                  <div className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-300 mt-1">
-                    <BookOpen className="w-4 h-4" />
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#c9a259] mt-1">
+                    <BookOpen className="w-3.5 h-3.5" />
                     <span>{res.reference}</span>
                   </div>
                 )}
@@ -269,22 +292,22 @@ export default function QuestionOverlay({
                   return (
                     <div
                       key={idx}
-                      className={`rounded-2xl border-2 p-4 flex items-center justify-between gap-3 ${
+                      className={`rounded-xl border p-4 flex items-center justify-between gap-3 ${
                         isCorrect
-                          ? 'bg-emerald-500/25 border-emerald-400 shadow-lg shadow-emerald-500/20'
-                          : 'bg-slate-950/70 border-slate-800 opacity-65'
+                          ? 'bg-emerald-500/18 border-emerald-400/70'
+                          : 'bg-[#0e1014]/70 border-white/10 opacity-60'
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <span className="w-10 h-10 rounded-xl bg-black/30 flex items-center justify-center font-black text-xl shrink-0">
+                        <span className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center font-display font-black text-lg shrink-0">
                           {OPTION_STYLES[idx].label}
                         </span>
-                        <span className="text-xl font-extrabold">{opt}</span>
+                        <span className="text-lg font-bold">{opt}</span>
                       </div>
                       <div className="flex items-center gap-1.5 shrink-0">
                         {attPicked && (
                           <span
-                            className="px-2.5 py-1 rounded-full text-xs font-black text-white border border-white/40"
+                            className="px-2 py-0.5 rounded text-xs font-extrabold text-white"
                             style={{ backgroundColor: attT?.fill }}
                           >
                             {attT?.label}
@@ -292,13 +315,13 @@ export default function QuestionOverlay({
                         )}
                         {defPicked && (
                           <span
-                            className="px-2.5 py-1 rounded-full text-xs font-black text-white border border-white/40"
+                            className="px-2 py-0.5 rounded text-xs font-extrabold text-white"
                             style={{ backgroundColor: defT?.fill }}
                           >
                             {defT?.label}
                           </span>
                         )}
-                        {isCorrect && <CheckCircle2 className="w-7 h-7 text-emerald-300" />}
+                        {isCorrect && <CheckCircle2 className="w-6 h-6 text-emerald-400" />}
                       </div>
                     </div>
                   );
@@ -311,10 +334,10 @@ export default function QuestionOverlay({
                 <button
                   type="button"
                   onClick={onNext}
-                  className="flex items-center gap-2 bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xl px-10 py-3.5 rounded-2xl shadow-lg cursor-pointer transition active:scale-95"
+                  className="flex items-center gap-2 bg-[#f3efe6] hover:bg-white text-[#0e1014] font-display font-extrabold text-lg px-9 py-3 rounded-xl cursor-pointer transition active:scale-[0.98]"
                 >
                   <span>{res.needsTiebreaker ? 'Döntő tippelés indítása' : 'Tovább'}</span>
-                  <ArrowRight className="w-6 h-6" />
+                  <ArrowRight className="w-5 h-5" />
                 </button>
               </div>
             </>
@@ -324,11 +347,11 @@ export default function QuestionOverlay({
           {phase === 'BATTLE_RESULT' && res && (
             <>
               <div className="text-center">
-                <div className="text-xl text-slate-300 font-bold mb-2">{res.question}</div>
-                <div className="inline-flex items-baseline gap-2 bg-emerald-500/20 border-2 border-emerald-400 rounded-2xl px-8 py-3">
-                  <span className="text-emerald-300 text-lg font-bold">Helyes válasz:</span>
-                  <span className="text-5xl font-black text-white">{res.correctAnswer}</span>
-                  {res.unit && <span className="text-2xl font-bold text-emerald-200">{res.unit}</span>}
+                <div className="text-lg text-[#98938a] font-semibold mb-2">{res.question}</div>
+                <div className="inline-flex items-baseline gap-2.5 bg-[#0e1014] border border-emerald-500/40 rounded-xl px-7 py-2.5">
+                  <span className="text-emerald-400 text-sm font-bold uppercase tracking-wider">Helyes válasz</span>
+                  <span className="font-mono text-4xl font-extrabold text-[#f3efe6]">{res.correctAnswer}</span>
+                  {res.unit && <span className="text-xl font-bold text-emerald-300">{res.unit}</span>}
                 </div>
               </div>
 
@@ -340,30 +363,30 @@ export default function QuestionOverlay({
                   return (
                     <div
                       key={tid}
-                      className={`rounded-2xl border-2 p-5 flex flex-col items-center gap-2 text-center ${
-                        won ? 'bg-amber-500/15 border-amber-400' : 'bg-slate-950/70 border-slate-800 opacity-80'
+                      className={`rounded-xl border p-5 flex flex-col items-center gap-2 text-center ${
+                        won ? 'bg-[#1c202a] border-[#c9a259]' : 'bg-[#0e1014]/75 border-white/10 opacity-75'
                       }`}
                     >
-                      <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                        {tid === res.attackerId ? '⚔️ Támadó' : '🛡️ Védő'}
+                      <div className="text-[11px] font-bold uppercase tracking-widest text-[#98938a]">
+                        {tid === res.attackerId ? 'Támadó' : 'Védő'}
                       </div>
-                      <div className="text-2xl font-black" style={{ color: t?.fill }}>
+                      <div className="font-display text-2xl font-extrabold" style={{ color: t?.fill }}>
                         {t?.name}
                       </div>
-                      <div className="text-4xl font-black text-white">
+                      <div className="font-mono text-4xl font-extrabold text-[#f3efe6]">
                         {ans?.value !== null && ans?.value !== undefined ? `${ans.value} ${res.unit}` : 'Nem tippelt'}
                       </div>
                       {ans?.value !== null && ans?.value !== undefined && (
-                        <div className="text-sm text-slate-300 font-mono">
-                          Eltérés: <strong>{ans.diff}</strong> • Idő: <strong>{fmtSec(ans.timeMs)}</strong>
+                        <div className="text-xs text-[#98938a] font-mono">
+                          Eltérés: <strong className="text-[#f3efe6]">{ans.diff}</strong> • {fmtSec(ans.timeMs)}
                         </div>
                       )}
                       {won ? (
-                        <span className="inline-flex items-center gap-1 text-amber-300 font-black">
-                          <Crown className="w-4 h-4" /> Győztes!
+                        <span className="inline-flex items-center gap-1 text-[#c9a259] font-bold text-sm">
+                          <Crown className="w-4 h-4" /> Győztes
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-slate-500 font-bold">
+                        <span className="inline-flex items-center gap-1 text-[#98938a] font-semibold text-sm">
                           <XCircle className="w-4 h-4" /> Vesztett
                         </span>
                       )}
@@ -378,10 +401,10 @@ export default function QuestionOverlay({
                 <button
                   type="button"
                   onClick={onNext}
-                  className="flex items-center gap-2 bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xl px-10 py-3.5 rounded-2xl shadow-lg cursor-pointer transition active:scale-95"
+                  className="flex items-center gap-2 bg-[#f3efe6] hover:bg-white text-[#0e1014] font-display font-extrabold text-lg px-9 py-3 rounded-xl cursor-pointer transition active:scale-[0.98]"
                 >
                   <span>Tovább</span>
-                  <ArrowRight className="w-6 h-6" />
+                  <ArrowRight className="w-5 h-5" />
                 </button>
               </div>
             </>
@@ -395,9 +418,9 @@ export default function QuestionOverlay({
 function OutcomeBanner({ res, teamMap }) {
   if (res.needsTiebreaker) {
     return (
-      <div className="bg-amber-500/20 border-2 border-amber-400 text-amber-200 rounded-2xl p-4 text-center font-black text-2xl flex items-center justify-center gap-3">
-        <Zap className="w-7 h-7 text-amber-300" />
-        <span>Mindketten jól válaszoltak! Döntő tippelős kérdés következik!</span>
+      <div className="bg-[#c9a259]/15 border border-[#c9a259]/50 text-[#e2be76] rounded-xl p-3.5 text-center font-display font-extrabold text-xl flex items-center justify-center gap-2.5">
+        <Zap className="w-5 h-5" />
+        <span>Mindketten jól válaszoltak — döntő tippelős kérdés következik!</span>
       </div>
     );
   }
@@ -408,31 +431,31 @@ function OutcomeBanner({ res, teamMap }) {
   if (res.winnerId === res.attackerId) {
     if (res.impact?.baseDestroyed) {
       return (
-        <div className="bg-red-500/25 border-2 border-red-400 rounded-2xl p-4 text-center font-black text-2xl text-white flex items-center justify-center gap-3">
-          <Flame className="w-7 h-7 text-red-300" />
-          <span>{defender?.name} bázisa ELESETT! {attacker?.name} {res.impact.flippedCount} területet megszerzett!</span>
+        <div className="bg-red-500/20 border border-red-400/60 rounded-xl p-3.5 text-center font-display font-extrabold text-xl text-[#f3efe6] flex items-center justify-center gap-2.5">
+          <Flame className="w-5 h-5 text-red-400" />
+          <span>{defender?.name} bázisa elesett — {attacker?.name} {res.impact.flippedCount} területet szerzett!</span>
         </div>
       );
     }
     if (res.impact?.baseDamaged) {
       return (
-        <div className="bg-amber-500/20 border-2 border-amber-400 rounded-2xl p-4 text-center font-black text-2xl text-white flex items-center justify-center gap-3">
-          <Flame className="w-7 h-7 text-amber-300" />
+        <div className="bg-[#c9a259]/15 border border-[#c9a259]/50 rounded-xl p-3.5 text-center font-display font-extrabold text-xl text-[#f3efe6] flex items-center justify-center gap-2.5">
+          <Flame className="w-5 h-5 text-[#c9a259]" />
           <span>Találat a bázisra! {defender?.name} bázisának élete: {res.impact.baseHpAfter} / 3</span>
         </div>
       );
     }
     return (
-      <div className="bg-emerald-500/20 border-2 border-emerald-400 rounded-2xl p-4 text-center font-black text-2xl text-white flex items-center justify-center gap-3">
-        <Trophy className="w-7 h-7 text-emerald-300" />
+      <div className="bg-emerald-500/15 border border-emerald-500/45 rounded-xl p-3.5 text-center font-display font-extrabold text-xl text-[#f3efe6] flex items-center justify-center gap-2.5">
+        <Trophy className="w-5 h-5 text-emerald-400" />
         <span>{winner?.name} elfoglalta a(z) {res.targetRegionName} területet!</span>
       </div>
     );
   }
 
   return (
-    <div className="bg-slate-800 border-2 border-slate-600 rounded-2xl p-4 text-center font-black text-2xl text-slate-100 flex items-center justify-center gap-3">
-      <Shield className="w-7 h-7 text-blue-300" />
+    <div className="bg-white/[0.04] border border-white/15 rounded-xl p-3.5 text-center font-display font-extrabold text-xl text-[#f3efe6] flex items-center justify-center gap-2.5">
+      <Shield className="w-5 h-5 text-blue-400" />
       <span>{defender?.name} megvédte a(z) {res.targetRegionName} területet!</span>
     </div>
   );
