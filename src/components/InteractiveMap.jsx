@@ -551,39 +551,39 @@ export default function InteractiveMap({
             {/* Fő település-feliratok: Papos (észak) és Jármi (dél) */}
             <g className="pointer-events-none">
               <text
-                x="468"
-                y="62"
+                x="482"
+                y="30"
                 textAnchor="middle"
                 fill="#f3efe6"
-                fontSize="42"
+                fontSize="24"
                 fontWeight="800"
-                letterSpacing="2"
+                letterSpacing="2.5"
                 style={{
                   fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif",
                   paintOrder: 'stroke',
-                  stroke: 'rgba(10, 12, 16, 0.88)',
-                  strokeWidth: '8px',
+                  stroke: 'rgba(10, 12, 16, 0.9)',
+                  strokeWidth: '5px',
                   strokeLinejoin: 'round',
-                  filter: 'drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75))',
+                  filter: 'drop-shadow(0 3px 6px rgba(0, 0, 0, 0.8))',
                 }}
               >
                 Papos
               </text>
               <text
-                x="568"
-                y="766"
+                x="602"
+                y="768"
                 textAnchor="middle"
                 fill="#f3efe6"
-                fontSize="42"
+                fontSize="24"
                 fontWeight="800"
-                letterSpacing="2"
+                letterSpacing="2.5"
                 style={{
                   fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif",
                   paintOrder: 'stroke',
-                  stroke: 'rgba(10, 12, 16, 0.88)',
-                  strokeWidth: '8px',
+                  stroke: 'rgba(10, 12, 16, 0.9)',
+                  strokeWidth: '5px',
                   strokeLinejoin: 'round',
-                  filter: 'drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75))',
+                  filter: 'drop-shadow(0 3px 6px rgba(0, 0, 0, 0.8))',
                 }}
               >
                 Jármi
