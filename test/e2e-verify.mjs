@@ -148,6 +148,7 @@ async function run() {
 
   const serverProc = spawn(process.execPath, ['server/index.js', `--port=${PORT}`], {
     cwd: ROOT,
+    env: { ...process.env, TUYA_DISABLED: '1' },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   let serverErr = '';

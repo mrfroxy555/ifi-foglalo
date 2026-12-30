@@ -487,6 +487,8 @@ export default function HostPage() {
         onAdjustScore={(teamId, delta) => emitHost('host:adjust_score', { teamId, delta })}
         onEndGame={() => emitHost('host:end_game')}
         onRandomBases={() => emitHost('host:random_bases')}
+        onToggleLights={(enabled) => emitHost('host:lights_toggle', { enabled })}
+        onTestLight={(color) => emitHost('host:lights_test', { color })}
       />
     </div>
   );

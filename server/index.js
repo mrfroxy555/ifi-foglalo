@@ -7,6 +7,7 @@ import express from 'express';
 import cors from 'cors';
 import { Server } from 'socket.io';
 import { GameManager } from './gameEngine.js';
+import { tuyaLights } from './tuyaLights.js';
 import { TEAM_DEFS } from '../src/data/players.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -75,8 +76,12 @@ const io = new Server(server, {
 
 function broadcastRoom(room) {
   if (!room) return;
+  tuyaLights.syncFromRoom(room);
   if (room.hostSocketId) {
-    io.to(room.hostSocketId).emit('host:state', gameManager.getHostState(room));
+    io.to(room.hostSocketId).emit('host:state', {
+      ...gameManager.getHostState(room),
+      lights: tuyaLights.getStatus(),
+    });
   }
   for (const def of TEAM_DEFS) {
     const team = room.teams[def.id];
@@ -118,7 +123,7 @@ io.on('connection', (socket) => {
     const ack = typeof maybePayload === 'function' ? maybePayload : maybeAck;
     const room = gameManager.createRoom(socket.id);
     socket.join(room.code);
-    const state = gameManager.getHostState(room);
+    const state = { ...gameManager.getHostState(room), lights: tuyaLights.getStatus() };
     socket.emit('host:state', state);
     if (typeof ack === 'function') ack({ ok: true, code: room.code, state });
   });
@@ -132,7 +137,7 @@ io.on('connection', (socket) => {
     room.hostSocketId = socket.id;
     room.hostConnected = true;
     socket.join(room.code);
-    const state = gameManager.getHostState(room);
+    const state = { ...gameManager.getHostState(room), lights: tuyaLights.getStatus() };
     socket.emit('host:state', state);
     if (typeof ack === 'function') ack({ ok: true, code: room.code, state });
   });
@@ -258,6 +263,28 @@ io.on('connection', (socket) => {
     if (typeof ack === 'function') ack(res);
   });
 
+  socket.on('host:lights_toggle', ({ roomCode, enabled } = {}, ack) => {
+    const room = requireHost(roomCode, ack);
+    if (!room) return;
+    tuyaLights.setEnabled(enabled);
+    if (enabled) tuyaLights.syncFromRoom(room);
+    broadcastRoom(room);
+    if (typeof ack === 'function') ack({ ok: true, lights: tuyaLights.getStatus() });
+  });
+
+  socket.on('host:lights_test', async ({ roomCode, color } = {}, ack) => {
+    const room = requireHost(roomCode, ack);
+    if (!room) return;
+    const res = await tuyaLights.setPreset(color || 'warm', { force: true });
+    if (room.hostSocketId) {
+      io.to(room.hostSocketId).emit('host:state', {
+        ...gameManager.getHostState(room),
+        lights: tuyaLights.getStatus(),
+      });
+    }
+    if (typeof ack === 'function') ack(res);
+  });
+
   // ---------- JÁTÉKOS ESEMÉNYEK ----------
   socket.on('player:inspect_room', ({ roomCode } = {}, ack) => {
     const room = gameManager.getRoom(roomCode);
@@ -374,7 +401,16 @@ server.listen(PORT, '0.0.0.0', () => {
   const lanIp = detectLanIp();
   console.log(`\n🏰 Ifi Foglaló szerver fut!`);
   console.log(`   Host (kivetítő): http://localhost:${PORT}/host`);
-  console.log(`   Játékos (LAN):   http://${lanIp}:${PORT}/\n`);
+  console.log(`   Játékos (LAN):   http://${lanIp}:${PORT}/`);
+  if (tuyaLights.isConfigured()) {
+    tuyaLights.ensureInitialized().then((ok) => {
+      if (ok) {
+        const names = [...tuyaLights.deviceProfiles.values()].map((p) => p.name).join(', ');
+        console.log(`   💡 Tuya okoslámpa kész: ${names}`);
+      }
+    });
+  }
+  console.log('');
 });
 
 export { app, server, io, gameManager };

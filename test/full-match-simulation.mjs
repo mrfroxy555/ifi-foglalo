@@ -50,6 +50,7 @@ async function runSimulation() {
 
   const srv = spawn(process.execPath, ['server/index.js', `--port=${PORT}`], {
     cwd: ROOT,
+    env: { ...process.env, TUYA_DISABLED: '1' },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
 

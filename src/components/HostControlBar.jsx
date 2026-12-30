@@ -12,6 +12,7 @@ import {
   ArrowRight,
   Eye,
   Dice5,
+  Lightbulb,
 } from 'lucide-react';
 
 export default function HostControlBar({
@@ -25,9 +26,22 @@ export default function HostControlBar({
   onAdjustScore,
   onEndGame,
   onRandomBases,
+  onToggleLights,
+  onTestLight,
 }) {
   const [scoreOpen, setScoreOpen] = useState(false);
   const [endConfirm, setEndConfirm] = useState(false);
+  const [lightsOpen, setLightsOpen] = useState(false);
+
+  const lights = state.lights || { configured: false, enabled: false, lastColor: null };
+  const LIGHT_DOTS = {
+    red: '#d14343',
+    blue: '#3474d4',
+    green: '#2b945d',
+    gold: '#c9a259',
+    purple: '#a855f7',
+    warm: '#f3efe6',
+  };
 
   const isQuestion = ['EXPANSION_QUESTION', 'BATTLE_MC_QUESTION', 'BATTLE_TIEBREAKER'].includes(state.phase);
   const canNext = ['ROUND_PAUSE', 'EXPANSION_RESULT', 'BATTLE_MC_RESULT', 'BATTLE_RESULT'].includes(state.phase);
@@ -182,6 +196,87 @@ export default function HostControlBar({
 
       {/* Jobb oldal */}
       <div className="flex items-center gap-2 relative">
+        {/* Okoslámpa vezérlő gomb + teszt popover */}
+        <div className="relative">
+          <button
+            type="button"
+            onClick={() => {
+              setLightsOpen((v) => !v);
+              setScoreOpen(false);
+              setEndConfirm(false);
+            }}
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/10 border border-white/10 text-xs font-bold text-[#f3efe6] cursor-pointer"
+            title="Okoslámpa (Tuya) vezérlés"
+          >
+            <Lightbulb
+              className={`w-4 h-4 ${
+                lights.configured && lights.enabled ? 'text-[#c9a259]' : 'text-[#98938a]'
+              }`}
+            />
+            {lights.configured && lights.enabled && lights.lastColor && (
+              <span
+                className="w-2 h-2 rounded-full"
+                style={{ backgroundColor: LIGHT_DOTS[lights.lastColor] || '#c9a259' }}
+              />
+            )}
+          </button>
+
+          {lightsOpen && (
+            <div className="absolute bottom-11 right-0 w-64 bg-[#15181f] border border-white/15 rounded-xl p-3 shadow-2xl flex flex-col gap-2.5">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#98938a]">
+                  Okoslámpa (Tuya)
+                </span>
+                {lights.configured && (
+                  <button
+                    type="button"
+                    onClick={() => onToggleLights(!lights.enabled)}
+                    className={`px-2 py-0.5 rounded text-[11px] font-extrabold cursor-pointer ${
+                      lights.enabled
+                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                        : 'bg-white/5 text-[#98938a] border border-white/10'
+                    }`}
+                  >
+                    {lights.enabled ? 'BE' : 'KI'}
+                  </button>
+                )}
+              </div>
+
+              {lights.configured ? (
+                <>
+                  <div className="text-[11px] text-[#98938a]">
+                    Eszköz: <strong className="text-[#f3efe6]">{lights.deviceNames?.join(', ') || 'Lamp'}</strong>
+                  </div>
+                  <div className="grid grid-cols-5 gap-1.5">
+                    {[
+                      ['red', 'Piros', '#d14343'],
+                      ['blue', 'Kék', '#3474d4'],
+                      ['green', 'Zöld', '#2b945d'],
+                      ['gold', 'Arany', '#c9a259'],
+                      ['warm', 'Alap', '#f3efe6'],
+                    ].map(([key, label, col]) => (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => onTestLight(key)}
+                        title={label}
+                        className="flex flex-col items-center gap-1 py-1.5 rounded-lg bg-[#0e1014] hover:bg-white/10 border border-white/10 cursor-pointer"
+                      >
+                        <span className="w-4 h-4 rounded-full border border-white/25" style={{ backgroundColor: col }} />
+                        <span className="text-[10px] font-semibold text-[#98938a]">{label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <div className="text-xs text-[#98938a] leading-snug">
+                  Nincs beállítva. Add meg a Render Environment Variables között a <code className="text-[#c9a259]">TUYA_ACCESS_ID</code>, <code className="text-[#c9a259]">TUYA_ACCESS_SECRET</code> és <code className="text-[#c9a259]">TUYA_DEVICE_ID</code> értékeket.
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
         <button
           type="button"
           onClick={onToggleMute}
@@ -198,6 +293,7 @@ export default function HostControlBar({
               onClick={() => {
                 setEndConfirm((v) => !v);
                 setScoreOpen(false);
+                setLightsOpen(false);
               }}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-xs font-bold text-red-300 transition cursor-pointer"
             >
