@@ -308,11 +308,13 @@ export default function InteractiveMap({
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(201,162,89,0.08)_0%,rgba(11,13,17,0.94)_74%)]" />
 
-      {/* Mobil read-only jelző bal felül */}
+      {/* Mobil read-only apró ikon jelző bal felül */}
       {mobileMode && !interactive && (
-        <div className="absolute top-2 left-2 z-20 flex items-center gap-1.5 bg-[#12141a]/90 border border-white/10 rounded-lg px-2 py-1 text-[10px] font-bold text-[#98938a] backdrop-blur pointer-events-none">
-          <Eye className="w-3 h-3 text-[#c9a259]" />
-          <span>Csak nézet • Mondd be Tamásnak</span>
+        <div
+          title="Csak megtekintés"
+          className="absolute top-2 left-2 z-20 w-7 h-7 flex items-center justify-center bg-[#12141a]/85 border border-white/10 rounded-lg text-[#c9a259] backdrop-blur pointer-events-none"
+        >
+          <Eye className="w-3.5 h-3.5" />
         </div>
       )}
 
@@ -375,11 +377,11 @@ export default function InteractiveMap({
         )}
       </div>
 
-      {/* Hover / Tap infó chip a bal alsó sarokban (tulajdonos + csapattagok stickerei!) */}
+      {/* Hover / Tap infó chip a bal alsó sarokban */}
       {hoveredState && (
         <div
           onClick={() => mobileMode && setHoveredId(null)}
-          className={`${mobileMode ? 'cursor-pointer bottom-2 left-2 right-2' : 'pointer-events-none bottom-3 left-3'} absolute z-20 bg-[#12141a]/95 border border-white/15 rounded-xl px-3 py-2 shadow-2xl backdrop-blur flex items-center gap-2.5 animate-pop-in`}
+          className={`${mobileMode ? 'cursor-pointer bottom-2 left-2 right-2' : 'pointer-events-none bottom-3 left-3'} absolute z-20 bg-[#12141a]/92 border border-white/15 rounded-xl px-3 py-2 shadow-2xl backdrop-blur flex items-center gap-2.5 animate-pop-in`}
         >
           <span
             className="w-7 h-7 rounded-lg flex items-center justify-center font-mono font-extrabold text-xs text-white shrink-0"
@@ -391,22 +393,29 @@ export default function InteractiveMap({
             <div className="font-display font-bold text-xs sm:text-sm text-[#f3efe6] leading-tight truncate">
               {hoveredState.name}
             </div>
-            <div className="text-[11px] font-semibold text-[#98938a] mt-0.5 truncate">
-              {hoveredOwner
-                ? `${hoveredOwner.name} • ${hoveredState.isBase ? `Bázis (${hoveredState.baseHp}/3)` : `${hoveredState.points} pt`}`
-                : 'Szabad terület'}
-              {canClick(hoveredState) && (
-                <span className="text-[#e2be76] ml-1.5">
-                  • {isBattleSelect ? 'Kattints a támadáshoz!' : 'Kattints a foglaláshoz!'}
-                </span>
-              )}
-              {!interactive && shouldHighlight(hoveredState) && (
-                <span className="text-[#e2be76] ml-1.5">
-                  • {isBattleSelect ? 'Támadható! Mondd be!' : 'Választható! Mondd be!'}
-                </span>
-              )}
-            </div>
+            {!mobileMode && (
+              <div className="text-[11px] font-semibold text-[#98938a] mt-0.5 truncate">
+                {hoveredOwner
+                  ? `${hoveredOwner.name} • ${hoveredState.isBase ? `Bázis (${hoveredState.baseHp}/3)` : `${hoveredState.points} pt`}`
+                  : 'Szabad'}
+                {canClick(hoveredState) && (
+                  <span className="text-[#e2be76] ml-1.5">
+                    • {isBattleSelect ? 'Támadás' : 'Foglalás'}
+                  </span>
+                )}
+              </div>
+            )}
           </div>
+          {mobileMode && hoveredState.isBase && (
+            <span className="flex items-center gap-0.5 shrink-0">
+              {[0, 1, 2].map((i) => (
+                <span
+                  key={i}
+                  className={`w-2 h-2 rotate-45 ${i < hoveredState.baseHp ? 'bg-[#c9a259]' : 'bg-white/15'}`}
+                />
+              ))}
+            </span>
+          )}
           {hoveredOwner?.members?.length > 0 && (
             <div className="hidden sm:flex items-center -space-x-2 pl-2 border-l border-white/10">
               {hoveredOwner.members.map((m) => (
