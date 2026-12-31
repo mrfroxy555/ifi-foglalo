@@ -31,7 +31,7 @@ function getEdges(pts) {
 }
 
 function verifyMapData() {
-  assert.strictEqual(MAP_REGIONS.length, 10, 'Expected 10 map regions');
+  assert.strictEqual(MAP_REGIONS.length, 14, 'Expected 14 map regions');
   const byId = new Map(MAP_REGIONS.map((r) => [r.id, r]));
   const edgeMap = new Map();
 
@@ -80,7 +80,7 @@ function verifyMapData() {
     }
   }
   assert.strictEqual(visited.size, MAP_REGIONS.length, 'Map graph must be connected');
-  console.log('✅ Map integrity: 10 flush regions, exact shared borders, symmetric neighbors, connected graph');
+  console.log('✅ Map integrity: 14 flush regions, exact shared borders, symmetric neighbors, connected graph');
 }
 
 function verifyQuestions() {
@@ -318,7 +318,7 @@ async function run() {
     const spectator1 = ['red', 'blue', 'green'].find((id) => id !== attacker1 && id !== defender1);
 
     // Check player:state map + turn schedule during BATTLE_SELECT
-    assert.strictEqual(playerStates[attacker1].regions.length, 10, 'Player state must include live 10 regions for read-only map');
+    assert.strictEqual(playerStates[attacker1].regions.length, 14, 'Player state must include live 14 regions for read-only map');
     assert.ok(playerStates[attacker1].validTargets.includes(targetId1), 'Player state must include valid attack targets');
     assert.strictEqual(playerStates[attacker1].battleSchedule.rounds.length, 3, 'Player state must include full battle round schedule');
     assert.strictEqual(playerStates[attacker1].battleSchedule.rounds[0].turns[0].status, 'active', 'First battle turn must be active');

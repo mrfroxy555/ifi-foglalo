@@ -209,7 +209,7 @@ async function runSimulation() {
       await sleep(20);
     }
 
-    assert.strictEqual(hostState.freeRegionCount, 0, 'All 10 regions must be owned before Battle phase');
+    assert.strictEqual(hostState.freeRegionCount, 0, 'All 14 regions must be owned before Battle phase');
     console.log(
       '   Térkép megtelt! Területek:',
       hostState.teams.map((t) => `${t.label}=${t.territoryCount} (${t.score} pt)`).join(', ')
