@@ -279,6 +279,21 @@
   animation: float-slow 2.4s ease-in-out infinite;
 }
 
+/* Mobil fekvő nézet elforgatás animáció */
+@keyframes phone-rotate-hint {
+  0%, 18% { transform: rotate(0deg); }
+  48%, 72% { transform: rotate(-90deg); }
+  92%, 100% { transform: rotate(0deg); }
+}
+.animate-phone-rotate {
+  animation: phone-rotate-hint 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.safe-x {
+  padding-left: max(0.65rem, env(safe-area-inset-left));
+  padding-right: max(0.65rem, env(safe-area-inset-right));
+}
+
 .map-region-path {
   transition: fill 380ms cubic-bezier(0.22, 1, 0.36, 1),
               fill-opacity 240ms ease;
