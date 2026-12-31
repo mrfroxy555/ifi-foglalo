@@ -94,6 +94,8 @@ function createInitialTeams() {
 export class GameManager {
   constructor(onRoomUpdated) {
     this.rooms = new Map();
+    this.globalUsedMcIds = new Set();
+    this.globalUsedEstIds = new Set();
     this.onRoomUpdated = onRoomUpdated;
     this.tickInterval = setInterval(() => this.tick(), 250);
     if (this.tickInterval.unref) this.tickInterval.unref();
@@ -357,39 +359,46 @@ export class GameManager {
   }
 
   drawQuestion(room, type) {
-    if (type === 'mc') {
-      const pool = QUESTION_BANK.multipleChoice;
-      let available = pool.filter((q) => !room.usedMcIds.includes(q.id));
-      if (available.length === 0) {
-        room.usedMcIds = [];
-        available = [...pool];
-        this.setNotice(room, 'A feleletválasztós kérdésbank elfogyott, újrakevertük.');
-      }
-      const picked = available[Math.floor(Math.random() * available.length)];
-      room.usedMcIds.push(picked.id);
-      return {
-        ...clone(picked),
-        type: 'mc',
-        startedAt: Date.now(),
-        answers: {},
-      };
-    } else {
-      const pool = QUESTION_BANK.estimation;
-      let available = pool.filter((q) => !room.usedEstIds.includes(q.id));
-      if (available.length === 0) {
-        room.usedEstIds = [];
-        available = [...pool];
-        this.setNotice(room, 'A tippelős kérdésbank elfogyott, újrakevertük.');
-      }
-      const picked = available[Math.floor(Math.random() * available.length)];
-      room.usedEstIds.push(picked.id);
-      return {
-        ...clone(picked),
-        type: 'estimation',
-        startedAt: Date.now(),
-        answers: {},
-      };
+    const isMc = type === 'mc';
+    const pool = isMc ? QUESTION_BANK.multipleChoice : QUESTION_BANK.estimation;
+    const roomUsed = isMc ? room.usedMcIds : room.usedEstIds;
+    const globalUsed = isMc ? this.globalUsedMcIds : this.globalUsedEstIds;
+
+    // 1. Elsőbbség: még se ebben a meccsben, se korábbi meccsekben nem volt!
+    let available = pool.filter((q) => !roomUsed.includes(q.id) && !globalUsed.has(q.id));
+
+    // 2. Ha az összes kérdést látták már korábbi meccsek során, ürítjük a globális előzményt (de az aktuális meccsben ne ismétlődjön!)
+    if (available.length === 0) {
+      globalUsed.clear();
+      for (const id of roomUsed) globalUsed.add(id);
+      available = pool.filter((q) => !roomUsed.includes(q.id));
     }
+
+    // 3. Végső eset: egyetlen meccsen belül elfogyott a teljes bank
+    if (available.length === 0) {
+      if (isMc) room.usedMcIds = [];
+      else room.usedEstIds = [];
+      globalUsed.clear();
+      available = [...pool];
+      this.setNotice(
+        room,
+        isMc
+          ? 'A feleletválasztós kérdésbank elfogyott, újrakevertük.'
+          : 'A tippelős kérdésbank elfogyott, újrakevertük.'
+      );
+    }
+
+    const picked = available[Math.floor(Math.random() * available.length)];
+    if (isMc) room.usedMcIds.push(picked.id);
+    else room.usedEstIds.push(picked.id);
+    globalUsed.add(picked.id);
+
+    return {
+      ...clone(picked),
+      type: isMc ? 'mc' : 'estimation',
+      startedAt: Date.now(),
+      answers: {},
+    };
   }
 
   togglePlayer(room, playerId) {

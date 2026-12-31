@@ -2241,7 +2241,7 @@
     {
       "id": "est_05",
       "question": "Hány kilométer a Papos–Terény távolság?",
-      "answer": 250,
+      "answer": 279,
       "unit": "km",
       "_megjegyzes": "PONTOSÍTANDÓ ADAT – kérlek, ellenőrizd és írd át a pontos számra!"
     },
@@ -2286,6 +2286,354 @@
       "question": "Hány napig volt Jézus a feltámadás után a földön a mennybemenetelig?",
       "answer": 40,
       "unit": "nap"
+    },
+    {
+      "id": "est_13",
+      "question": "Hány évet élt Matuzsálem, a Biblia legidősebb embere?",
+      "answer": 969,
+      "unit": "év"
+    },
+    {
+      "id": "est_14",
+      "question": "Hány könyvből áll az Ószövetség?",
+      "answer": 39,
+      "unit": "könyv"
+    },
+    {
+      "id": "est_15",
+      "question": "Hány könyvből áll az Újszövetség?",
+      "answer": 27,
+      "unit": "könyv"
+    },
+    {
+      "id": "est_16",
+      "question": "Hány ezüstpénzért árulta el Júdás Jézust?",
+      "answer": 30,
+      "unit": "ezüst"
+    },
+    {
+      "id": "est_17",
+      "question": "Hány éves volt Mózes, amikor meghalt a Nébó hegyén?",
+      "answer": 120,
+      "unit": "év"
+    },
+    {
+      "id": "est_18",
+      "question": "Hány éves volt Noé, amikor az özönvíz eljött a földre?",
+      "answer": 600,
+      "unit": "év"
+    },
+    {
+      "id": "est_19",
+      "question": "Hány ember menekült meg összesen Noé bárkájában?",
+      "answer": 8,
+      "unit": "fő"
+    },
+    {
+      "id": "est_20",
+      "question": "Hány könyök hosszú volt Noé bárkája a Biblia leírása szerint?",
+      "answer": 300,
+      "unit": "könyök"
+    },
+    {
+      "id": "est_21",
+      "question": "Hány évig uralkodott Dávid király összesen Izrael fölött?",
+      "answer": 40,
+      "unit": "év"
+    },
+    {
+      "id": "est_22",
+      "question": "Hány felesége volt Salamon királynak az 1Királyok 11 szerint?",
+      "answer": 700,
+      "unit": "fő"
+    },
+    {
+      "id": "est_23",
+      "question": "Hány halat fogtak a tanítványok János 21-ben a feltámadt Jézus szavára?",
+      "answer": 153,
+      "unit": "db"
+    },
+    {
+      "id": "est_24",
+      "question": "Hány versből áll a Biblia leghosszabb fejezete, a 119. zsoltár?",
+      "answer": 176,
+      "unit": "vers"
+    },
+    {
+      "id": "est_25",
+      "question": "Hány kosár maradékot szedtek össze az 5000 ember megvendégelése után?",
+      "answer": 12,
+      "unit": "kosár"
+    },
+    {
+      "id": "est_26",
+      "question": "Hány éves volt József, amikor a fáraó szolgálatába állt Egyiptomban?",
+      "answer": 30,
+      "unit": "év"
+    },
+    {
+      "id": "est_27",
+      "question": "Hány évet szolgált Jákób Lábánnál összesen Ráhelért és Leáért?",
+      "answer": 14,
+      "unit": "év"
+    },
+    {
+      "id": "est_28",
+      "question": "Hány évig tartott a babiloni fogság Jeremiás próféciája szerint?",
+      "answer": 70,
+      "unit": "év"
+    },
+    {
+      "id": "est_29",
+      "question": "Hány fejezetből áll Ézsaiás próféta könyve?",
+      "answer": 66,
+      "unit": "fejezet"
+    },
+    {
+      "id": "est_30",
+      "question": "Hány fejezetből áll Mózes első könyve (Teremtés könyve)?",
+      "answer": 50,
+      "unit": "fejezet"
+    },
+    {
+      "id": "est_31",
+      "question": "Hány fejezetből áll Máté evangéliuma?",
+      "answer": 28,
+      "unit": "fejezet"
+    },
+    {
+      "id": "est_32",
+      "question": "Hány napig böjtölt Jézus a pusztában a megkísértés előtt?",
+      "answer": 40,
+      "unit": "nap"
+    },
+    {
+      "id": "est_33",
+      "question": "Hány tanítványt küldött ki Jézus kettesével Lukács 10-ben (az újabb fordítások szerint)?",
+      "answer": 72,
+      "unit": "fő"
+    },
+    {
+      "id": "est_34",
+      "question": "Hány csapás sújtotta Egyiptomot a kivonulás előtt?",
+      "answer": 10,
+      "unit": "db"
+    },
+    {
+      "id": "est_35",
+      "question": "Hány évet élt Ádám a Teremtés könyve szerint?",
+      "answer": 930,
+      "unit": "év"
+    },
+    {
+      "id": "est_36",
+      "question": "Hány harcosa maradt Gedeonnak a midjániták elleni csatára?",
+      "answer": 300,
+      "unit": "fő"
+    },
+    {
+      "id": "est_37",
+      "question": "Hány prófétája volt Baálnak a Kármel-hegyi próbán Illés ellen?",
+      "answer": 450,
+      "unit": "fő"
+    },
+    {
+      "id": "est_38",
+      "question": "Hány ember keresztelkedett meg pünkösd napján Péter prédikációja után?",
+      "answer": 3000,
+      "unit": "fő"
+    },
+    {
+      "id": "est_39",
+      "question": "Hány napig feküdt Lázár a sírban, mielőtt Jézus feltámasztotta?",
+      "answer": 4,
+      "unit": "nap"
+    },
+    {
+      "id": "est_40",
+      "question": "Hány évig betegeskedett a Beteszda-tónál fekvő béna ember, akit Jézus meggyógyított?",
+      "answer": 38,
+      "unit": "év"
+    },
+    {
+      "id": "est_41",
+      "question": "Hány kőveder vizet változtatott Jézus borrá a kánai menyegzőn?",
+      "answer": 6,
+      "unit": "db"
+    },
+    {
+      "id": "est_42",
+      "question": "Hány nap alatt építette újjá Nehémiás és a nép Jeruzsálem kőfalát?",
+      "answer": 52,
+      "unit": "nap"
+    },
+    {
+      "id": "est_43",
+      "question": "Hány éves volt Jézus nagyjából, amikor elkezdte nyilvános szolgálatát (Lukács 3,23)?",
+      "answer": 30,
+      "unit": "év"
+    },
+    {
+      "id": "est_44",
+      "question": "Melyik évben nyomtatták ki a teljes magyar Károli-bibliát Vizsolyban?",
+      "answer": 1590,
+      "unit": "év"
+    },
+    {
+      "id": "est_45",
+      "question": "Melyik évben készült el Gutenberg híres nyomtatott Bibliája?",
+      "answer": 1455,
+      "unit": "év"
+    },
+    {
+      "id": "est_46",
+      "question": "Hány vármegyéje van Magyarországnak?",
+      "answer": 19,
+      "unit": "db"
+    },
+    {
+      "id": "est_47",
+      "question": "Hány település található Szabolcs-Szatmár-Bereg vármegyében?",
+      "answer": 229,
+      "unit": "db"
+    },
+    {
+      "id": "est_48",
+      "question": "Hány kilométerre van Nyíregyháza Mátészalkától közúton nagyjából?",
+      "answer": 52,
+      "unit": "km"
+    },
+    {
+      "id": "est_49",
+      "question": "Hány kilométerre van Papos Mátészalkától nagyjából?",
+      "answer": 10,
+      "unit": "km"
+    },
+    {
+      "id": "est_50",
+      "question": "Hány kilométer a Budapest–Mátészalka távolság közúton nagyjából?",
+      "answer": 275,
+      "unit": "km"
+    },
+    {
+      "id": "est_51",
+      "question": "Hány méter magas Magyarország legmagasabb pontja, a Kékes?",
+      "answer": 1014,
+      "unit": "m"
+    },
+    {
+      "id": "est_52",
+      "question": "Hány négyzetkilométer a Balaton területe nagyjából?",
+      "answer": 594,
+      "unit": "km²"
+    },
+    {
+      "id": "est_53",
+      "question": "Hány kilométer hosszú a Tisza folyó teljes hossza?",
+      "answer": 962,
+      "unit": "km"
+    },
+    {
+      "id": "est_54",
+      "question": "Hány kilométer hosszú a Duna magyarországi szakasza?",
+      "answer": 417,
+      "unit": "km"
+    },
+    {
+      "id": "est_55",
+      "question": "Hány betűből áll a teljes magyar ábécé?",
+      "answer": 44,
+      "unit": "betű"
+    },
+    {
+      "id": "est_56",
+      "question": "Melyik évben adták ki az Aranybullát?",
+      "answer": 1222,
+      "unit": "év"
+    },
+    {
+      "id": "est_57",
+      "question": "Melyik évben született Petőfi Sándor?",
+      "answer": 1823,
+      "unit": "év"
+    },
+    {
+      "id": "est_58",
+      "question": "Hány méter hosszú a budapesti Széchenyi Lánchíd?",
+      "answer": 375,
+      "unit": "m"
+    },
+    {
+      "id": "est_59",
+      "question": "Hány csont van egy felnőtt emberi testben?",
+      "answer": 206,
+      "unit": "db"
+    },
+    {
+      "id": "est_60",
+      "question": "Hány billentyű van egy klasszikus hangversenyzongorán?",
+      "answer": 88,
+      "unit": "db"
+    },
+    {
+      "id": "est_61",
+      "question": "Hány perc van egy teljes napban (24 órában)?",
+      "answer": 1440,
+      "unit": "perc"
+    },
+    {
+      "id": "est_62",
+      "question": "Hány óra van egy teljes hétben?",
+      "answer": 168,
+      "unit": "óra"
+    },
+    {
+      "id": "est_63",
+      "question": "Hány másodperc van egy órában?",
+      "answer": 3600,
+      "unit": "mp"
+    },
+    {
+      "id": "est_64",
+      "question": "Hány mező található egy sakktáblán?",
+      "answer": 64,
+      "unit": "mező"
+    },
+    {
+      "id": "est_65",
+      "question": "Hány lap van egy standard francia kártyapakliban (jokerek nélkül)?",
+      "answer": 52,
+      "unit": "lap"
+    },
+    {
+      "id": "est_66",
+      "question": "Hány foga van egy felnőtt embernek a bölcsességfogakkal együtt?",
+      "answer": 32,
+      "unit": "db"
+    },
+    {
+      "id": "est_67",
+      "question": "Hány kémiai elem szerepel jelenleg a periódusos rendszerben?",
+      "answer": 118,
+      "unit": "elem"
+    },
+    {
+      "id": "est_68",
+      "question": "Hány méter magas a Mount Everest?",
+      "answer": 8849,
+      "unit": "m"
+    },
+    {
+      "id": "est_69",
+      "question": "Hány méter magas a párizsi Eiffel-torony antennával együtt?",
+      "answer": 330,
+      "unit": "m"
+    },
+    {
+      "id": "est_70",
+      "question": "Hány ezer kilométerre van átlagosan a Hold a Földtől?",
+      "answer": 384,
+      "unit": "ezer km"
     }
   ]
 }

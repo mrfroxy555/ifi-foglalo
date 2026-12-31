@@ -86,8 +86,12 @@ function verifyMapData() {
 function verifyQuestions() {
   const qPath = path.join(ROOT, 'src/data/questions.json');
   const data = JSON.parse(fs.readFileSync(qPath, 'utf8'));
-  assert.ok(data.multipleChoice.length >= 15, 'Need >= 15 MC questions');
-  assert.ok(data.estimation.length >= 10, 'Need >= 10 estimation questions');
+  assert.ok(data.multipleChoice.length >= 150, 'Need >= 150 MC questions');
+  assert.ok(data.estimation.length >= 60, 'Need >= 60 estimation questions');
+  const mcIds = new Set(data.multipleChoice.map((q) => q.id));
+  const estIds = new Set(data.estimation.map((q) => q.id));
+  assert.strictEqual(mcIds.size, data.multipleChoice.length, 'Duplicate MC IDs found');
+  assert.strictEqual(estIds.size, data.estimation.length, 'Duplicate estimation IDs found');
   for (const q of data.multipleChoice) {
     assert.strictEqual(q.options.length, 4, `MC ${q.id} must have 4 options`);
     assert.ok(q.correctIndex >= 0 && q.correctIndex <= 3, `MC ${q.id} invalid correctIndex`);
@@ -97,7 +101,7 @@ function verifyQuestions() {
     ['Mennyi ideig tartott a leghosszabb istentisztelet (percben)?', 74],
     ['Hány helyszínen volt eddig istentisztelet?', 5],
     ['Mennyi Papos lakossága?', 800],
-    ['Hány kilométer a Papos–Terény távolság?', 250],
+    ['Hány kilométer a Papos–Terény távolság?', 279],
   ];
   for (const [text, ans] of required) {
     const found = data.estimation.find((q) => q.question === text);
@@ -447,8 +451,24 @@ async function run() {
     assert.strictEqual(r3.phase, 'BATTLE_SELECT', 'Turn must advance after failed siege question');
     assert.strictEqual(r3.battleState.attackerId, 'blue', 'Next team in order takes turn');
 
+    // Verify cross-game anti-repeat: Game 2 on same GameManager must NEVER repeat Game 1 questions!
+    const r4 = gm.createRoom('host4');
+    const game1Est = new Set();
+    const game1Mc = new Set();
+    for (let i = 0; i < 6; i++) game1Est.add(gm.drawQuestion(r4, 'estimation').id);
+    for (let i = 0; i < 10; i++) game1Mc.add(gm.drawQuestion(r4, 'mc').id);
+    gm.newGame(r4);
+    for (let i = 0; i < 6; i++) {
+      const q = gm.drawQuestion(r4, 'estimation');
+      assert.ok(!game1Est.has(q.id), `Cross-game repeat estimation Q: ${q.id}`);
+    }
+    for (let i = 0; i < 10; i++) {
+      const q = gm.drawQuestion(r4, 'mc');
+      assert.ok(!game1Mc.has(q.id), `Cross-game repeat MC Q: ${q.id}`);
+    }
+
     gm.destroy();
-    console.log('✅ Continuous base siege streak (3-hit sweep + stop on miss) & full territory transfer verified');
+    console.log('✅ Continuous base siege streak (3-hit sweep + stop on miss) & cross-game zero-repeat verified');
 
     // End game now button
     await emitAck(host, 'host:end_game', { roomCode: code });
