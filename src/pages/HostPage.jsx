@@ -312,7 +312,7 @@ export default function HostPage() {
         {isBoardPhase && (
           <div className="flex-1 min-h-0 grid grid-cols-12 overflow-hidden">
             {/* Nagy 3D interaktív térkép */}
-            <div className="col-span-9 min-h-0 bg-[#0b0d11] p-2.5 flex items-center justify-center relative overflow-hidden">
+            <div className="col-span-9 min-h-0 bg-[#0b0d11] p-1.5 flex items-center justify-center relative overflow-hidden">
               <InteractiveMap
                 regions={state.regions}
                 teams={state.teams}

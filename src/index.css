@@ -43,11 +43,11 @@
 }
 
 .map-board-3d.is-tilted {
-  transform: rotateX(calc(21deg + var(--tilt-x, 0deg))) rotateY(var(--tilt-y, 0deg)) rotateZ(-0.8deg) scale(0.985) translateY(-8px);
+  transform: rotateX(calc(15deg + var(--tilt-x, 0deg))) rotateY(var(--tilt-y, 0deg)) rotateZ(-0.4deg) scale(0.99) translateY(-4px);
   box-shadow:
     0 12px 0 #0a0c10,
     0 14px 0 rgba(201, 162, 89, 0.3),
-    0 42px 75px rgba(0, 0, 0, 0.88),
+    0 36px 65px rgba(0, 0, 0, 0.85),
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 

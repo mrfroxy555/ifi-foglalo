@@ -288,133 +288,138 @@ export default function PlayerPage() {
   // ---------- 1. CSATLAKOZÁSI KÉPERNYŐ ----------
   if (!playerState) {
     return (
-      <div className="min-h-[100dvh] bg-[#0e1014] text-[#f3efe6] flex flex-col p-5 max-w-md mx-auto justify-center gap-5">
-        <div className="text-center">
-          <div className="inline-flex w-14 h-14 rounded-2xl bg-[#c9a259] items-center justify-center text-[#0e1014] mb-2.5">
-            <Castle className="w-7 h-7 stroke-[2.4]" />
-          </div>
-          <h1 className="font-display text-3xl font-extrabold tracking-tight">Ifi Foglaló</h1>
-        </div>
-
-        <div className="bg-[#15181f] border border-white/10 rounded-2xl p-4 flex flex-col gap-3">
-          <div className="flex gap-2">
-            <input
-              type="text"
-              value={roomInput}
-              onChange={(e) => setRoomInput(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6))}
-              placeholder="KÓD"
-              className="flex-1 bg-[#0e1014] border border-white/15 focus:border-[#c9a259] outline-none rounded-xl px-4 py-3 text-xl font-extrabold font-mono tracking-widest text-center uppercase"
-            />
-            <button
-              type="button"
-              onClick={() => inspectRoom(roomInput)}
-              disabled={loadingRoom}
-              className="bg-[#c9a259] hover:bg-[#d8b46d] text-[#0e1014] font-extrabold px-5 rounded-xl cursor-pointer active:scale-95 transition"
-            >
-              {loadingRoom ? '…' : 'OK'}
-            </button>
-          </div>
-
-          {error && (
-            <div className="bg-red-500/15 border border-red-500/40 text-red-200 text-xs font-semibold rounded-lg px-3 py-2 text-center">
-              {error}
+      <div className="min-h-[100dvh] w-full overflow-x-hidden bg-[#0e1014] text-[#f3efe6] flex flex-col px-4 py-6 justify-center">
+        <div className="w-full max-w-sm mx-auto flex flex-col gap-4">
+          <div className="text-center">
+            <div className="inline-flex w-13 h-13 rounded-2xl bg-[#c9a259] items-center justify-center text-[#0e1014] mb-2">
+              <Castle className="w-7 h-7 stroke-[2.4]" />
             </div>
-          )}
-        </div>
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">Ifi Foglaló</h1>
+          </div>
 
-        {inspectedRoom && (
-          <div className="bg-[#15181f] border border-white/10 rounded-2xl p-4 flex flex-col gap-3 animate-pop-in">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-mono font-bold text-[#c9a259]">{inspectedRoom.code}</span>
+          <div className="w-full bg-[#15181f] border border-white/10 rounded-2xl p-3.5 flex flex-col gap-2.5">
+            <div className="flex items-stretch gap-2 w-full">
+              <input
+                type="text"
+                value={roomInput}
+                onChange={(e) => setRoomInput(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6))}
+                placeholder="KÓD"
+                className="min-w-0 flex-1 w-full bg-[#0e1014] border border-white/15 focus:border-[#c9a259] outline-none rounded-xl px-3 py-3 text-lg font-extrabold font-mono tracking-[0.18em] text-center uppercase"
+              />
               <button
                 type="button"
-                onClick={() => inspectRoom(inspectedRoom.code)}
-                className="p-1.5 rounded-lg bg-white/5 text-[#98938a] cursor-pointer"
-                title="Frissít"
+                onClick={() => inspectRoom(roomInput)}
+                disabled={loadingRoom}
+                className="shrink-0 bg-[#c9a259] hover:bg-[#d8b46d] text-[#0e1014] font-extrabold px-5 py-3 rounded-xl cursor-pointer active:scale-95 transition"
               >
-                <RefreshCw className="w-3.5 h-3.5" />
+                {loadingRoom ? '…' : 'OK'}
               </button>
             </div>
 
-            <input
-              type="text"
-              value={teamNameInput}
-              onChange={(e) => setTeamNameInput(e.target.value)}
-              placeholder="Csapatnév (opcionális)"
-              maxLength={24}
-              className="w-full bg-[#0e1014] border border-white/10 focus:border-[#c9a259] outline-none rounded-xl px-3 py-2 text-sm font-semibold"
-            />
+            {error && (
+              <div className="bg-red-500/15 border border-red-500/40 text-red-200 text-xs font-semibold rounded-lg px-3 py-2 text-center">
+                {error}
+              </div>
+            )}
+          </div>
 
-            <div className="flex flex-col gap-2">
-              {inspectedRoom.teams.map((t) => (
-                <div
-                  key={t.id}
-                  className="bg-[#0e1014] border border-white/10 rounded-xl overflow-hidden flex flex-col"
+          {inspectedRoom && (
+            <div className="w-full bg-[#15181f] border border-white/10 rounded-2xl p-3.5 flex flex-col gap-3 animate-pop-in">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-mono font-bold text-[#c9a259] tracking-widest">
+                  {inspectedRoom.code}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => inspectRoom(inspectedRoom.code)}
+                  className="p-1.5 rounded-lg bg-white/5 text-[#98938a] cursor-pointer"
+                  title="Frissít"
                 >
-                  <div className="h-1 w-full" style={{ backgroundColor: t.fill }} />
-                  <div className="p-2.5 flex flex-col gap-2">
-                    <div className="flex items-center justify-between">
-                      <span className="font-display font-extrabold text-sm">{t.name}</span>
-                      {t.members?.length > 0 && (
-                        <div className="flex items-center -space-x-1.5">
-                          {t.members.map((m) => (
-                            <img key={m.id} src={m.avatar} alt={m.name} className="w-7 h-7 object-contain" />
-                          ))}
+                  <RefreshCw className="w-3.5 h-3.5" />
+                </button>
+              </div>
+
+              <input
+                type="text"
+                value={teamNameInput}
+                onChange={(e) => setTeamNameInput(e.target.value)}
+                placeholder="Csapatnév (opcionális)"
+                maxLength={24}
+                className="min-w-0 w-full bg-[#0e1014] border border-white/10 focus:border-[#c9a259] outline-none rounded-xl px-3 py-2.5 text-sm font-semibold"
+              />
+
+              <div className="flex flex-col gap-2">
+                {inspectedRoom.teams.map((t) => (
+                  <div
+                    key={t.id}
+                    className="w-full bg-[#0e1014] border border-white/10 rounded-xl overflow-hidden flex flex-col"
+                  >
+                    <div className="h-1 w-full" style={{ backgroundColor: t.fill }} />
+                    <div className="p-2.5 flex flex-col gap-2">
+                      <div className="flex items-center justify-between gap-2 min-w-0">
+                        <span className="font-display font-extrabold text-sm truncate min-w-0">{t.name}</span>
+                        {t.members?.length > 0 && (
+                          <div className="flex items-center -space-x-1.5 shrink-0">
+                            {t.members.map((m) => (
+                              <img key={m.id} src={m.avatar} alt={m.name} className="w-7 h-7 object-contain" />
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      {!t.joined ? (
+                        <button
+                          type="button"
+                          onClick={() => handleJoin(t.id)}
+                          className="w-full py-2.5 rounded-lg font-extrabold text-white cursor-pointer active:scale-[0.98] transition text-sm"
+                          style={{ backgroundColor: t.fill }}
+                        >
+                          {t.label}
+                        </button>
+                      ) : confirmTakeoverTeam === t.id ? (
+                        <div className="flex gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setConfirmTakeoverTeam(null)}
+                            className="flex-1 py-2 rounded-lg bg-white/5 text-xs font-bold text-[#98938a] cursor-pointer"
+                          >
+                            Mégsem
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleTakeover(t.id)}
+                            className="flex-1 py-2 rounded-lg bg-[#c9a259] text-[#0e1014] text-xs font-extrabold cursor-pointer"
+                          >
+                            Átvétel
+                          </button>
                         </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setConfirmTakeoverTeam(t.id)}
+                          className="w-full py-2 rounded-lg font-bold text-xs bg-white/[0.05] text-[#e2be76] border border-[#c9a259]/30 cursor-pointer flex items-center justify-center gap-1.5"
+                        >
+                          <span className={`w-2 h-2 rounded-full ${t.connected ? 'bg-emerald-400' : 'bg-red-400'}`} />
+                          <span>Átvétel</span>
+                        </button>
                       )}
                     </div>
-
-                    {!t.joined ? (
-                      <button
-                        type="button"
-                        onClick={() => handleJoin(t.id)}
-                        className="w-full py-2 rounded-lg font-extrabold text-white cursor-pointer active:scale-[0.98] transition text-sm"
-                        style={{ backgroundColor: t.fill }}
-                      >
-                        {t.label}
-                      </button>
-                    ) : confirmTakeoverTeam === t.id ? (
-                      <div className="flex gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setConfirmTakeoverTeam(null)}
-                          className="flex-1 py-2 rounded-lg bg-white/5 text-xs font-bold text-[#98938a] cursor-pointer"
-                        >
-                          Mégsem
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleTakeover(t.id)}
-                          className="flex-1 py-2 rounded-lg bg-[#c9a259] text-[#0e1014] text-xs font-extrabold cursor-pointer"
-                        >
-                          Átvétel
-                        </button>
-                      </div>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setConfirmTakeoverTeam(t.id)}
-                        className="w-full py-2 rounded-lg font-bold text-xs bg-white/[0.05] text-[#e2be76] border border-[#c9a259]/30 cursor-pointer"
-                      >
-                        Átvétel ({t.connected ? '●' : '○'})
-                      </button>
-                    )}
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
-        )}
-
-        <div className="flex items-center justify-center gap-3 text-xs text-[#98938a]">
-          {socketConnected ? (
-            <Wifi className="w-4 h-4 text-emerald-400" />
-          ) : (
-            <WifiOff className="w-4 h-4 text-red-400" />
           )}
-          <a href="/host" className="text-[11px] font-semibold text-[#98938a]/70 hover:text-[#c9a259]">
-            Host →
-          </a>
+
+          <div className="flex items-center justify-center gap-3 text-xs text-[#98938a] pt-1">
+            {socketConnected ? (
+              <Wifi className="w-4 h-4 text-emerald-400" />
+            ) : (
+              <WifiOff className="w-4 h-4 text-red-400" />
+            )}
+            <a href="/host" className="text-[11px] font-semibold text-[#98938a]/70 hover:text-[#c9a259]">
+              Host →
+            </a>
+          </div>
         </div>
       </div>
     );
@@ -464,7 +469,7 @@ export default function PlayerPage() {
       : null;
 
   return (
-    <div className="min-h-[100dvh] bg-[#0e1014] text-[#f3efe6] flex flex-col">
+    <div className="min-h-[100dvh] w-full overflow-x-hidden bg-[#0e1014] text-[#f3efe6] flex flex-col">
       {/* Kompakt fejléc + 3 csapatos vizuális sáv */}
       <header
         className="sticky top-0 z-30 bg-[#12141a]/95 backdrop-blur border-b-2"

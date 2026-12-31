@@ -431,16 +431,25 @@ export default function InteractiveMap({
         </div>
       )}
 
-      {/* 3D perspektíva színpad */}
-      <div className={`map-stage-3d w-full h-full flex items-center justify-center ${mobileMode ? 'p-0' : is3D ? 'p-3' : 'p-2'}`}>
+      {/* 3D perspektíva színpad — teljes szélességben kitölti a rendelkezésre álló teret */}
+      <div className={`map-stage-3d w-full h-full flex items-center justify-center ${mobileMode ? 'p-0' : is3D ? 'p-2.5' : 'p-1.5'}`}>
         <div
           ref={boardRef}
-          className={`map-board-3d relative w-full h-full max-w-[1060px] max-h-full ${mobileMode ? 'rounded-xl' : 'rounded-[22px]'} overflow-hidden border border-[#c9a259]/30 ${
+          className={`map-board-3d relative w-full h-full ${mobileMode ? 'rounded-xl' : 'rounded-[18px]'} overflow-hidden border border-[#c9a259]/35 bg-[#0b0d11] ${
             is3D ? 'is-tilted' : 'is-flat'
           }`}
         >
+          {/* Szélessávú műhold-háttér, hogy ultrawide / fullscreen képernyőn se legyen üres fekete sáv */}
+          <img
+            src={MAP_IMAGE_URL}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-35 blur-[3px] scale-105"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(11,13,17,0.12)_35%,rgba(8,10,14,0.82)_100%)]" />
+
           <div
-            className="w-full h-full"
+            className="relative w-full h-full"
             style={{
               transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
               transition: dragging ? 'none' : 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
@@ -448,8 +457,8 @@ export default function InteractiveMap({
           >
             <svg
               viewBox={MAP_VIEWBOX}
-              className="w-full h-full block bg-[#0b0d11]"
-              preserveAspectRatio={mobileMode ? 'xMidYMid meet' : 'xMidYMid slice'}
+              className="w-full h-full block"
+              preserveAspectRatio="xMidYMid meet"
             >
               <defs>
                 {MAP_REGIONS.map((geo) => (
@@ -473,6 +482,13 @@ export default function InteractiveMap({
                   <stop offset="55%" stopColor="rgba(10, 12, 16, 0)" />
                   <stop offset="100%" stopColor="rgba(10, 12, 16, 0.72)" />
                 </radialGradient>
+
+                <linearGradient id="edgeFadeX" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#0b0d11" stopOpacity="0.88" />
+                  <stop offset="6%" stopColor="#0b0d11" stopOpacity="0" />
+                  <stop offset="94%" stopColor="#0b0d11" stopOpacity="0" />
+                  <stop offset="100%" stopColor="#0b0d11" stopOpacity="0.88" />
+                </linearGradient>
 
                 <filter id="territoryShadow" x="-15%" y="-15%" width="130%" height="145%">
                   <feDropShadow dx="0" dy="10" stdDeviation="6" floodColor="#020617" floodOpacity="0.72" />
@@ -771,13 +787,21 @@ export default function InteractiveMap({
                 </g>
               )}
 
-              {/* Finom külső vignette */}
+              {/* Finom külső vignette + oldalsó illesztés-átmenet */}
               <rect
                 x="0"
                 y="0"
                 width={MAP_WIDTH}
                 height={MAP_HEIGHT}
                 fill="url(#boardVignette)"
+                className="pointer-events-none"
+              />
+              <rect
+                x="0"
+                y="0"
+                width={MAP_WIDTH}
+                height={MAP_HEIGHT}
+                fill="url(#edgeFadeX)"
                 className="pointer-events-none"
               />
 
