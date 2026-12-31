@@ -64,18 +64,19 @@ export default function QuestionOverlay({
   const [showClash, setShowClash] = useState(false);
   const lastClashQIdRef = useRef(null);
 
-  // Támadás indításakor 1.4 mp-es látványos VS sticker összecsapás animáció!
+  // Támadás indításakor látványos VS sticker összecsapás animáció (ostrom folytatásánál pörgősebb)!
   useEffect(() => {
     if (phase === 'BATTLE_MC_QUESTION' && q?.id && q.id !== lastClashQIdRef.current) {
       lastClashQIdRef.current = q.id;
       setShowClash(true);
-      const t = setTimeout(() => setShowClash(false), 1400);
+      const dur = state.lastEvent?.siegeContinue ? 950 : 1400;
+      const t = setTimeout(() => setShowClash(false), dur);
       return () => clearTimeout(t);
     }
     if (phase !== 'BATTLE_MC_QUESTION') {
       setShowClash(false);
     }
-  }, [phase, q?.id]);
+  }, [phase, q?.id, state.lastEvent?.siegeContinue]);
 
   const isQuestionPhase = ['EXPANSION_QUESTION', 'BATTLE_MC_QUESTION', 'BATTLE_TIEBREAKER'].includes(phase);
   const isResultPhase = ['EXPANSION_RESULT', 'BATTLE_MC_RESULT', 'BATTLE_RESULT'].includes(phase);
@@ -103,7 +104,11 @@ export default function QuestionOverlay({
       >
         <div className="w-full max-w-5xl flex flex-col items-center gap-6">
           <div className="text-xs font-bold uppercase tracking-[0.25em] text-[#c9a259] animate-pop-in">
-            {targetRegion?.isBase ? 'Bázis ostrom' : 'Területi csata'}
+            {state.lastEvent?.siegeContinue
+              ? `Várostrom folytatódik! (${targetRegion?.baseHp ?? 0}/3 élet)`
+              : targetRegion?.isBase
+              ? `Bázis ostrom (${targetRegion.baseHp}/3 élet)`
+              : 'Területi csata'}
           </div>
 
           <div className="w-full grid grid-cols-11 items-center gap-3">
@@ -203,7 +208,12 @@ export default function QuestionOverlay({
                     <span className="text-[#98938a] font-semibold inline-flex items-center gap-1.5">
                       <span>•</span>
                       <span>{targetRegion.number}. {targetRegion.name}</span>
-                      {targetRegion.isBase && <Castle className="w-3.5 h-3.5 text-[#c9a259]" />}
+                      {targetRegion.isBase && (
+                        <span className="inline-flex items-center gap-1 text-[#c9a259]">
+                          <Castle className="w-3.5 h-3.5" />
+                          <span className="font-mono text-xs">{targetRegion.baseHp}/3</span>
+                        </span>
+                      )}
                     </span>
                   )}
                 </div>
@@ -484,9 +494,20 @@ export default function QuestionOverlay({
                 <button
                   type="button"
                   onClick={onNext}
-                  className="flex items-center gap-2 bg-[#f3efe6] hover:bg-white text-[#0e1014] font-display font-extrabold text-lg px-9 py-3 rounded-xl cursor-pointer transition active:scale-[0.98]"
+                  className={`flex items-center gap-2 font-display font-extrabold text-lg px-9 py-3 rounded-xl cursor-pointer transition active:scale-[0.98] ${
+                    res.impact?.siegeContinues
+                      ? 'bg-[#c9a259] hover:bg-[#d8b46d] text-[#0e1014]'
+                      : 'bg-[#f3efe6] hover:bg-white text-[#0e1014]'
+                  }`}
                 >
-                  <span>{res.needsTiebreaker ? 'Döntő tippelés indítása' : 'Tovább'}</span>
+                  {res.impact?.siegeContinues && <Flame className="w-5 h-5" />}
+                  <span>
+                    {res.needsTiebreaker
+                      ? 'Döntő tippelés indítása'
+                      : res.impact?.siegeContinues
+                      ? `Ostrom folytatása (${res.impact.baseHpAfter}/3 élet)`
+                      : 'Tovább'}
+                  </span>
                   <ArrowRight className="w-5 h-5" />
                 </button>
               </div>
@@ -556,9 +577,18 @@ export default function QuestionOverlay({
                 <button
                   type="button"
                   onClick={onNext}
-                  className="flex items-center gap-2 bg-[#f3efe6] hover:bg-white text-[#0e1014] font-display font-extrabold text-lg px-9 py-3 rounded-xl cursor-pointer transition active:scale-[0.98]"
+                  className={`flex items-center gap-2 font-display font-extrabold text-lg px-9 py-3 rounded-xl cursor-pointer transition active:scale-[0.98] ${
+                    res.impact?.siegeContinues
+                      ? 'bg-[#c9a259] hover:bg-[#d8b46d] text-[#0e1014]'
+                      : 'bg-[#f3efe6] hover:bg-white text-[#0e1014]'
+                  }`}
                 >
-                  <span>Tovább</span>
+                  {res.impact?.siegeContinues && <Flame className="w-5 h-5" />}
+                  <span>
+                    {res.impact?.siegeContinues
+                      ? `Ostrom folytatása (${res.impact.baseHpAfter}/3 élet)`
+                      : 'Tovább'}
+                  </span>
                   <ArrowRight className="w-5 h-5" />
                 </button>
               </div>
@@ -600,7 +630,7 @@ function OutcomeBanner({ res, teamMap }) {
       boxCls = 'bg-red-500/20 border-red-400/60';
       IconEl = <Flame className="w-5 h-5 text-red-400 shrink-0" />;
     } else if (res.impact?.baseDamaged) {
-      text = `Találat a bázisra! ${defender?.name} bázisának élete: ${res.impact.baseHpAfter} / 3`;
+      text = `Találat a várra! Ostrom folytatódik (${res.impact.baseHpAfter} / 3 élet maradt)`;
       boxCls = 'bg-[#c9a259]/15 border-[#c9a259]/50';
       IconEl = <Flame className="w-5 h-5 text-[#c9a259] shrink-0" />;
     } else {

@@ -21,6 +21,7 @@ import {
   Check,
   XCircle,
   Flag,
+  Flame,
 } from 'lucide-react';
 import { useWakeLock } from '../hooks/useWakeLock.js';
 import InteractiveMap from '../components/InteractiveMap.jsx';
@@ -1145,10 +1146,16 @@ function CompactResultCard({ lastResult, teamMap }) {
           </span>
         ) : lastResult.impact ? (
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#c9a259]/20 text-[#e2be76] text-xs font-extrabold shrink-0">
-            {lastResult.impact.captured ? (
+            {lastResult.impact.baseDestroyed ? (
+              <>
+                <Flame className="w-3.5 h-3.5 text-red-400" />
+                <Flag className="w-3.5 h-3.5" />
+              </>
+            ) : lastResult.impact.captured ? (
               <Flag className="w-3.5 h-3.5" />
             ) : lastResult.impact.baseDamaged ? (
               <>
+                <Flame className="w-3.5 h-3.5 text-amber-300 animate-pulse" />
                 <Castle className="w-3.5 h-3.5" /> {lastResult.impact.baseHpAfter}/3
               </>
             ) : (

@@ -268,57 +268,69 @@ async function runSimulation() {
       await sleep(30);
       assert.strictEqual(hostState.phase, 'BATTLE_MC_QUESTION');
 
-      // Verify 3rd team is spectator and blocked from answering
-      assert.strictEqual(teamStates[spectatorId].question.eligible, false);
-      const blocked = await emitAck(teamSockets[spectatorId], 'player:submit_answer', {
-        roomCode: code,
-        teamId: spectatorId,
-        sessionToken: tokens[spectatorId],
-        value: 0,
-      });
-      assert.strictEqual(blocked.ok, false, 'Spectator answer must be rejected');
+      // Loop handles continuous base siege streak!
+      let siegeStep = 0;
+      while (hostState.phase === 'BATTLE_MC_QUESTION') {
+        siegeStep++;
+        // Verify 3rd team is spectator and blocked from answering
+        assert.strictEqual(teamStates[spectatorId].question.eligible, false);
+        const blocked = await emitAck(teamSockets[spectatorId], 'player:submit_answer', {
+          roomCode: code,
+          teamId: spectatorId,
+          sessionToken: tokens[spectatorId],
+          value: 0,
+        });
+        assert.strictEqual(blocked.ok, false, 'Spectator answer must be rejected');
 
-      const q = hostState.currentQuestion;
-      assert.ok(!usedMc.has(q.id), `Duplicate MC question: ${q.id}`);
-      usedMc.add(q.id);
-      const right = mcById[q.id].correctIndex;
-      const wrong = (right + 1) % 4;
-      const scenario = scenarioList[(battleNum - 1) % scenarioList.length];
+        const q = hostState.currentQuestion;
+        assert.ok(!usedMc.has(q.id), `Duplicate MC question: ${q.id}`);
+        usedMc.add(q.id);
+        const right = mcById[q.id].correctIndex;
+        const wrong = (right + 1) % 4;
+        // On a continued siege step, let attacker keep winning to test full 3-hit sweep!
+        const scenario = siegeStep > 1 ? 'att_win' : scenarioList[(battleNum - 1) % scenarioList.length];
 
-      let attVal = right;
-      let defVal = wrong;
-      if (scenario === 'def_win') { attVal = wrong; defVal = right; }
-      else if (scenario === 'both_wrong') { attVal = wrong; defVal = wrong; }
-      else if (scenario.startsWith('both_correct')) { attVal = right; defVal = right; }
+        let attVal = right;
+        let defVal = wrong;
+        if (scenario === 'def_win') { attVal = wrong; defVal = right; }
+        else if (scenario === 'both_wrong') { attVal = wrong; defVal = wrong; }
+        else if (scenario.startsWith('both_correct')) { attVal = right; defVal = right; }
 
-      await emitAck(teamSockets[attackerId], 'player:submit_answer', { roomCode: code, teamId: attackerId, sessionToken: tokens[attackerId], value: attVal });
-      await emitAck(teamSockets[defenderId], 'player:submit_answer', { roomCode: code, teamId: defenderId, sessionToken: tokens[defenderId], value: defVal });
-      await sleep(35);
-      assert.strictEqual(hostState.phase, 'BATTLE_MC_RESULT');
-
-      if (scenario.startsWith('both_correct')) {
-        assert.strictEqual(hostState.lastResult.needsTiebreaker, true);
-        await emitAck(host, 'host:next', { roomCode: code });
-        await sleep(30);
-        assert.strictEqual(hostState.phase, 'BATTLE_TIEBREAKER');
-        const tbQ = hostState.currentQuestion;
-        assert.ok(!usedEst.has(tbQ.id), `Duplicate est Q in tiebreaker: ${tbQ.id}`);
-        usedEst.add(tbQ.id);
-        const exact = estById[tbQ.id].answer;
-        const attGuess = scenario === 'both_correct_att_win' ? exact : exact + 50;
-        const defGuess = scenario === 'both_correct_att_win' ? exact + 50 : exact;
-        await emitAck(teamSockets[attackerId], 'player:submit_answer', { roomCode: code, teamId: attackerId, sessionToken: tokens[attackerId], value: attGuess });
-        await emitAck(teamSockets[defenderId], 'player:submit_answer', { roomCode: code, teamId: defenderId, sessionToken: tokens[defenderId], value: defGuess });
+        await emitAck(teamSockets[attackerId], 'player:submit_answer', { roomCode: code, teamId: attackerId, sessionToken: tokens[attackerId], value: attVal });
+        await emitAck(teamSockets[defenderId], 'player:submit_answer', { roomCode: code, teamId: defenderId, sessionToken: tokens[defenderId], value: defVal });
         await sleep(35);
-        assert.strictEqual(hostState.phase, 'BATTLE_RESULT');
-      }
+        assert.strictEqual(hostState.phase, 'BATTLE_MC_RESULT');
 
-      const outcome = hostState.lastResult.winnerId === attackerId ? 'TÁMADÓ NYERT' : 'VÉDŐ MEGVÉDTE';
-      console.log(
-        `   Harc #${battleNum} (${hostState.battleState.currentRound}. kör): ${attackerId} ⚔️ ${defenderId} (#${targetId}${targetRegion.isBase ? ' BÁZIS' : ''}) [${scenario}] -> ${outcome}`
-      );
-      await emitAck(host, 'host:next', { roomCode: code });
-      await sleep(25);
+        if (scenario.startsWith('both_correct')) {
+          assert.strictEqual(hostState.lastResult.needsTiebreaker, true);
+          await emitAck(host, 'host:next', { roomCode: code });
+          await sleep(30);
+          assert.strictEqual(hostState.phase, 'BATTLE_TIEBREAKER');
+          const tbQ = hostState.currentQuestion;
+          assert.ok(!usedEst.has(tbQ.id), `Duplicate est Q in tiebreaker: ${tbQ.id}`);
+          usedEst.add(tbQ.id);
+          const exact = estById[tbQ.id].answer;
+          const attGuess = scenario === 'both_correct_att_win' ? exact : exact + 50;
+          const defGuess = scenario === 'both_correct_att_win' ? exact + 50 : exact;
+          await emitAck(teamSockets[attackerId], 'player:submit_answer', { roomCode: code, teamId: attackerId, sessionToken: tokens[attackerId], value: attGuess });
+          await emitAck(teamSockets[defenderId], 'player:submit_answer', { roomCode: code, teamId: defenderId, sessionToken: tokens[defenderId], value: defGuess });
+          await sleep(35);
+          assert.strictEqual(hostState.phase, 'BATTLE_RESULT');
+        }
+
+        const outcome = hostState.lastResult.impact?.baseDestroyed
+          ? 'VÁR ELESETT (MINDEN TERÜLET ÁTKERÜLT!)'
+          : hostState.lastResult.impact?.siegeContinues
+          ? `VÁR TALÁLAT (${hostState.lastResult.impact.baseHpAfter}/3) -> OSTROM FOLYTATÓDIK`
+          : hostState.lastResult.winnerId === attackerId
+          ? 'TÁMADÓ NYERT'
+          : 'VÉDŐ MEGVÉDTE';
+        console.log(
+          `   Harc #${battleNum}${siegeStep > 1 ? `.${siegeStep}` : ''} (${hostState.battleState.currentRound}. kör): ${attackerId} ⚔️ ${defenderId} (#${targetId}${targetRegion.isBase ? ' BÁZIS' : ''}) [${scenario}] -> ${outcome}`
+        );
+        await emitAck(host, 'host:next', { roomCode: code });
+        await sleep(25);
+      }
     }
 
     // 6. FINAL GAME_OVER + NEW GAME RESET

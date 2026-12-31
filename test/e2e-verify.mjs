@@ -364,7 +364,7 @@ async function run() {
     assert.strictEqual(afterScore, beforeScore + 100, 'Manual score adjustment failed');
     console.log('✅ Manual score adjustment (+100) verified');
 
-    // Test Base Siege 3-HP elimination using GameManager directly for precision
+    // Test Continuous Base Siege Streak (3-HP elimination in one attack + stopping on miss)
     const { GameManager } = await import('../server/gameEngine.js');
     const gm = new GameManager();
     const r2 = gm.createRoom('host2');
@@ -379,23 +379,76 @@ async function run() {
     gm.recalcScores(r2);
     r2.battleState = { order: ['red', 'blue', 'green'], currentRound: 1, currentTurnIdx: 0, attackerId: 'red', defenderId: null, targetRegionId: null };
     r2.phase = 'BATTLE_SELECT';
-    for (let hit = 1; hit <= 3; hit++) {
-      gm.clickRegion(r2, '2'); // Blue base (adjacent to region 1)
-      const q = r2.currentQuestion;
-      gm.submitAnswer(r2, 'red', q.correctIndex);
-      gm.submitAnswer(r2, 'blue', (q.correctIndex + 1) % 4);
-      if (hit < 3) {
-        assert.strictEqual(r2.regions.find((x) => x.id === '2').baseHp, 3 - hit);
-        r2.phase = 'BATTLE_SELECT';
-        r2.battleState.attackerId = 'red';
-      } else {
-        assert.strictEqual(r2.teams.blue.eliminated, true, 'Blue must be eliminated after 3 hits');
-        assert.strictEqual(r2.regions.filter((x) => x.owner === 'blue').length, 0, 'All Blue regions must flip to Red');
-        assert.strictEqual(r2.regions.find((x) => x.id === '3').owner, 'red', 'Blue secondary region must flip to Red');
-      }
-    }
+
+    // Click Blue's base ONCE!
+    gm.clickRegion(r2, '2');
+    assert.strictEqual(r2.phase, 'BATTLE_MC_QUESTION');
+
+    // Hit 1: Red wins MC -> siege continues automatically on hostNext()!
+    const sq1 = r2.currentQuestion;
+    gm.submitAnswer(r2, 'red', sq1.correctIndex);
+    gm.submitAnswer(r2, 'blue', (sq1.correctIndex + 1) % 4);
+    assert.strictEqual(r2.phase, 'BATTLE_MC_RESULT');
+    assert.strictEqual(r2.regions.find((x) => x.id === '2').baseHp, 2);
+    assert.strictEqual(r2.lastResult.impact.siegeContinues, true, 'Siege must continue after 1st hit');
+    gm.hostNext(r2);
+    assert.strictEqual(r2.phase, 'BATTLE_MC_QUESTION', 'hostNext must immediately start 2nd siege MC question');
+    assert.strictEqual(r2.battleState.attackerId, 'red', 'Same attacker stays active during siege');
+
+    // Hit 2: Both correct -> tiebreaker -> Red wins tiebreaker -> siege STILL continues!
+    const sq2 = r2.currentQuestion;
+    gm.submitAnswer(r2, 'red', sq2.correctIndex);
+    gm.submitAnswer(r2, 'blue', sq2.correctIndex);
+    assert.strictEqual(r2.lastResult.needsTiebreaker, true);
+    gm.hostNext(r2);
+    assert.strictEqual(r2.phase, 'BATTLE_TIEBREAKER');
+    const stb = r2.currentQuestion;
+    gm.submitAnswer(r2, 'red', stb.answer);
+    gm.submitAnswer(r2, 'blue', stb.answer + 999);
+    assert.strictEqual(r2.phase, 'BATTLE_RESULT');
+    assert.strictEqual(r2.regions.find((x) => x.id === '2').baseHp, 1);
+    assert.strictEqual(r2.lastResult.impact.siegeContinues, true, 'Siege must continue after tiebreaker hit');
+    gm.hostNext(r2);
+    assert.strictEqual(r2.phase, 'BATTLE_MC_QUESTION', 'hostNext must immediately start 3rd siege MC question');
+
+    // Hit 3: Red wins MC -> Blue eliminated & ALL Blue regions flip to Red!
+    const sq3 = r2.currentQuestion;
+    gm.submitAnswer(r2, 'red', sq3.correctIndex);
+    gm.submitAnswer(r2, 'blue', (sq3.correctIndex + 1) % 4);
+    assert.strictEqual(r2.teams.blue.eliminated, true, 'Blue must be eliminated after 3 hits');
+    assert.strictEqual(r2.regions.filter((x) => x.owner === 'blue').length, 0, 'All Blue regions must flip to Red');
+    assert.strictEqual(r2.regions.find((x) => x.id === '3').owner, 'red', 'Blue secondary region must flip to Red');
+    assert.strictEqual(r2.lastResult.impact.baseDestroyed, true);
+    assert.ok(!r2.lastResult.impact.siegeContinues, 'Siege ends once base is destroyed');
+    gm.hostNext(r2);
+    assert.strictEqual(r2.phase, 'BATTLE_SELECT', 'After base destroyed, moves to next turn');
+
+    // Also verify siege STOPS when attacker loses a question mid-siege
+    const r3 = gm.createRoom('host3');
+    gm.startGame(r3);
+    r3.regions.forEach((reg, idx) => {
+      if (idx === 0) { reg.owner = 'red'; reg.isBase = true; reg.baseHp = 3; reg.points = 1000; }
+      else if (idx === 1) { reg.owner = 'blue'; reg.isBase = true; reg.baseHp = 3; reg.points = 1000; }
+      else { reg.owner = 'green'; reg.isBase = reg.id === '10'; reg.baseHp = reg.isBase ? 3 : 0; reg.points = reg.isBase ? 1000 : 200; }
+    });
+    gm.recalcScores(r3);
+    r3.battleState = { order: ['red', 'blue', 'green'], currentRound: 1, currentTurnIdx: 0, attackerId: 'red', defenderId: null, targetRegionId: null };
+    r3.phase = 'BATTLE_SELECT';
+    gm.clickRegion(r3, '2');
+    gm.submitAnswer(r3, 'red', r3.currentQuestion.correctIndex);
+    gm.submitAnswer(r3, 'blue', (r3.currentQuestion.correctIndex + 1) % 4);
+    gm.hostNext(r3); // 2nd siege question
+    assert.strictEqual(r3.phase, 'BATTLE_MC_QUESTION');
+    // Now Red misses!
+    gm.submitAnswer(r3, 'red', (r3.currentQuestion.correctIndex + 1) % 4);
+    gm.submitAnswer(r3, 'blue', r3.currentQuestion.correctIndex);
+    assert.ok(!r3.lastResult.impact.siegeContinues, 'Siege must stop when attacker loses');
+    gm.hostNext(r3);
+    assert.strictEqual(r3.phase, 'BATTLE_SELECT', 'Turn must advance after failed siege question');
+    assert.strictEqual(r3.battleState.attackerId, 'blue', 'Next team in order takes turn');
+
     gm.destroy();
-    console.log('✅ Base siege 3-HP elimination & full territory transfer verified');
+    console.log('✅ Continuous base siege streak (3-hit sweep + stop on miss) & full territory transfer verified');
 
     // End game now button
     await emitAck(host, 'host:end_game', { roomCode: code });

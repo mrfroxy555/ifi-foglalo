@@ -797,6 +797,7 @@ export class GameManager {
         captured: false,
         baseDestroyed: false,
         baseDamaged: true,
+        siegeContinues: true,
         baseHpAfter: targetRegion.baseHp,
         flippedCount: 0,
       };
@@ -809,9 +810,27 @@ export class GameManager {
       captured: true,
       baseDestroyed: false,
       baseDamaged: false,
+      siegeContinues: false,
       baseHpAfter: null,
       flippedCount: 1,
     };
+  }
+
+  startSiegeNextQuestion(room) {
+    const { attackerId, defenderId, targetRegionId } = room.battleState;
+    const q = this.drawQuestion(room, 'mc');
+    q.eligibleTeams = [attackerId, defenderId];
+    q.purpose = 'battle_mc';
+    room.currentQuestion = q;
+    room.lastResult = null;
+    room.phase = 'BATTLE_MC_QUESTION';
+    this.startTimer(room, DURATIONS.BATTLE_MC);
+    this.emitEvent(room, 'attack', {
+      attackerId,
+      defenderId,
+      regionId: targetRegionId,
+      siegeContinue: true,
+    });
   }
 
   resolveCurrentQuestion(room) {
@@ -1024,11 +1043,19 @@ export class GameManager {
         this.emitEvent(room, 'question');
         return { ok: true };
       }
+      if (room.lastResult?.impact?.siegeContinues) {
+        this.startSiegeNextQuestion(room);
+        return { ok: true };
+      }
       this.advanceBattleTurn(room);
       return { ok: true };
     }
 
     if (room.phase === 'BATTLE_RESULT') {
+      if (room.lastResult?.impact?.siegeContinues) {
+        this.startSiegeNextQuestion(room);
+        return { ok: true };
+      }
       this.advanceBattleTurn(room);
       return { ok: true };
     }
