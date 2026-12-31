@@ -310,17 +310,26 @@ async function run() {
     }
     console.log(`✅ Expansion phase completed (${seenEstIds.size} unique estimation Qs, ms tie-break & result hold verified)`);
 
-    // Battle 1: Verify 3rd team is spectator & tie-breaker triggers when both answer correctly!
+    // Battle 1: Verify 3rd team is spectator, player state includes map + schedule + readable question (without answer leak!), & tie-breaker triggers!
     const attacker1 = lastHostState.battleState.attackerId;
     const targetId1 = lastHostState.validTargets[0];
     const target1 = lastHostState.regions.find((r) => r.id === targetId1);
     const defender1 = target1.owner;
     const spectator1 = ['red', 'blue', 'green'].find((id) => id !== attacker1 && id !== defender1);
 
+    // Check player:state map + turn schedule during BATTLE_SELECT
+    assert.strictEqual(playerStates[attacker1].regions.length, 10, 'Player state must include live 10 regions for read-only map');
+    assert.ok(playerStates[attacker1].validTargets.includes(targetId1), 'Player state must include valid attack targets');
+    assert.strictEqual(playerStates[attacker1].battleSchedule.rounds.length, 3, 'Player state must include full battle round schedule');
+    assert.strictEqual(playerStates[attacker1].battleSchedule.rounds[0].turns[0].status, 'active', 'First battle turn must be active');
+
     await emitAck(host, 'host:click_region', { roomCode: code, regionId: targetId1 });
     assert.strictEqual(lastHostState.phase, 'BATTLE_MC_QUESTION');
     await sleep(50);
     assert.strictEqual(playerStates[spectator1].question.eligible, false, '3rd team must be spectator');
+    assert.ok(playerStates[attacker1].question.question && playerStates[attacker1].question.options?.length === 4, 'Player phone must receive question text & 4 options');
+    assert.strictEqual(playerStates[attacker1].question.correctIndex, undefined, 'Player phone must NEVER receive correctIndex before reveal');
+    assert.strictEqual(playerStates[attacker1].question.answer, undefined, 'Player phone must NEVER receive answer before reveal');
     const mcQ1 = lastHostState.currentQuestion;
     assert.ok(!seenMcIds.has(mcQ1.id), `Repeated MC question: ${mcQ1.id}`);
     seenMcIds.add(mcQ1.id);

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Layers, Compass, ZoomIn, ZoomOut, RotateCcw } from 'lucide-react';
+import { Layers, Compass, ZoomIn, ZoomOut, RotateCcw, Maximize2, Minimize2, Eye } from 'lucide-react';
 import {
   MAP_HEIGHT,
   MAP_IMAGE_URL,
@@ -90,8 +90,12 @@ export default function InteractiveMap({
   lastEvent = null,
   onRegionClick,
   interactive = true,
+  mobileMode = false,
+  highlightValidForViewer = false,
+  onExpandToggle = null,
+  isExpanded = false,
 }) {
-  const [is3D, setIs3D] = useState(true);
+  const [is3D, setIs3D] = useState(!mobileMode);
   const [hoveredId, setHoveredId] = useState(null);
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
@@ -101,6 +105,7 @@ export default function InteractiveMap({
   const stageRef = useRef(null);
   const boardRef = useRef(null);
   const dragStartRef = useRef(null);
+  const pinchStartRef = useRef(null);
   const lastRippleSeqRef = useRef(0);
 
   const regionStateMap = useMemo(() => {
@@ -135,14 +140,23 @@ export default function InteractiveMap({
   const isPickPhase = phase === 'BASE_SELECT' || phase === 'EXPANSION_PICK';
   const isBattleSelect = phase === 'BATTLE_SELECT';
 
-  function canClick(regionState) {
-    if (!interactive || !onRegionClick) return false;
+  function isValidOption(regionState) {
     if (isPickPhase) return !regionState.owner;
     if (isBattleSelect) return validTargets.includes(regionState.id);
     return false;
   }
 
-  // Aktív támadási ív VAGY élő előnézeti ív rámutatáskor BATTLE_SELECT fázisban!
+  function canClick(regionState) {
+    if (!interactive || !onRegionClick) return false;
+    return isValidOption(regionState);
+  }
+
+  function shouldHighlight(regionState) {
+    if (!interactive && !highlightValidForViewer) return false;
+    return isValidOption(regionState);
+  }
+
+  // Aktív támadási ív VAGY élő előnézeti ív rámutatáskor / mobilon megérintéskor BATTLE_SELECT fázisban!
   const previewTargetId = targetRegionId || (isBattleSelect && hoveredId && validTargets.includes(hoveredId) ? hoveredId : null);
 
   const attackArc = useMemo(() => {
@@ -185,7 +199,7 @@ export default function InteractiveMap({
       });
       return;
     }
-    if (!is3D || !stageRef.current || !boardRef.current) return;
+    if (!is3D || mobileMode || !stageRef.current || !boardRef.current) return;
     const rect = stageRef.current.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
@@ -195,14 +209,56 @@ export default function InteractiveMap({
 
   function handleStageMouseLeave() {
     setDragging(false);
-    setHoveredId(null);
+    if (!mobileMode) setHoveredId(null);
     if (boardRef.current) {
       boardRef.current.style.setProperty('--tilt-y', '0deg');
       boardRef.current.style.setProperty('--tilt-x', '0deg');
     }
   }
 
+  function handleTouchStart(e) {
+    if (e.touches.length === 2) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      pinchStartRef.current = { dist: Math.hypot(dx, dy), zoom };
+      setDragging(false);
+    } else if (e.touches.length === 1 && zoom > 1) {
+      setDragging(true);
+      dragStartRef.current = {
+        x: e.touches[0].clientX,
+        y: e.touches[0].clientY,
+        px: pan.x,
+        py: pan.y,
+      };
+    }
+  }
+
+  function handleTouchMove(e) {
+    if (e.touches.length === 2 && pinchStartRef.current) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const ratio = Math.hypot(dx, dy) / Math.max(1, pinchStartRef.current.dist);
+      const next = Math.max(1, Math.min(2.4, Math.round(pinchStartRef.current.zoom * ratio * 100) / 100));
+      setZoom(next);
+      if (next === 1) setPan({ x: 0, y: 0 });
+    } else if (e.touches.length === 1 && dragging && dragStartRef.current && zoom > 1) {
+      const dx = e.touches[0].clientX - dragStartRef.current.x;
+      const dy = e.touches[0].clientY - dragStartRef.current.y;
+      const maxPan = (zoom - 1) * 260;
+      setPan({
+        x: Math.max(-maxPan, Math.min(maxPan, dragStartRef.current.px + dx)),
+        y: Math.max(-maxPan, Math.min(maxPan, dragStartRef.current.py + dy)),
+      });
+    }
+  }
+
+  function handleTouchEnd() {
+    setDragging(false);
+    pinchStartRef.current = null;
+  }
+
   function handleWheel(e) {
+    if (mobileMode) return;
     e.preventDefault();
     const delta = e.deltaY < 0 ? 0.16 : -0.16;
     setZoom((z) => {
@@ -214,7 +270,8 @@ export default function InteractiveMap({
 
   function adjustZoom(delta) {
     setZoom((z) => {
-      const next = Math.max(1, Math.min(1.85, Math.round((z + delta) * 100) / 100));
+      const maxZ = mobileMode ? 2.4 : 1.85;
+      const next = Math.max(1, Math.min(maxZ, Math.round((z + delta) * 100) / 100));
       if (next === 1) setPan({ x: 0, y: 0 });
       return next;
     });
@@ -240,31 +297,45 @@ export default function InteractiveMap({
         }
       }}
       onMouseUp={() => setDragging(false)}
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
       onWheel={handleWheel}
+      style={{ touchAction: zoom > 1 ? 'none' : 'pan-y' }}
       className={`relative w-full h-full flex items-center justify-center select-none overflow-hidden ${
         zoom > 1 ? (dragging ? 'cursor-grabbing' : 'cursor-grab') : ''
       }`}
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(201,162,89,0.08)_0%,rgba(11,13,17,0.94)_74%)]" />
 
-      {/* Felső interaktív vezérlősáv: Zoom + 3D/2D nézet */}
-      <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5">
-        <div className="hidden xl:flex items-center gap-1.5 bg-[#12141a]/90 border border-white/10 rounded-lg px-2.5 py-1.5 text-[11px] font-bold tracking-wider uppercase text-[#c9a259] backdrop-blur">
-          <Compass className="w-3.5 h-3.5" />
-          <span>Papos — Jármi</span>
+      {/* Mobil read-only jelző bal felül */}
+      {mobileMode && !interactive && (
+        <div className="absolute top-2 left-2 z-20 flex items-center gap-1.5 bg-[#12141a]/90 border border-white/10 rounded-lg px-2 py-1 text-[10px] font-bold text-[#98938a] backdrop-blur pointer-events-none">
+          <Eye className="w-3 h-3 text-[#c9a259]" />
+          <span>Csak nézet • Mondd be Tamásnak</span>
         </div>
+      )}
+
+      {/* Felső interaktív vezérlősáv: Zoom + 3D/2D nézet + opcionális nagyítás */}
+      <div className={`absolute ${mobileMode ? 'top-2 right-2' : 'top-3 right-3'} z-20 flex items-center gap-1.5`}>
+        {!mobileMode && (
+          <div className="hidden xl:flex items-center gap-1.5 bg-[#12141a]/90 border border-white/10 rounded-lg px-2.5 py-1.5 text-[11px] font-bold tracking-wider uppercase text-[#c9a259] backdrop-blur">
+            <Compass className="w-3.5 h-3.5" />
+            <span>Papos — Jármi</span>
+          </div>
+        )}
         <div className="flex items-center bg-[#12141a]/90 border border-white/10 rounded-lg overflow-hidden backdrop-blur">
           <button
             type="button"
-            onClick={() => adjustZoom(0.2)}
+            onClick={() => adjustZoom(0.25)}
             className="p-1.5 text-[#f3efe6]/80 hover:text-white hover:bg-white/10 cursor-pointer"
-            title="Nagyítás (görgetés)"
+            title="Nagyítás"
           >
             <ZoomIn className="w-3.5 h-3.5" />
           </button>
           <button
             type="button"
-            onClick={() => adjustZoom(-0.2)}
+            onClick={() => adjustZoom(-0.25)}
             className="p-1.5 text-[#f3efe6]/80 hover:text-white hover:bg-white/10 cursor-pointer border-l border-white/10"
             title="Kicsinyítés"
           >
@@ -281,49 +352,69 @@ export default function InteractiveMap({
             </button>
           )}
         </div>
-        <button
-          type="button"
-          onClick={() => setIs3D((v) => !v)}
-          className="flex items-center gap-1.5 bg-[#12141a]/90 hover:bg-[#1c202a] border border-white/15 hover:border-[#c9a259]/60 text-[#f3efe6] text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg backdrop-blur transition cursor-pointer"
-          title="3D térbeli / 2D felülnézet váltása"
-        >
-          <Layers className="w-3.5 h-3.5 text-[#c9a259]" />
-          <span>{is3D ? '3D Nézet' : '2D Nézet'}</span>
-        </button>
+        {!mobileMode && (
+          <button
+            type="button"
+            onClick={() => setIs3D((v) => !v)}
+            className="flex items-center gap-1.5 bg-[#12141a]/90 hover:bg-[#1c202a] border border-white/15 hover:border-[#c9a259]/60 text-[#f3efe6] text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg backdrop-blur transition cursor-pointer"
+            title="3D térbeli / 2D felülnézet váltása"
+          >
+            <Layers className="w-3.5 h-3.5 text-[#c9a259]" />
+            <span>{is3D ? '3D Nézet' : '2D Nézet'}</span>
+          </button>
+        )}
+        {onExpandToggle && (
+          <button
+            type="button"
+            onClick={onExpandToggle}
+            className="flex items-center gap-1 bg-[#12141a]/90 hover:bg-[#1c202a] border border-white/15 text-[#f3efe6] text-[11px] font-bold px-2 py-1.5 rounded-lg shadow-lg backdrop-blur cursor-pointer"
+            title={isExpanded ? 'Bezárás' : 'Teljes képernyős térkép'}
+          >
+            {isExpanded ? <Minimize2 className="w-3.5 h-3.5 text-[#c9a259]" /> : <Maximize2 className="w-3.5 h-3.5 text-[#c9a259]" />}
+          </button>
+        )}
       </div>
 
-      {/* Hover infó chip a bal alsó sarokban (tulajdonos + csapattagok stickerei!) */}
+      {/* Hover / Tap infó chip a bal alsó sarokban (tulajdonos + csapattagok stickerei!) */}
       {hoveredState && (
-        <div className="pointer-events-none absolute bottom-3 left-3 z-20 bg-[#12141a]/92 border border-white/15 rounded-xl px-3.5 py-2.5 shadow-2xl backdrop-blur flex items-center gap-3 animate-pop-in">
+        <div
+          onClick={() => mobileMode && setHoveredId(null)}
+          className={`${mobileMode ? 'cursor-pointer bottom-2 left-2 right-2' : 'pointer-events-none bottom-3 left-3'} absolute z-20 bg-[#12141a]/95 border border-white/15 rounded-xl px-3 py-2 shadow-2xl backdrop-blur flex items-center gap-2.5 animate-pop-in`}
+        >
           <span
-            className="w-8 h-8 rounded-lg flex items-center justify-center font-mono font-extrabold text-sm text-white shrink-0"
+            className="w-7 h-7 rounded-lg flex items-center justify-center font-mono font-extrabold text-xs text-white shrink-0"
             style={{ backgroundColor: hoveredOwner?.fill || '#475569' }}
           >
             {hoveredState.number}
           </span>
-          <div className="min-w-0">
-            <div className="font-display font-bold text-sm text-[#f3efe6] leading-tight">
+          <div className="min-w-0 flex-1">
+            <div className="font-display font-bold text-xs sm:text-sm text-[#f3efe6] leading-tight truncate">
               {hoveredState.name}
             </div>
-            <div className="text-[11px] font-semibold text-[#98938a] mt-0.5">
+            <div className="text-[11px] font-semibold text-[#98938a] mt-0.5 truncate">
               {hoveredOwner
-                ? `${hoveredOwner.name} • ${hoveredState.isBase ? `Bázis (${hoveredState.baseHp}/3 élet)` : `${hoveredState.points} pt`}`
+                ? `${hoveredOwner.name} • ${hoveredState.isBase ? `Bázis (${hoveredState.baseHp}/3)` : `${hoveredState.points} pt`}`
                 : 'Szabad terület'}
               {canClick(hoveredState) && (
                 <span className="text-[#e2be76] ml-1.5">
                   • {isBattleSelect ? 'Kattints a támadáshoz!' : 'Kattints a foglaláshoz!'}
                 </span>
               )}
+              {!interactive && shouldHighlight(hoveredState) && (
+                <span className="text-[#e2be76] ml-1.5">
+                  • {isBattleSelect ? 'Támadható! Mondd be!' : 'Választható! Mondd be!'}
+                </span>
+              )}
             </div>
           </div>
           {hoveredOwner?.members?.length > 0 && (
-            <div className="flex items-center -space-x-2 pl-2 border-l border-white/10">
+            <div className="hidden sm:flex items-center -space-x-2 pl-2 border-l border-white/10">
               {hoveredOwner.members.map((m) => (
                 <img
                   key={m.id}
                   src={m.avatar}
                   alt={m.name}
-                  className="w-8 h-8 object-contain drop-shadow"
+                  className="w-7 h-7 object-contain drop-shadow"
                 />
               ))}
             </div>
@@ -332,10 +423,10 @@ export default function InteractiveMap({
       )}
 
       {/* 3D perspektíva színpad */}
-      <div className={`map-stage-3d w-full h-full flex items-center justify-center ${is3D ? 'p-3' : 'p-2'}`}>
+      <div className={`map-stage-3d w-full h-full flex items-center justify-center ${mobileMode ? 'p-0' : is3D ? 'p-3' : 'p-2'}`}>
         <div
           ref={boardRef}
-          className={`map-board-3d relative w-full h-full max-w-[1060px] max-h-full rounded-[22px] overflow-hidden border border-[#c9a259]/30 ${
+          className={`map-board-3d relative w-full h-full max-w-[1060px] max-h-full ${mobileMode ? 'rounded-xl' : 'rounded-[22px]'} overflow-hidden border border-[#c9a259]/30 ${
             is3D ? 'is-tilted' : 'is-flat'
           }`}
         >
@@ -348,8 +439,8 @@ export default function InteractiveMap({
           >
             <svg
               viewBox={MAP_VIEWBOX}
-              className="w-full h-full block"
-              preserveAspectRatio="xMidYMid slice"
+              className="w-full h-full block bg-[#0b0d11]"
+              preserveAspectRatio={mobileMode ? 'xMidYMid meet' : 'xMidYMid slice'}
             >
               <defs>
                 {MAP_REGIONS.map((geo) => (
@@ -457,9 +548,10 @@ export default function InteractiveMap({
                 };
                 const palette = TEAM_PALETTES[state.owner] || TEAM_PALETTES.neutral;
                 const clickable = canClick(state);
+                const highlighted = shouldHighlight(state);
                 const isTarget = targetRegionId === geo.id;
                 const isHovered = hoveredId === geo.id;
-                const liftY = isTarget ? -11 : isHovered && clickable ? -9 : isHovered ? -5 : state.owner ? -3 : 0;
+                const liftY = isTarget ? -11 : isHovered && (clickable || highlighted) ? -9 : isHovered ? -5 : state.owner ? -3 : 0;
 
                 let borderStroke = state.owner ? palette.border : 'rgba(243, 239, 230, 0.52)';
                 let borderWidth = state.owner ? 2.5 : 1.7;
@@ -469,11 +561,11 @@ export default function InteractiveMap({
                   borderStroke = '#fde047';
                   borderWidth = 4.5;
                   pulseCls = 'region-selectable-attack';
-                } else if (clickable && isBattleSelect) {
+                } else if (highlighted && isBattleSelect) {
                   borderStroke = '#fde047';
                   borderWidth = isHovered ? 4.4 : 3.3;
                   pulseCls = 'region-selectable-attack';
-                } else if (clickable && isPickPhase) {
+                } else if (highlighted && isPickPhase) {
                   borderStroke = '#e2be76';
                   borderWidth = isHovered ? 4.2 : 3;
                   pulseCls = 'region-selectable-pick';
@@ -487,11 +579,17 @@ export default function InteractiveMap({
                     key={geo.id}
                     transform={`translate(0, ${liftY})`}
                     style={{ transition: 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)' }}
-                    className={clickable ? 'cursor-pointer' : 'cursor-default'}
+                    className={clickable || mobileMode ? 'cursor-pointer' : 'cursor-default'}
                     filter={isTarget || (isHovered && clickable) ? 'url(#liftedShadow)' : undefined}
-                    onMouseEnter={() => setHoveredId(geo.id)}
-                    onMouseLeave={() => setHoveredId((cur) => (cur === geo.id ? null : cur))}
-                    onClick={() => clickable && onRegionClick(state.id)}
+                    onMouseEnter={() => !mobileMode && setHoveredId(geo.id)}
+                    onMouseLeave={() => !mobileMode && setHoveredId((cur) => (cur === geo.id ? null : cur))}
+                    onClick={() => {
+                      if (clickable) {
+                        onRegionClick(state.id);
+                      } else if (mobileMode) {
+                        setHoveredId((cur) => (cur === geo.id ? null : geo.id));
+                      }
+                    }}
                   >
                     <g clipPath={`url(#clip-region-${geo.id})`}>
                       <image

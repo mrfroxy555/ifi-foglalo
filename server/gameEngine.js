@@ -1195,6 +1195,57 @@ export class GameManager {
     };
   }
 
+  getBattleSchedule(room) {
+    const totalRounds = room.settings.battleRoundsPerTeam || 3;
+    const order = room.battleState.order || ['red', 'blue', 'green'];
+    const inBattle = [
+      'BATTLE_SELECT',
+      'BATTLE_MC_QUESTION',
+      'BATTLE_MC_RESULT',
+      'BATTLE_TIEBREAKER',
+      'BATTLE_RESULT',
+    ].includes(room.phase);
+    const currentRound = room.battleState.currentRound || 1;
+    const currentTurnIdx = room.battleState.currentTurnIdx || 0;
+
+    const rounds = [];
+    for (let r = 1; r <= totalRounds; r++) {
+      const turns = order.map((teamId, idx) => {
+        const team = room.teams[teamId];
+        let status = 'upcoming';
+        if (room.phase === 'GAME_OVER') {
+          status = 'done';
+        } else if (inBattle) {
+          if (r < currentRound || (r === currentRound && idx < currentTurnIdx)) {
+            status = 'done';
+          } else if (r === currentRound && idx === currentTurnIdx) {
+            status = 'active';
+          } else if (team?.eliminated) {
+            status = 'skipped';
+          }
+        } else if (team?.eliminated) {
+          status = 'skipped';
+        }
+        return {
+          round: r,
+          turnIdx: idx,
+          teamId,
+          status,
+        };
+      });
+      rounds.push({ round: r, turns });
+    }
+
+    return {
+      totalRounds,
+      currentRound,
+      currentTurnIdx,
+      order,
+      inBattle,
+      rounds,
+    };
+  }
+
   getHostState(room) {
     const isResult = ['EXPANSION_RESULT', 'BATTLE_MC_RESULT', 'BATTLE_RESULT'].includes(room.phase);
     const validTargets =
@@ -1233,6 +1284,7 @@ export class GameManager {
       basePickOrder: room.basePickOrder,
       expansionState: room.expansionState,
       battleState: room.battleState,
+      battleSchedule: this.getBattleSchedule(room),
       validTargets,
       currentQuestion: this.sanitizeQuestion(room.currentQuestion, isResult),
       lastResult: room.lastResult,
@@ -1275,10 +1327,15 @@ export class GameManager {
         ? room.expansionState.pickQueue[0].teamId
         : null;
     const currentBasePicker = room.phase === 'BASE_SELECT' ? room.basePickOrder[0] || null : null;
+    const validTargets =
+      room.phase === 'BATTLE_SELECT'
+        ? this.getValidAttackTargets(room, room.battleState.attackerId)
+        : [];
 
     return {
       code: room.code,
       phase: room.phase,
+      settings: room.settings,
       team: {
         id: team.id,
         name: team.name,
@@ -1287,6 +1344,7 @@ export class GameManager {
         fillDark: team.fillDark,
         score: team.score,
         territoryCount: team.territoryCount,
+        baseRegionId: team.baseRegionId,
         baseHp: team.baseHp,
         eliminated: team.eliminated,
         members: team.members,
@@ -1297,12 +1355,23 @@ export class GameManager {
         name: room.teams[d.id].name,
         label: room.teams[d.id].label,
         fill: room.teams[d.id].fill,
+        fillDark: room.teams[d.id].fillDark,
         score: room.teams[d.id].score,
         territoryCount: room.teams[d.id].territoryCount,
+        baseRegionId: room.teams[d.id].baseRegionId,
+        baseHp: room.teams[d.id].baseHp,
         eliminated: room.teams[d.id].eliminated,
         connected: room.teams[d.id].connected,
+        joined: room.teams[d.id].joined,
+        members: room.teams[d.id].members,
       })),
+      regions: room.regions,
+      validTargets,
+      basePickOrder: room.basePickOrder,
+      expansionState: room.expansionState,
+      freeRegionCount: this.getFreeRegions(room).length,
       battleState: room.battleState,
+      battleSchedule: this.getBattleSchedule(room),
       currentPicker,
       currentPickerRemaining:
         room.phase === 'EXPANSION_PICK' && room.expansionState.pickQueue[0]
@@ -1313,9 +1382,14 @@ export class GameManager {
         ? {
             id: q.id,
             type: q.type,
+            difficulty: q.difficulty || 'easy',
+            question: q.question,
+            options: q.type === 'mc' ? q.options : undefined,
             unit: q.unit || '',
             purpose: q.purpose,
             eligible,
+            eligibleTeams: q.eligibleTeams,
+            answeredTeams: Object.keys(q.answers || {}),
             submitted: Boolean(myAnswer),
             submittedValue: myAnswer ? myAnswer.value : null,
             submittedTimeMs: myAnswer ? myAnswer.timeMs : null,
@@ -1334,6 +1408,7 @@ export class GameManager {
           }
         : null,
       rankings: room.phase === 'GAME_OVER' ? this.getRankings(room) : null,
+      lastEvent: room.lastEvent,
     };
   }
 }

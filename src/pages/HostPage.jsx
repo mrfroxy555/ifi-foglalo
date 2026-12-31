@@ -7,6 +7,7 @@ import LobbyPanel from '../components/LobbyPanel.jsx';
 import QuestionOverlay from '../components/QuestionOverlay.jsx';
 import HostControlBar from '../components/HostControlBar.jsx';
 import GameOverView from '../components/GameOverView.jsx';
+import TurnSchedulePanel from '../components/TurnSchedulePanel.jsx';
 import {
   isMuted,
   setMuted as saveMuted,
@@ -421,6 +422,15 @@ export default function HostPage() {
                     {defender ? `${attacker?.name} vs ${defender?.name}` : 'Tippelős kör folyamatban'}
                   </div>
                 )}
+
+                <TurnSchedulePanel
+                  phase={state.phase}
+                  teams={state.teams}
+                  basePickOrder={state.basePickOrder}
+                  expansionState={state.expansionState}
+                  battleSchedule={state.battleSchedule}
+                  compact
+                />
               </div>
 
               {/* Csapatlisták tiszta elválasztóvonalakkal */}
