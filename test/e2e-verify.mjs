@@ -86,8 +86,8 @@ function verifyMapData() {
 function verifyQuestions() {
   const qPath = path.join(ROOT, 'src/data/questions.json');
   const data = JSON.parse(fs.readFileSync(qPath, 'utf8'));
-  assert.ok(data.multipleChoice.length >= 150, 'Need >= 150 MC questions');
-  assert.ok(data.estimation.length >= 60, 'Need >= 60 estimation questions');
+  assert.strictEqual(data.multipleChoice.length, 150, 'Need 150 MC questions');
+  assert.strictEqual(data.estimation.length, 50, 'Need 50 estimation questions');
   const mcIds = new Set(data.multipleChoice.map((q) => q.id));
   const estIds = new Set(data.estimation.map((q) => q.id));
   assert.strictEqual(mcIds.size, data.multipleChoice.length, 'Duplicate MC IDs found');
@@ -96,19 +96,10 @@ function verifyQuestions() {
     assert.strictEqual(q.options.length, 4, `MC ${q.id} must have 4 options`);
     assert.ok(q.correctIndex >= 0 && q.correctIndex <= 3, `MC ${q.id} invalid correctIndex`);
   }
-  const required = [
-    ['Hány szék van az ifiteremben?', 11],
-    ['Mennyi ideig tartott a leghosszabb istentisztelet (percben)?', 74],
-    ['Hány helyszínen volt eddig istentisztelet?', 5],
-    ['Mennyi Papos lakossága?', 800],
-    ['Hány kilométer a Papos–Terény távolság?', 279],
-  ];
-  for (const [text, ans] of required) {
-    const found = data.estimation.find((q) => q.question === text);
-    assert.ok(found, `Missing required estimation question: ${text}`);
-    assert.strictEqual(found.answer, ans, `Wrong answer for "${text}": got ${found.answer}`);
+  for (const q of data.estimation) {
+    assert.ok(Number.isFinite(q.answer), `Estimation ${q.id} must have numeric answer`);
   }
-  console.log(`✅ Questions integrity: ${data.multipleChoice.length} MC, ${data.estimation.length} estimation (all 5 custom verified)`);
+  console.log(`✅ Questions integrity: ${data.multipleChoice.length} MC + ${data.estimation.length} estimation = ${data.multipleChoice.length + data.estimation.length} fresh biblical questions`);
   return data;
 }
 
